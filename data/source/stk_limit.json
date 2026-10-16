@@ -1,0 +1,1589 @@
+{
+  "provider": "Tushare via connected MCP",
+  "retrieved_at_utc": "2026-10-15 17:32:14 UTC",
+  "request": {
+    "ts_code": "600036.SH",
+    "start_date": "20231201",
+    "end_date": "20241231"
+  },
+  "rows": [
+    {
+      "trade_date": "20241231",
+      "ts_code": "600036.SH",
+      "up_limit": 43.58,
+      "down_limit": 35.66
+    },
+    {
+      "trade_date": "20241230",
+      "ts_code": "600036.SH",
+      "up_limit": 43.27,
+      "down_limit": 35.41
+    },
+    {
+      "trade_date": "20241227",
+      "ts_code": "600036.SH",
+      "up_limit": 43.43,
+      "down_limit": 35.53
+    },
+    {
+      "trade_date": "20241226",
+      "ts_code": "600036.SH",
+      "up_limit": 43.34,
+      "down_limit": 35.46
+    },
+    {
+      "trade_date": "20241225",
+      "ts_code": "600036.SH",
+      "up_limit": 43.14,
+      "down_limit": 35.3
+    },
+    {
+      "trade_date": "20241224",
+      "ts_code": "600036.SH",
+      "up_limit": 42.19,
+      "down_limit": 34.52
+    },
+    {
+      "trade_date": "20241223",
+      "ts_code": "600036.SH",
+      "up_limit": 41.7,
+      "down_limit": 34.12
+    },
+    {
+      "trade_date": "20241220",
+      "ts_code": "600036.SH",
+      "up_limit": 41.82,
+      "down_limit": 34.22
+    },
+    {
+      "trade_date": "20241219",
+      "ts_code": "600036.SH",
+      "up_limit": 42.37,
+      "down_limit": 34.67
+    },
+    {
+      "trade_date": "20241218",
+      "ts_code": "600036.SH",
+      "up_limit": 41.64,
+      "down_limit": 34.07
+    },
+    {
+      "trade_date": "20241217",
+      "ts_code": "600036.SH",
+      "up_limit": 41.51,
+      "down_limit": 33.97
+    },
+    {
+      "trade_date": "20241216",
+      "ts_code": "600036.SH",
+      "up_limit": 41.03,
+      "down_limit": 33.57
+    },
+    {
+      "trade_date": "20241213",
+      "ts_code": "600036.SH",
+      "up_limit": 42.68,
+      "down_limit": 34.92
+    },
+    {
+      "trade_date": "20241212",
+      "ts_code": "600036.SH",
+      "up_limit": 42.13,
+      "down_limit": 34.47
+    },
+    {
+      "trade_date": "20241211",
+      "ts_code": "600036.SH",
+      "up_limit": 42.46,
+      "down_limit": 34.74
+    },
+    {
+      "trade_date": "20241210",
+      "ts_code": "600036.SH",
+      "up_limit": 41.47,
+      "down_limit": 33.93
+    },
+    {
+      "trade_date": "20241209",
+      "ts_code": "600036.SH",
+      "up_limit": 41.47,
+      "down_limit": 33.93
+    },
+    {
+      "trade_date": "20241206",
+      "ts_code": "600036.SH",
+      "up_limit": 40.6,
+      "down_limit": 33.22
+    },
+    {
+      "trade_date": "20241205",
+      "ts_code": "600036.SH",
+      "up_limit": 40.49,
+      "down_limit": 33.13
+    },
+    {
+      "trade_date": "20241204",
+      "ts_code": "600036.SH",
+      "up_limit": 40.83,
+      "down_limit": 33.41
+    },
+    {
+      "trade_date": "20241203",
+      "ts_code": "600036.SH",
+      "up_limit": 40.16,
+      "down_limit": 32.86
+    },
+    {
+      "trade_date": "20241202",
+      "ts_code": "600036.SH",
+      "up_limit": 39.97,
+      "down_limit": 32.71
+    },
+    {
+      "trade_date": "20241129",
+      "ts_code": "600036.SH",
+      "up_limit": 40.12,
+      "down_limit": 32.82
+    },
+    {
+      "trade_date": "20241128",
+      "ts_code": "600036.SH",
+      "up_limit": 40.26,
+      "down_limit": 32.94
+    },
+    {
+      "trade_date": "20241127",
+      "ts_code": "600036.SH",
+      "up_limit": 40.03,
+      "down_limit": 32.75
+    },
+    {
+      "trade_date": "20241126",
+      "ts_code": "600036.SH",
+      "up_limit": 39.84,
+      "down_limit": 32.6
+    },
+    {
+      "trade_date": "20241125",
+      "ts_code": "600036.SH",
+      "up_limit": 40.1,
+      "down_limit": 32.81
+    },
+    {
+      "trade_date": "20241122",
+      "ts_code": "600036.SH",
+      "up_limit": 41.17,
+      "down_limit": 33.69
+    },
+    {
+      "trade_date": "20241121",
+      "ts_code": "600036.SH",
+      "up_limit": 41.23,
+      "down_limit": 33.73
+    },
+    {
+      "trade_date": "20241120",
+      "ts_code": "600036.SH",
+      "up_limit": 41.49,
+      "down_limit": 33.95
+    },
+    {
+      "trade_date": "20241119",
+      "ts_code": "600036.SH",
+      "up_limit": 41.69,
+      "down_limit": 34.11
+    },
+    {
+      "trade_date": "20241118",
+      "ts_code": "600036.SH",
+      "up_limit": 41.6,
+      "down_limit": 34.04
+    },
+    {
+      "trade_date": "20241115",
+      "ts_code": "600036.SH",
+      "up_limit": 41.87,
+      "down_limit": 34.25
+    },
+    {
+      "trade_date": "20241114",
+      "ts_code": "600036.SH",
+      "up_limit": 41.6,
+      "down_limit": 34.04
+    },
+    {
+      "trade_date": "20241113",
+      "ts_code": "600036.SH",
+      "up_limit": 41.35,
+      "down_limit": 33.83
+    },
+    {
+      "trade_date": "20241112",
+      "ts_code": "600036.SH",
+      "up_limit": 42.16,
+      "down_limit": 34.5
+    },
+    {
+      "trade_date": "20241111",
+      "ts_code": "600036.SH",
+      "up_limit": 42.68,
+      "down_limit": 34.92
+    },
+    {
+      "trade_date": "20241108",
+      "ts_code": "600036.SH",
+      "up_limit": 43.53,
+      "down_limit": 35.61
+    },
+    {
+      "trade_date": "20241107",
+      "ts_code": "600036.SH",
+      "up_limit": 42.42,
+      "down_limit": 34.7
+    },
+    {
+      "trade_date": "20241106",
+      "ts_code": "600036.SH",
+      "up_limit": 42.99,
+      "down_limit": 35.17
+    },
+    {
+      "trade_date": "20241105",
+      "ts_code": "600036.SH",
+      "up_limit": 42.63,
+      "down_limit": 34.88
+    },
+    {
+      "trade_date": "20241104",
+      "ts_code": "600036.SH",
+      "up_limit": 41.81,
+      "down_limit": 34.21
+    },
+    {
+      "trade_date": "20241101",
+      "ts_code": "600036.SH",
+      "up_limit": 41.1,
+      "down_limit": 33.62
+    },
+    {
+      "trade_date": "20241031",
+      "ts_code": "600036.SH",
+      "up_limit": 41.67,
+      "down_limit": 34.09
+    },
+    {
+      "trade_date": "20241030",
+      "ts_code": "600036.SH",
+      "up_limit": 42.46,
+      "down_limit": 34.74
+    },
+    {
+      "trade_date": "20241029",
+      "ts_code": "600036.SH",
+      "up_limit": 42.37,
+      "down_limit": 34.67
+    },
+    {
+      "trade_date": "20241028",
+      "ts_code": "600036.SH",
+      "up_limit": 43.01,
+      "down_limit": 35.19
+    },
+    {
+      "trade_date": "20241025",
+      "ts_code": "600036.SH",
+      "up_limit": 43.24,
+      "down_limit": 35.38
+    },
+    {
+      "trade_date": "20241024",
+      "ts_code": "600036.SH",
+      "up_limit": 43.63,
+      "down_limit": 35.69
+    },
+    {
+      "trade_date": "20241023",
+      "ts_code": "600036.SH",
+      "up_limit": 43.09,
+      "down_limit": 35.25
+    },
+    {
+      "trade_date": "20241022",
+      "ts_code": "600036.SH",
+      "up_limit": 42.74,
+      "down_limit": 34.97
+    },
+    {
+      "trade_date": "20241021",
+      "ts_code": "600036.SH",
+      "up_limit": 42.96,
+      "down_limit": 35.15
+    },
+    {
+      "trade_date": "20241018",
+      "ts_code": "600036.SH",
+      "up_limit": 42.34,
+      "down_limit": 34.64
+    },
+    {
+      "trade_date": "20241017",
+      "ts_code": "600036.SH",
+      "up_limit": 43.45,
+      "down_limit": 35.55
+    },
+    {
+      "trade_date": "20241016",
+      "ts_code": "600036.SH",
+      "up_limit": 42.35,
+      "down_limit": 34.65
+    },
+    {
+      "trade_date": "20241015",
+      "ts_code": "600036.SH",
+      "up_limit": 43.26,
+      "down_limit": 35.4
+    },
+    {
+      "trade_date": "20241014",
+      "ts_code": "600036.SH",
+      "up_limit": 42.27,
+      "down_limit": 34.59
+    },
+    {
+      "trade_date": "20241011",
+      "ts_code": "600036.SH",
+      "up_limit": 42.6,
+      "down_limit": 34.86
+    },
+    {
+      "trade_date": "20241010",
+      "ts_code": "600036.SH",
+      "up_limit": 40.71,
+      "down_limit": 33.31
+    },
+    {
+      "trade_date": "20241009",
+      "ts_code": "600036.SH",
+      "up_limit": 44,
+      "down_limit": 36
+    },
+    {
+      "trade_date": "20241008",
+      "ts_code": "600036.SH",
+      "up_limit": 41.37,
+      "down_limit": 33.85
+    },
+    {
+      "trade_date": "20240930",
+      "ts_code": "600036.SH",
+      "up_limit": 39.19,
+      "down_limit": 32.07
+    },
+    {
+      "trade_date": "20240927",
+      "ts_code": "600036.SH",
+      "up_limit": 38.92,
+      "down_limit": 31.84
+    },
+    {
+      "trade_date": "20240926",
+      "ts_code": "600036.SH",
+      "up_limit": 37.57,
+      "down_limit": 30.74
+    },
+    {
+      "trade_date": "20240925",
+      "ts_code": "600036.SH",
+      "up_limit": 36.44,
+      "down_limit": 29.82
+    },
+    {
+      "trade_date": "20240924",
+      "ts_code": "600036.SH",
+      "up_limit": 34.53,
+      "down_limit": 28.25
+    },
+    {
+      "trade_date": "20240923",
+      "ts_code": "600036.SH",
+      "up_limit": 34.03,
+      "down_limit": 27.85
+    },
+    {
+      "trade_date": "20240920",
+      "ts_code": "600036.SH",
+      "up_limit": 33.9,
+      "down_limit": 27.74
+    },
+    {
+      "trade_date": "20240919",
+      "ts_code": "600036.SH",
+      "up_limit": 34.22,
+      "down_limit": 28
+    },
+    {
+      "trade_date": "20240918",
+      "ts_code": "600036.SH",
+      "up_limit": 33.66,
+      "down_limit": 27.54
+    },
+    {
+      "trade_date": "20240913",
+      "ts_code": "600036.SH",
+      "up_limit": 33.25,
+      "down_limit": 27.21
+    },
+    {
+      "trade_date": "20240912",
+      "ts_code": "600036.SH",
+      "up_limit": 33.09,
+      "down_limit": 27.07
+    },
+    {
+      "trade_date": "20240911",
+      "ts_code": "600036.SH",
+      "up_limit": 33.21,
+      "down_limit": 27.17
+    },
+    {
+      "trade_date": "20240910",
+      "ts_code": "600036.SH",
+      "up_limit": 33.26,
+      "down_limit": 27.22
+    },
+    {
+      "trade_date": "20240909",
+      "ts_code": "600036.SH",
+      "up_limit": 34.38,
+      "down_limit": 28.13
+    },
+    {
+      "trade_date": "20240906",
+      "ts_code": "600036.SH",
+      "up_limit": 34.32,
+      "down_limit": 28.08
+    },
+    {
+      "trade_date": "20240905",
+      "ts_code": "600036.SH",
+      "up_limit": 34.5,
+      "down_limit": 28.22
+    },
+    {
+      "trade_date": "20240904",
+      "ts_code": "600036.SH",
+      "up_limit": 34.78,
+      "down_limit": 28.46
+    },
+    {
+      "trade_date": "20240903",
+      "ts_code": "600036.SH",
+      "up_limit": 35.12,
+      "down_limit": 28.74
+    },
+    {
+      "trade_date": "20240902",
+      "ts_code": "600036.SH",
+      "up_limit": 35.37,
+      "down_limit": 28.94
+    },
+    {
+      "trade_date": "20240830",
+      "ts_code": "600036.SH",
+      "up_limit": 36.22,
+      "down_limit": 29.64
+    },
+    {
+      "trade_date": "20240829",
+      "ts_code": "600036.SH",
+      "up_limit": 37.05,
+      "down_limit": 30.31
+    },
+    {
+      "trade_date": "20240828",
+      "ts_code": "600036.SH",
+      "up_limit": 37.07,
+      "down_limit": 30.33
+    },
+    {
+      "trade_date": "20240827",
+      "ts_code": "600036.SH",
+      "up_limit": 37.15,
+      "down_limit": 30.39
+    },
+    {
+      "trade_date": "20240826",
+      "ts_code": "600036.SH",
+      "up_limit": 37.07,
+      "down_limit": 30.33
+    },
+    {
+      "trade_date": "20240823",
+      "ts_code": "600036.SH",
+      "up_limit": 36.63,
+      "down_limit": 29.97
+    },
+    {
+      "trade_date": "20240822",
+      "ts_code": "600036.SH",
+      "up_limit": 36.56,
+      "down_limit": 29.92
+    },
+    {
+      "trade_date": "20240821",
+      "ts_code": "600036.SH",
+      "up_limit": 36.83,
+      "down_limit": 30.13
+    },
+    {
+      "trade_date": "20240820",
+      "ts_code": "600036.SH",
+      "up_limit": 36.76,
+      "down_limit": 30.08
+    },
+    {
+      "trade_date": "20240819",
+      "ts_code": "600036.SH",
+      "up_limit": 36.47,
+      "down_limit": 29.84
+    },
+    {
+      "trade_date": "20240816",
+      "ts_code": "600036.SH",
+      "up_limit": 36.04,
+      "down_limit": 29.48
+    },
+    {
+      "trade_date": "20240815",
+      "ts_code": "600036.SH",
+      "up_limit": 35.05,
+      "down_limit": 28.67
+    },
+    {
+      "trade_date": "20240814",
+      "ts_code": "600036.SH",
+      "up_limit": 35.13,
+      "down_limit": 28.75
+    },
+    {
+      "trade_date": "20240813",
+      "ts_code": "600036.SH",
+      "up_limit": 35.33,
+      "down_limit": 28.91
+    },
+    {
+      "trade_date": "20240812",
+      "ts_code": "600036.SH",
+      "up_limit": 35.56,
+      "down_limit": 29.1
+    },
+    {
+      "trade_date": "20240809",
+      "ts_code": "600036.SH",
+      "up_limit": 35.12,
+      "down_limit": 28.74
+    },
+    {
+      "trade_date": "20240808",
+      "ts_code": "600036.SH",
+      "up_limit": 34.74,
+      "down_limit": 28.42
+    },
+    {
+      "trade_date": "20240807",
+      "ts_code": "600036.SH",
+      "up_limit": 34.87,
+      "down_limit": 28.53
+    },
+    {
+      "trade_date": "20240806",
+      "ts_code": "600036.SH",
+      "up_limit": 35.31,
+      "down_limit": 28.89
+    },
+    {
+      "trade_date": "20240805",
+      "ts_code": "600036.SH",
+      "up_limit": 35.51,
+      "down_limit": 29.05
+    },
+    {
+      "trade_date": "20240802",
+      "ts_code": "600036.SH",
+      "up_limit": 35.98,
+      "down_limit": 29.44
+    },
+    {
+      "trade_date": "20240801",
+      "ts_code": "600036.SH",
+      "up_limit": 36,
+      "down_limit": 29.46
+    },
+    {
+      "trade_date": "20240731",
+      "ts_code": "600036.SH",
+      "up_limit": 35.66,
+      "down_limit": 29.18
+    },
+    {
+      "trade_date": "20240730",
+      "ts_code": "600036.SH",
+      "up_limit": 35.7,
+      "down_limit": 29.21
+    },
+    {
+      "trade_date": "20240729",
+      "ts_code": "600036.SH",
+      "up_limit": 35.61,
+      "down_limit": 29.13
+    },
+    {
+      "trade_date": "20240726",
+      "ts_code": "600036.SH",
+      "up_limit": 36.11,
+      "down_limit": 29.55
+    },
+    {
+      "trade_date": "20240725",
+      "ts_code": "600036.SH",
+      "up_limit": 36.5,
+      "down_limit": 29.86
+    },
+    {
+      "trade_date": "20240724",
+      "ts_code": "600036.SH",
+      "up_limit": 36.67,
+      "down_limit": 30.01
+    },
+    {
+      "trade_date": "20240723",
+      "ts_code": "600036.SH",
+      "up_limit": 36.67,
+      "down_limit": 30.01
+    },
+    {
+      "trade_date": "20240722",
+      "ts_code": "600036.SH",
+      "up_limit": 37.68,
+      "down_limit": 30.83
+    },
+    {
+      "trade_date": "20240719",
+      "ts_code": "600036.SH",
+      "up_limit": 37.5,
+      "down_limit": 30.68
+    },
+    {
+      "trade_date": "20240718",
+      "ts_code": "600036.SH",
+      "up_limit": 37.48,
+      "down_limit": 30.66
+    },
+    {
+      "trade_date": "20240717",
+      "ts_code": "600036.SH",
+      "up_limit": 37.17,
+      "down_limit": 30.41
+    },
+    {
+      "trade_date": "20240716",
+      "ts_code": "600036.SH",
+      "up_limit": 37.16,
+      "down_limit": 30.4
+    },
+    {
+      "trade_date": "20240715",
+      "ts_code": "600036.SH",
+      "up_limit": 37.4,
+      "down_limit": 30.6
+    },
+    {
+      "trade_date": "20240712",
+      "ts_code": "600036.SH",
+      "up_limit": 36.19,
+      "down_limit": 29.61
+    },
+    {
+      "trade_date": "20240711",
+      "ts_code": "600036.SH",
+      "up_limit": 35.98,
+      "down_limit": 29.44
+    },
+    {
+      "trade_date": "20240710",
+      "ts_code": "600036.SH",
+      "up_limit": 37.92,
+      "down_limit": 31.02
+    },
+    {
+      "trade_date": "20240709",
+      "ts_code": "600036.SH",
+      "up_limit": 37.39,
+      "down_limit": 30.59
+    },
+    {
+      "trade_date": "20240708",
+      "ts_code": "600036.SH",
+      "up_limit": 37.27,
+      "down_limit": 30.49
+    },
+    {
+      "trade_date": "20240705",
+      "ts_code": "600036.SH",
+      "up_limit": 38.18,
+      "down_limit": 31.24
+    },
+    {
+      "trade_date": "20240704",
+      "ts_code": "600036.SH",
+      "up_limit": 37.91,
+      "down_limit": 31.01
+    },
+    {
+      "trade_date": "20240703",
+      "ts_code": "600036.SH",
+      "up_limit": 38.59,
+      "down_limit": 31.57
+    },
+    {
+      "trade_date": "20240702",
+      "ts_code": "600036.SH",
+      "up_limit": 37.8,
+      "down_limit": 30.92
+    },
+    {
+      "trade_date": "20240701",
+      "ts_code": "600036.SH",
+      "up_limit": 37.61,
+      "down_limit": 30.77
+    },
+    {
+      "trade_date": "20240628",
+      "ts_code": "600036.SH",
+      "up_limit": 37.69,
+      "down_limit": 30.83
+    },
+    {
+      "trade_date": "20240627",
+      "ts_code": "600036.SH",
+      "up_limit": 37.47,
+      "down_limit": 30.65
+    },
+    {
+      "trade_date": "20240626",
+      "ts_code": "600036.SH",
+      "up_limit": 37.73,
+      "down_limit": 30.87
+    },
+    {
+      "trade_date": "20240625",
+      "ts_code": "600036.SH",
+      "up_limit": 37.48,
+      "down_limit": 30.66
+    },
+    {
+      "trade_date": "20240624",
+      "ts_code": "600036.SH",
+      "up_limit": 37.07,
+      "down_limit": 30.33
+    },
+    {
+      "trade_date": "20240621",
+      "ts_code": "600036.SH",
+      "up_limit": 37.41,
+      "down_limit": 30.61
+    },
+    {
+      "trade_date": "20240620",
+      "ts_code": "600036.SH",
+      "up_limit": 37.57,
+      "down_limit": 30.74
+    },
+    {
+      "trade_date": "20240619",
+      "ts_code": "600036.SH",
+      "up_limit": 37.08,
+      "down_limit": 30.34
+    },
+    {
+      "trade_date": "20240618",
+      "ts_code": "600036.SH",
+      "up_limit": 37.1,
+      "down_limit": 30.36
+    },
+    {
+      "trade_date": "20240617",
+      "ts_code": "600036.SH",
+      "up_limit": 37.19,
+      "down_limit": 30.43
+    },
+    {
+      "trade_date": "20240614",
+      "ts_code": "600036.SH",
+      "up_limit": 36.1,
+      "down_limit": 29.54
+    },
+    {
+      "trade_date": "20240613",
+      "ts_code": "600036.SH",
+      "up_limit": 36.4,
+      "down_limit": 29.78
+    },
+    {
+      "trade_date": "20240612",
+      "ts_code": "600036.SH",
+      "up_limit": 36.7,
+      "down_limit": 30.02
+    },
+    {
+      "trade_date": "20240611",
+      "ts_code": "600036.SH",
+      "up_limit": 37.39,
+      "down_limit": 30.59
+    },
+    {
+      "trade_date": "20240607",
+      "ts_code": "600036.SH",
+      "up_limit": 37.4,
+      "down_limit": 30.6
+    },
+    {
+      "trade_date": "20240606",
+      "ts_code": "600036.SH",
+      "up_limit": 37.39,
+      "down_limit": 30.59
+    },
+    {
+      "trade_date": "20240605",
+      "ts_code": "600036.SH",
+      "up_limit": 37.99,
+      "down_limit": 31.09
+    },
+    {
+      "trade_date": "20240604",
+      "ts_code": "600036.SH",
+      "up_limit": 37.57,
+      "down_limit": 30.74
+    },
+    {
+      "trade_date": "20240603",
+      "ts_code": "600036.SH",
+      "up_limit": 37.71,
+      "down_limit": 30.85
+    },
+    {
+      "trade_date": "20240531",
+      "ts_code": "600036.SH",
+      "up_limit": 37.77,
+      "down_limit": 30.91
+    },
+    {
+      "trade_date": "20240530",
+      "ts_code": "600036.SH",
+      "up_limit": 38.03,
+      "down_limit": 31.11
+    },
+    {
+      "trade_date": "20240529",
+      "ts_code": "600036.SH",
+      "up_limit": 38.31,
+      "down_limit": 31.35
+    },
+    {
+      "trade_date": "20240528",
+      "ts_code": "600036.SH",
+      "up_limit": 38.65,
+      "down_limit": 31.63
+    },
+    {
+      "trade_date": "20240527",
+      "ts_code": "600036.SH",
+      "up_limit": 38.21,
+      "down_limit": 31.27
+    },
+    {
+      "trade_date": "20240524",
+      "ts_code": "600036.SH",
+      "up_limit": 39.05,
+      "down_limit": 31.95
+    },
+    {
+      "trade_date": "20240523",
+      "ts_code": "600036.SH",
+      "up_limit": 39.67,
+      "down_limit": 32.45
+    },
+    {
+      "trade_date": "20240522",
+      "ts_code": "600036.SH",
+      "up_limit": 39.86,
+      "down_limit": 32.62
+    },
+    {
+      "trade_date": "20240521",
+      "ts_code": "600036.SH",
+      "up_limit": 40.02,
+      "down_limit": 32.74
+    },
+    {
+      "trade_date": "20240520",
+      "ts_code": "600036.SH",
+      "up_limit": 40.54,
+      "down_limit": 33.17
+    },
+    {
+      "trade_date": "20240517",
+      "ts_code": "600036.SH",
+      "up_limit": 39.88,
+      "down_limit": 32.63
+    },
+    {
+      "trade_date": "20240516",
+      "ts_code": "600036.SH",
+      "up_limit": 38.56,
+      "down_limit": 31.55
+    },
+    {
+      "trade_date": "20240515",
+      "ts_code": "600036.SH",
+      "up_limit": 38.87,
+      "down_limit": 31.81
+    },
+    {
+      "trade_date": "20240514",
+      "ts_code": "600036.SH",
+      "up_limit": 39.5,
+      "down_limit": 32.32
+    },
+    {
+      "trade_date": "20240513",
+      "ts_code": "600036.SH",
+      "up_limit": 39.18,
+      "down_limit": 32.06
+    },
+    {
+      "trade_date": "20240510",
+      "ts_code": "600036.SH",
+      "up_limit": 38.32,
+      "down_limit": 31.36
+    },
+    {
+      "trade_date": "20240509",
+      "ts_code": "600036.SH",
+      "up_limit": 38.03,
+      "down_limit": 31.11
+    },
+    {
+      "trade_date": "20240508",
+      "ts_code": "600036.SH",
+      "up_limit": 38.36,
+      "down_limit": 31.38
+    },
+    {
+      "trade_date": "20240507",
+      "ts_code": "600036.SH",
+      "up_limit": 38.37,
+      "down_limit": 31.39
+    },
+    {
+      "trade_date": "20240506",
+      "ts_code": "600036.SH",
+      "up_limit": 37.74,
+      "down_limit": 30.88
+    },
+    {
+      "trade_date": "20240430",
+      "ts_code": "600036.SH",
+      "up_limit": 38.37,
+      "down_limit": 31.39
+    },
+    {
+      "trade_date": "20240429",
+      "ts_code": "600036.SH",
+      "up_limit": 37.93,
+      "down_limit": 31.03
+    },
+    {
+      "trade_date": "20240426",
+      "ts_code": "600036.SH",
+      "up_limit": 37.84,
+      "down_limit": 30.96
+    },
+    {
+      "trade_date": "20240425",
+      "ts_code": "600036.SH",
+      "up_limit": 36.81,
+      "down_limit": 30.11
+    },
+    {
+      "trade_date": "20240424",
+      "ts_code": "600036.SH",
+      "up_limit": 36.72,
+      "down_limit": 30.04
+    },
+    {
+      "trade_date": "20240423",
+      "ts_code": "600036.SH",
+      "up_limit": 36.67,
+      "down_limit": 30.01
+    },
+    {
+      "trade_date": "20240422",
+      "ts_code": "600036.SH",
+      "up_limit": 36.98,
+      "down_limit": 30.26
+    },
+    {
+      "trade_date": "20240419",
+      "ts_code": "600036.SH",
+      "up_limit": 37.02,
+      "down_limit": 30.29
+    },
+    {
+      "trade_date": "20240418",
+      "ts_code": "600036.SH",
+      "up_limit": 36.63,
+      "down_limit": 29.97
+    },
+    {
+      "trade_date": "20240417",
+      "ts_code": "600036.SH",
+      "up_limit": 36.03,
+      "down_limit": 29.48
+    },
+    {
+      "trade_date": "20240416",
+      "ts_code": "600036.SH",
+      "up_limit": 36.11,
+      "down_limit": 29.55
+    },
+    {
+      "trade_date": "20240415",
+      "ts_code": "600036.SH",
+      "up_limit": 35.33,
+      "down_limit": 28.91
+    },
+    {
+      "trade_date": "20240412",
+      "ts_code": "600036.SH",
+      "up_limit": 35.53,
+      "down_limit": 29.07
+    },
+    {
+      "trade_date": "20240411",
+      "ts_code": "600036.SH",
+      "up_limit": 35.74,
+      "down_limit": 29.24
+    },
+    {
+      "trade_date": "20240410",
+      "ts_code": "600036.SH",
+      "up_limit": 35.54,
+      "down_limit": 29.08
+    },
+    {
+      "trade_date": "20240409",
+      "ts_code": "600036.SH",
+      "up_limit": 35.64,
+      "down_limit": 29.16
+    },
+    {
+      "trade_date": "20240408",
+      "ts_code": "600036.SH",
+      "up_limit": 35.45,
+      "down_limit": 29.01
+    },
+    {
+      "trade_date": "20240403",
+      "ts_code": "600036.SH",
+      "up_limit": 35.81,
+      "down_limit": 29.3
+    },
+    {
+      "trade_date": "20240402",
+      "ts_code": "600036.SH",
+      "up_limit": 35.9,
+      "down_limit": 29.38
+    },
+    {
+      "trade_date": "20240401",
+      "ts_code": "600036.SH",
+      "up_limit": 35.42,
+      "down_limit": 28.98
+    },
+    {
+      "trade_date": "20240329",
+      "ts_code": "600036.SH",
+      "up_limit": 35.4,
+      "down_limit": 28.96
+    },
+    {
+      "trade_date": "20240328",
+      "ts_code": "600036.SH",
+      "up_limit": 35.53,
+      "down_limit": 29.07
+    },
+    {
+      "trade_date": "20240327",
+      "ts_code": "600036.SH",
+      "up_limit": 35.64,
+      "down_limit": 29.16
+    },
+    {
+      "trade_date": "20240326",
+      "ts_code": "600036.SH",
+      "up_limit": 34.49,
+      "down_limit": 28.22
+    },
+    {
+      "trade_date": "20240325",
+      "ts_code": "600036.SH",
+      "up_limit": 34.32,
+      "down_limit": 28.08
+    },
+    {
+      "trade_date": "20240322",
+      "ts_code": "600036.SH",
+      "up_limit": 34.71,
+      "down_limit": 28.4
+    },
+    {
+      "trade_date": "20240321",
+      "ts_code": "600036.SH",
+      "up_limit": 34.3,
+      "down_limit": 28.06
+    },
+    {
+      "trade_date": "20240320",
+      "ts_code": "600036.SH",
+      "up_limit": 33.88,
+      "down_limit": 27.72
+    },
+    {
+      "trade_date": "20240319",
+      "ts_code": "600036.SH",
+      "up_limit": 34.24,
+      "down_limit": 28.02
+    },
+    {
+      "trade_date": "20240318",
+      "ts_code": "600036.SH",
+      "up_limit": 34.3,
+      "down_limit": 28.06
+    },
+    {
+      "trade_date": "20240315",
+      "ts_code": "600036.SH",
+      "up_limit": 34.38,
+      "down_limit": 28.13
+    },
+    {
+      "trade_date": "20240314",
+      "ts_code": "600036.SH",
+      "up_limit": 34.67,
+      "down_limit": 28.37
+    },
+    {
+      "trade_date": "20240313",
+      "ts_code": "600036.SH",
+      "up_limit": 35.15,
+      "down_limit": 28.76
+    },
+    {
+      "trade_date": "20240312",
+      "ts_code": "600036.SH",
+      "up_limit": 34.63,
+      "down_limit": 28.33
+    },
+    {
+      "trade_date": "20240311",
+      "ts_code": "600036.SH",
+      "up_limit": 34.84,
+      "down_limit": 28.5
+    },
+    {
+      "trade_date": "20240308",
+      "ts_code": "600036.SH",
+      "up_limit": 35.2,
+      "down_limit": 28.8
+    },
+    {
+      "trade_date": "20240307",
+      "ts_code": "600036.SH",
+      "up_limit": 35.06,
+      "down_limit": 28.68
+    },
+    {
+      "trade_date": "20240306",
+      "ts_code": "600036.SH",
+      "up_limit": 35.4,
+      "down_limit": 28.96
+    },
+    {
+      "trade_date": "20240305",
+      "ts_code": "600036.SH",
+      "up_limit": 34.67,
+      "down_limit": 28.37
+    },
+    {
+      "trade_date": "20240304",
+      "ts_code": "600036.SH",
+      "up_limit": 35.13,
+      "down_limit": 28.75
+    },
+    {
+      "trade_date": "20240301",
+      "ts_code": "600036.SH",
+      "up_limit": 35.24,
+      "down_limit": 28.84
+    },
+    {
+      "trade_date": "20240229",
+      "ts_code": "600036.SH",
+      "up_limit": 35.22,
+      "down_limit": 28.82
+    },
+    {
+      "trade_date": "20240228",
+      "ts_code": "600036.SH",
+      "up_limit": 35.4,
+      "down_limit": 28.96
+    },
+    {
+      "trade_date": "20240227",
+      "ts_code": "600036.SH",
+      "up_limit": 35.48,
+      "down_limit": 29.03
+    },
+    {
+      "trade_date": "20240226",
+      "ts_code": "600036.SH",
+      "up_limit": 36.25,
+      "down_limit": 29.66
+    },
+    {
+      "trade_date": "20240223",
+      "ts_code": "600036.SH",
+      "up_limit": 36.08,
+      "down_limit": 29.52
+    },
+    {
+      "trade_date": "20240222",
+      "ts_code": "600036.SH",
+      "up_limit": 36.3,
+      "down_limit": 29.7
+    },
+    {
+      "trade_date": "20240221",
+      "ts_code": "600036.SH",
+      "up_limit": 34.54,
+      "down_limit": 28.26
+    },
+    {
+      "trade_date": "20240220",
+      "ts_code": "600036.SH",
+      "up_limit": 34.78,
+      "down_limit": 28.46
+    },
+    {
+      "trade_date": "20240219",
+      "ts_code": "600036.SH",
+      "up_limit": 34.54,
+      "down_limit": 28.26
+    },
+    {
+      "trade_date": "20240208",
+      "ts_code": "600036.SH",
+      "up_limit": 34.44,
+      "down_limit": 28.18
+    },
+    {
+      "trade_date": "20240207",
+      "ts_code": "600036.SH",
+      "up_limit": 34.46,
+      "down_limit": 28.2
+    },
+    {
+      "trade_date": "20240206",
+      "ts_code": "600036.SH",
+      "up_limit": 33.78,
+      "down_limit": 27.64
+    },
+    {
+      "trade_date": "20240205",
+      "ts_code": "600036.SH",
+      "up_limit": 33.25,
+      "down_limit": 27.21
+    },
+    {
+      "trade_date": "20240202",
+      "ts_code": "600036.SH",
+      "up_limit": 33.46,
+      "down_limit": 27.38
+    },
+    {
+      "trade_date": "20240201",
+      "ts_code": "600036.SH",
+      "up_limit": 33.78,
+      "down_limit": 27.64
+    },
+    {
+      "trade_date": "20240131",
+      "ts_code": "600036.SH",
+      "up_limit": 34.1,
+      "down_limit": 27.9
+    },
+    {
+      "trade_date": "20240130",
+      "ts_code": "600036.SH",
+      "up_limit": 34.49,
+      "down_limit": 28.22
+    },
+    {
+      "trade_date": "20240129",
+      "ts_code": "600036.SH",
+      "up_limit": 34.23,
+      "down_limit": 28.01
+    },
+    {
+      "trade_date": "20240126",
+      "ts_code": "600036.SH",
+      "up_limit": 33.99,
+      "down_limit": 27.81
+    },
+    {
+      "trade_date": "20240125",
+      "ts_code": "600036.SH",
+      "up_limit": 33.1,
+      "down_limit": 27.08
+    },
+    {
+      "trade_date": "20240124",
+      "ts_code": "600036.SH",
+      "up_limit": 32.99,
+      "down_limit": 26.99
+    },
+    {
+      "trade_date": "20240123",
+      "ts_code": "600036.SH",
+      "up_limit": 33.28,
+      "down_limit": 27.23
+    },
+    {
+      "trade_date": "20240122",
+      "ts_code": "600036.SH",
+      "up_limit": 32.7,
+      "down_limit": 26.76
+    },
+    {
+      "trade_date": "20240119",
+      "ts_code": "600036.SH",
+      "up_limit": 32.54,
+      "down_limit": 26.62
+    },
+    {
+      "trade_date": "20240118",
+      "ts_code": "600036.SH",
+      "up_limit": 32.11,
+      "down_limit": 26.27
+    },
+    {
+      "trade_date": "20240117",
+      "ts_code": "600036.SH",
+      "up_limit": 32.04,
+      "down_limit": 26.22
+    },
+    {
+      "trade_date": "20240116",
+      "ts_code": "600036.SH",
+      "up_limit": 31.65,
+      "down_limit": 25.89
+    },
+    {
+      "trade_date": "20240115",
+      "ts_code": "600036.SH",
+      "up_limit": 31.39,
+      "down_limit": 25.69
+    },
+    {
+      "trade_date": "20240112",
+      "ts_code": "600036.SH",
+      "up_limit": 31.22,
+      "down_limit": 25.54
+    },
+    {
+      "trade_date": "20240111",
+      "ts_code": "600036.SH",
+      "up_limit": 30.86,
+      "down_limit": 25.25
+    },
+    {
+      "trade_date": "20240110",
+      "ts_code": "600036.SH",
+      "up_limit": 30.99,
+      "down_limit": 25.35
+    },
+    {
+      "trade_date": "20240109",
+      "ts_code": "600036.SH",
+      "up_limit": 30.94,
+      "down_limit": 25.32
+    },
+    {
+      "trade_date": "20240108",
+      "ts_code": "600036.SH",
+      "up_limit": 31.12,
+      "down_limit": 25.46
+    },
+    {
+      "trade_date": "20240105",
+      "ts_code": "600036.SH",
+      "up_limit": 30.59,
+      "down_limit": 25.03
+    },
+    {
+      "trade_date": "20240104",
+      "ts_code": "600036.SH",
+      "up_limit": 30.55,
+      "down_limit": 24.99
+    },
+    {
+      "trade_date": "20240103",
+      "ts_code": "600036.SH",
+      "up_limit": 30.34,
+      "down_limit": 24.82
+    },
+    {
+      "trade_date": "20240102",
+      "ts_code": "600036.SH",
+      "up_limit": 30.6,
+      "down_limit": 25.04
+    },
+    {
+      "trade_date": "20231229",
+      "ts_code": "600036.SH",
+      "up_limit": 30.79,
+      "down_limit": 25.19
+    },
+    {
+      "trade_date": "20231228",
+      "ts_code": "600036.SH",
+      "up_limit": 30.03,
+      "down_limit": 24.57
+    },
+    {
+      "trade_date": "20231227",
+      "ts_code": "600036.SH",
+      "up_limit": 30,
+      "down_limit": 24.54
+    },
+    {
+      "trade_date": "20231226",
+      "ts_code": "600036.SH",
+      "up_limit": 30.28,
+      "down_limit": 24.78
+    },
+    {
+      "trade_date": "20231225",
+      "ts_code": "600036.SH",
+      "up_limit": 30.37,
+      "down_limit": 24.85
+    },
+    {
+      "trade_date": "20231222",
+      "ts_code": "600036.SH",
+      "up_limit": 30.48,
+      "down_limit": 24.94
+    },
+    {
+      "trade_date": "20231221",
+      "ts_code": "600036.SH",
+      "up_limit": 29.77,
+      "down_limit": 24.35
+    },
+    {
+      "trade_date": "20231220",
+      "ts_code": "600036.SH",
+      "up_limit": 30.02,
+      "down_limit": 24.56
+    },
+    {
+      "trade_date": "20231219",
+      "ts_code": "600036.SH",
+      "up_limit": 30.01,
+      "down_limit": 24.55
+    },
+    {
+      "trade_date": "20231218",
+      "ts_code": "600036.SH",
+      "up_limit": 29.95,
+      "down_limit": 24.51
+    },
+    {
+      "trade_date": "20231215",
+      "ts_code": "600036.SH",
+      "up_limit": 29.73,
+      "down_limit": 24.33
+    },
+    {
+      "trade_date": "20231214",
+      "ts_code": "600036.SH",
+      "up_limit": 29.94,
+      "down_limit": 24.5
+    },
+    {
+      "trade_date": "20231213",
+      "ts_code": "600036.SH",
+      "up_limit": 30.86,
+      "down_limit": 25.25
+    },
+    {
+      "trade_date": "20231212",
+      "ts_code": "600036.SH",
+      "up_limit": 30.54,
+      "down_limit": 24.98
+    },
+    {
+      "trade_date": "20231211",
+      "ts_code": "600036.SH",
+      "up_limit": 30.25,
+      "down_limit": 24.75
+    },
+    {
+      "trade_date": "20231208",
+      "ts_code": "600036.SH",
+      "up_limit": 30.59,
+      "down_limit": 25.03
+    },
+    {
+      "trade_date": "20231207",
+      "ts_code": "600036.SH",
+      "up_limit": 30.54,
+      "down_limit": 24.98
+    },
+    {
+      "trade_date": "20231206",
+      "ts_code": "600036.SH",
+      "up_limit": 30.26,
+      "down_limit": 24.76
+    },
+    {
+      "trade_date": "20231205",
+      "ts_code": "600036.SH",
+      "up_limit": 30.89,
+      "down_limit": 25.27
+    },
+    {
+      "trade_date": "20231204",
+      "ts_code": "600036.SH",
+      "up_limit": 31.09,
+      "down_limit": 25.43
+    },
+    {
+      "trade_date": "20231201",
+      "ts_code": "600036.SH",
+      "up_limit": 31.67,
+      "down_limit": 25.91
+    }
+  ]
+}

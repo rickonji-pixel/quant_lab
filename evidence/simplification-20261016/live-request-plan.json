@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "api_name": "daily",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20240101",
+        "end_date": "20240131"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol",
+        "amount"
+      ]
+    },
+    {
+      "api_name": "adj_factor",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20240101",
+        "end_date": "20240131"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "adj_factor"
+      ]
+    },
+    {
+      "api_name": "trade_cal",
+      "params": {
+        "exchange": "SZSE",
+        "start_date": "20240101",
+        "end_date": "20240131"
+      },
+      "fields": [
+        "exchange",
+        "cal_date",
+        "is_open"
+      ]
+    },
+    {
+      "api_name": "dividend",
+      "params": {
+        "ts_code": "000001.SZ"
+      },
+      "fields": [
+        "ts_code",
+        "end_date",
+        "div_proc",
+        "stk_div",
+        "stk_bo_rate",
+        "stk_co_rate",
+        "cash_div_tax",
+        "record_date",
+        "ex_date",
+        "pay_date",
+        "imp_ann_date"
+      ]
+    },
+    {
+      "api_name": "stk_limit",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20240101",
+        "end_date": "20240131"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "up_limit",
+        "down_limit"
+      ]
+    },
+    {
+      "api_name": "suspend_d",
+      "params": {
+        "ts_code": "000001.SZ",
+        "start_date": "20240101",
+        "end_date": "20240131"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "suspend_timing",
+        "suspend_type"
+      ]
+    }
+  ],
+  "meaning": "仅生成请求，不联网；dividend 为该标的全部分红记录，其他接口严格使用所给日期"
+}

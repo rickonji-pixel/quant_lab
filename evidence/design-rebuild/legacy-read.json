@@ -1,0 +1,144 @@
+{
+  "record": {
+    "accepted_at": "2026-10-15T17:55:03.308985+00:00",
+    "charged_seconds": 2.391777249984443,
+    "completed_at": "2026-10-15T17:55:05.701341+00:00",
+    "input_sha256": "8198d990bf976f84d959fc7c52756f17850fe5375d00b84ffd75a4a56e5b4ded",
+    "kind": "backtests",
+    "outcome_sha256": "0baf98cbe03df0354d00e5227c9566afeb25a9e58f3ab124cd4960e3b51f2573",
+    "request_hash": "385e5197769ccf48610d208d4cc59caa62d36a8a0c13abb831148118e9fd34e0",
+    "request_id": "buy_hold",
+    "reserved_seconds": 30,
+    "run_id": "run-4927bb2c7e174544bbe1e9c52c43404b",
+    "status": "completed"
+  },
+  "input": {
+    "data_version": "92349e728cca418cd12d25449ff1a8d6e49f95c73710b2de060c10dd1e543a9f",
+    "limits": {
+      "memory_mb": 256,
+      "output_bytes": 1048576,
+      "seconds": 30
+    },
+    "operation": "run_backtest",
+    "params": {},
+    "platform": {
+      "dependencies": "Python standard library only",
+      "os": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "sha256": "2e1ce9d747188840e647fc6073702185614fb12e7724b60e9137d6b1eb2ff2ac"
+    },
+    "question": "固定样例的工程验证，不检验策略有效性",
+    "retry_of": null,
+    "rules": {
+      "commission": "0.0003",
+      "dividend_tax": "0.20",
+      "initial_cash": "100000",
+      "invest_fraction": "0.95",
+      "lot_size": 100,
+      "minimum_fee": "5",
+      "model": "next_open_v1",
+      "price_tick": "0.01",
+      "sell_tax": "0.0005",
+      "slippage": "0.001",
+      "transfer_fee": "0.00001"
+    },
+    "scope": {
+      "end": "2024-12-31",
+      "frequency": "1d",
+      "history_start": "2023-12-01",
+      "price_type": "hfq",
+      "start": "2024-01-01",
+      "symbol": "600036.SH"
+    },
+    "seed": 0,
+    "source_sha256": "44425999672dcdcdb1ba736217d49f3aab3c2f8e2dcc0c109f2f7f34b9b97640"
+  },
+  "outcome": {
+    "logs": [
+      "",
+      ""
+    ],
+    "result": {
+      "assumptions": {
+        "commission": "0.0003",
+        "dividend_tax": "0.20",
+        "initial_cash": "100000",
+        "invest_fraction": "0.95",
+        "lot_size": 100,
+        "minimum_fee": "5",
+        "model": "next_open_v1",
+        "price_tick": "0.01",
+        "sell_tax": "0.0005",
+        "slippage": "0.001",
+        "transfer_fee": "0.00001"
+      },
+      "daily": [
+        {
+          "cash": "11460.74",
+          "date": "2024-07-11",
+          "equity": "123320.74",
+          "market_value": "111860.00",
+          "quantity": 3400,
+          "raw_close": "32.9",
+          "receivable": "0"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2024-07-11",
+          "history_end": "2024-07-11",
+          "history_rows": 147,
+          "reason": "买入并持有工程对照",
+          "target": 1
+        }
+      ],
+      "evidence_limit": "工程样例；日线成交为假设，不证明可实现收益。历史可得性见数据说明。",
+      "fills": [],
+      "ledger": [
+        {
+          "assumed_tax": "1340.96",
+          "cash_after": "6096.90",
+          "cash_delta": "0",
+          "date": "2024-07-11",
+          "eligible_quantity": 3400,
+          "gross": "6704.80",
+          "id": "ex-cash-20240711",
+          "kind": "dividend_receivable",
+          "quantity_after": 3400,
+          "quantity_delta": 0,
+          "receivable": "5363.84"
+        },
+        {
+          "cash_after": "11460.74",
+          "cash_delta": "5363.84",
+          "date": "2024-07-11",
+          "id": "pay-cash-20240711",
+          "kind": "dividend_paid",
+          "quantity_after": 3400,
+          "quantity_delta": 0
+        }
+      ],
+      "metrics": {
+        "ending_cash": "11460.74",
+        "ending_quantity": 3400,
+        "ending_receivable": "0",
+        "final_equity": "145080.74",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.13436773",
+        "net_profit": "45080.74",
+        "return": "0.45080740",
+        "total_fees": "29.10",
+        "trade_count": 1
+      },
+      "orders": [],
+      "preflight": "platform_fixture_completed"
+    },
+    "status": "completed"
+  },
+  "remaining": {
+    "backtests": 0,
+    "analyses": 0,
+    "checks": 3,
+    "seconds": 173.019467
+  }
+}

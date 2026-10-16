@@ -1,0 +1,1326 @@
+{
+  "provider": "Tushare via connected MCP",
+  "retrieved_at_utc": "2026-10-15 17:32:14 UTC",
+  "request": {
+    "ts_code": "600036.SH",
+    "start_date": "20231201",
+    "end_date": "20241231"
+  },
+  "rows": [
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241231",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241230",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241227",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241226",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241225",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241224",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241223",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241220",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241219",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241218",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241217",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241216",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241213",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241212",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241211",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241210",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241209",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241206",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241205",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241204",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241203",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241202",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241129",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241128",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241127",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241126",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241125",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241122",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241121",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241120",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241119",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241118",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241115",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241114",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241113",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241112",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241111",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241108",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241107",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241106",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241105",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241104",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241101",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241031",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241030",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241029",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241028",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241025",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241024",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241023",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241022",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241021",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241018",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241017",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241016",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241015",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241014",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241011",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241010",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241009",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20241008",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240930",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240927",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240926",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240925",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240924",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240923",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240920",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240919",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240918",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240913",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240912",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240911",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240910",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240909",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240906",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240905",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240904",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240903",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240902",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240830",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240829",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240828",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240827",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240826",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240823",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240822",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240821",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240820",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240819",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240816",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240815",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240814",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240813",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240812",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240809",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240808",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240807",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240806",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240805",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240802",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240801",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240731",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240730",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240729",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240726",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240725",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240724",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240723",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240722",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240719",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240718",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240717",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240716",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240715",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240712",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240711",
+      "adj_factor": 6.0581
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240710",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240709",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240708",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240705",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240704",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240703",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240702",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240701",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240628",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240627",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240626",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240625",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240624",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240621",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240620",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240619",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240618",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240617",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240614",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240613",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240612",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240611",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240607",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240606",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240605",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240604",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240603",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240531",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240530",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240529",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240528",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240527",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240524",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240523",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240522",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240521",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240520",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240517",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240516",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240515",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240514",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240513",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240510",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240509",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240508",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240507",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240506",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240430",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240429",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240426",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240425",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240424",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240423",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240422",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240419",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240418",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240417",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240416",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240415",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240412",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240411",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240410",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240409",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240408",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240403",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240402",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240401",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240329",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240328",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240327",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240326",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240325",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240322",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240321",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240320",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240319",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240318",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240315",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240314",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240313",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240312",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240311",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240308",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240307",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240306",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240305",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240304",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240301",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240229",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240228",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240227",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240226",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240223",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240222",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240221",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240220",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240219",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240208",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240207",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240206",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240205",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240202",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240201",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240131",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240130",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240129",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240126",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240125",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240124",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240123",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240122",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240119",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240118",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240117",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240116",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240115",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240112",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240111",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240110",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240109",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240108",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240105",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240104",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240103",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20240102",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231229",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231228",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231227",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231226",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231225",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231222",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231221",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231220",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231219",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231218",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231215",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231214",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231213",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231212",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231211",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231208",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231207",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231206",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231205",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231204",
+      "adj_factor": 5.714
+    },
+    {
+      "ts_code": "600036.SH",
+      "trade_date": "20231201",
+      "adj_factor": 5.714
+    }
+  ]
+}

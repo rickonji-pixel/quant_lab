@@ -1,0 +1,166 @@
+{
+  "provider": "Tushare via connected MCP",
+  "retrieved_at_utc": "2026-10-16 17:42:17 UTC",
+  "request": {
+    "exchange": "SZSE",
+    "start_date": "20240101",
+    "end_date": "20240131"
+  },
+  "rows": [
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240131",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240130",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240129",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240128",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240127",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240126",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240125",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240124",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240123",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240122",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240121",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240120",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240119",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240118",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240117",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240116",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240115",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240114",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240113",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240112",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240111",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240110",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240109",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240108",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240107",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240106",
+      "is_open": 0
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240105",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240104",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240103",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240102",
+      "is_open": 1
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20240101",
+      "is_open": 0
+    }
+  ]
+}

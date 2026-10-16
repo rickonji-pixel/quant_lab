@@ -1,0 +1,92 @@
+ M docs/DEVELOPMENT_HANDOFF.md
+ M packages/dataflows/src/dataflows/contract.py
+ M packages/dataflows/src/dataflows/facade.py
+ M packages/dataflows/src/dataflows/history_validation.py
+ M packages/dataflows/src/dataflows/tushare_stock.py
+ M packages/dataflows/tests/functional/test_tushare_stock_api.py
+ M packages/paper_trading_engine/README.md
+ M packages/paper_trading_engine/src/paper_trading_engine/cli.py
+ M packages/paper_trading_engine/src/paper_trading_engine/srt_advice_client.py
+ M packages/research_experiment/src/research_experiment/loader.py
+ M packages/research_experiment/tests/functional/test_rex_contracts.py
+ M packages/strategy_evaluator/README.md
+ M packages/strategy_evaluator/src/strategy_evaluator/__init__.py
+ M packages/strategy_manager/src/strategy_manager/models.py
+ M packages/strategy_runtime/README.md
+ M packages/strategy_runtime/src/strategy_runtime/runtime.py
+ M packages/strategy_runtime/src/strategy_runtime/strategy.py
+ M packages/strategy_runtime/tests/functional/test_public_runtime.py
+ M packages/strategy_runtime/tests/functional/test_s001_runtime.py
+ M packages/trading_execution_engine/src/trading_execution_engine/__init__.py
+ M packages/trading_execution_engine/src/trading_execution_engine/daily.py
+ M packages/trading_execution_engine/src/trading_execution_engine/historical.py
+ M packages/trading_execution_engine/src/trading_execution_engine/result.py
+ M packages/trading_execution_engine/tests/functional/test_execution_engine.py
+ M research/README.md
+ M research/registrations/registry.json
+ M src/czsc_trader/application/candidate_service.py
+ M src/czsc_trader/application/freeze_review_service.py
+ M src/czsc_trader/application/research_evaluation_service.py
+ M src/czsc_trader/application/review_data.py
+ M src/czsc_trader/backtesting/audit_adapter.py
+ M src/czsc_trader/backtesting/benchmarks.py
+ M src/czsc_trader/backtesting/execution_data.py
+ M src/czsc_trader/backtesting/result.py
+ M src/czsc_trader/backtesting/srt_bridge.py
+ M src/czsc_trader/cli/candidate_commands.py
+ M src/czsc_trader/research_tools/evaluation.py
+ M strategies/registry.json
+ M tests/functional/conftest.py
+ M tests/functional/test_candidate_runtime_execution.py
+ M tests/functional/test_srt_backtest_bridge.py
+?? .trae/
+?? agent.md
+?? docs/CASH_DIVIDEND_ACCOUNTING.md
+?? docs/OBJECTIVE_ONLY_REVIEW.md
+?? docs/quant_cpp_book.md
+?? docs/quant_cpp_book_ch4plus_rewrite.md
+?? docs/quant_cpp_book_examples/
+?? docs/quant_cpp_book_reviewed.md
+?? docs/从零重做量化系统设计.md
+?? experiments/S110/
+?? experiments/S111/
+?? experiments/S120/
+?? experiments/S121/
+?? experiments/S122/
+?? experiments/S123/
+?? experiments/S124/
+?? packages/dataflows/src/dataflows/tushare_dividend.py
+?? packages/dataflows/tests/functional/test_cash_dividends.py
+?? packages/paper_trading_engine/tests/functional/test_explicit_stock_runtime.py
+?? packages/strategy_evaluator/src/strategy_evaluator/objective_review.py
+?? packages/strategy_evaluator/tests/functional/test_objective_review.py
+?? packages/strategy_manager/tests/functional/test_objective_mandate.py
+?? packages/trading_execution_engine/src/trading_execution_engine/dividends.py
+?? quant_lab/
+?? research/S110/
+?? research/S111/
+?? research/S120/
+?? research/S121/
+?? research/S122/
+?? research/S123/
+?? research/S124/
+?? research/registrations/S110/
+?? research/registrations/S111/
+?? research/registrations/S120/
+?? research/registrations/S121/
+?? research/registrations/S122/
+?? research/registrations/S123/
+?? research/registrations/S124/
+?? src/czsc_trader/application/objective_freeze_service.py
+?? src/czsc_trader/application/objective_review_service.py
+?? src/czsc_trader/application/review_causality.py
+?? src/czsc_trader/application/rex_review_source.py
+?? src/czsc_trader/backtesting/SEALED_DATA.md
+?? src/czsc_trader/backtesting/sealed_data.py
+?? strategies/S111/
+?? strategies/deployments/S111-v1.json
+?? tests/functional/test_objective_freeze_workflow.py
+?? tests/functional/test_objective_review_workflow.py
+?? tests/functional/test_review_causality.py
+?? tests/functional/test_rex_review_source.py
+?? tests/functional/test_sealed_market_data.py

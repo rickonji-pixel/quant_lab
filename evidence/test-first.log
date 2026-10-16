@@ -1,0 +1,58 @@
+test_cash_shortage_atomic_rejection_and_lot (test_core.AccountTests.test_cash_shortage_atomic_rejection_and_lot) ... ok
+test_hand_calculation_and_idempotent_fills (test_core.AccountTests.test_hand_calculation_and_idempotent_fills) ... ok
+test_limit_prices_and_adverse_tick_rounding (test_core.AccountTests.test_limit_prices_and_adverse_tick_rounding) ... ok
+test_receivable_is_asset_but_not_cash (test_core.AccountTests.test_receivable_is_asset_but_not_cash) ... ok
+test_adjusted_prices_never_used_to_fill_or_value (test_core.DataAndTimelineTests.test_adjusted_prices_never_used_to_fill_or_value) ... ok
+test_bad_decision_cannot_report_own_performance (test_core.DataAndTimelineTests.test_bad_decision_cannot_report_own_performance) ... ok
+test_future_input_unknown_labels_and_unsupported_events (test_core.DataAndTimelineTests.test_future_input_unknown_labels_and_unsupported_events) ... ok
+test_future_price_changes_do_not_change_past_decisions (test_core.DataAndTimelineTests.test_future_price_changes_do_not_change_past_decisions) ... ok
+test_gap_rejects_fixed_quantity_and_last_day_not_liquidated (test_core.DataAndTimelineTests.test_gap_rejects_fixed_quantity_and_last_day_not_liquidated) ... FAIL
+test_invalid_prices_and_factors (test_core.DataAndTimelineTests.test_invalid_prices_and_factors) ... ok
+test_missing_duplicate_unsorted_and_factor_checks (test_core.DataAndTimelineTests.test_missing_duplicate_unsorted_and_factor_checks) ... ok
+test_price_limit_no_fill (test_core.DataAndTimelineTests.test_price_limit_no_fill) ... ok
+test_split_adjustment_account_and_raw_volume (test_core.DataAndTimelineTests.test_split_adjustment_account_and_raw_volume) ... ok
+test_analysis_artifacts_separate_from_account_and_symlinks_denied (test_execution.ExecutionTests.test_analysis_artifacts_separate_from_account_and_symlinks_denied) ... FAIL
+test_budget_survives_restart_and_no_new_task (test_execution.ExecutionTests.test_budget_survives_restart_and_no_new_task) ... ok
+test_crash_recovery_keeps_reserved_budget (test_execution.ExecutionTests.test_crash_recovery_keeps_reserved_budget) ... ok
+test_data_scope_and_field_refusals (test_execution.ExecutionTests.test_data_scope_and_field_refusals) ... ok
+test_failure_retained_and_consumes_budget (test_execution.ExecutionTests.test_failure_retained_and_consumes_budget) ... ok
+test_gateway_file_permissions_traversal_and_other_tasks (test_execution.ExecutionTests.test_gateway_file_permissions_traversal_and_other_tasks) ... ok
+test_global_single_writer_and_time_reservation (test_execution.ExecutionTests.test_global_single_writer_and_time_reservation) ... ok
+test_load_time_read_denied_and_account_file_write_denied (test_execution.ExecutionTests.test_load_time_read_denied_and_account_file_write_denied) ... ok
+test_network_fork_spawn_and_session_escape_denied (test_execution.ExecutionTests.test_network_fork_spawn_and_session_escape_denied) ... ok
+test_repeat_request_restart_recompute_and_conflict (test_execution.ExecutionTests.test_repeat_request_restart_recompute_and_conflict) ... ok
+test_result_tampering_detected_and_platform_snapshot_kept (test_execution.ExecutionTests.test_result_tampering_detected_and_platform_snapshot_kept) ... ok
+test_source_copy_used_even_if_working_file_changes (test_execution.ExecutionTests.test_source_copy_used_even_if_working_file_changes) ... ok
+test_stdout_and_artifact_limits_and_memory_threshold (test_execution.ExecutionTests.test_stdout_and_artifact_limits_and_memory_threshold) ... ok
+test_strategy_cannot_read_future_analysis_cache_or_saved_source (test_execution.ExecutionTests.test_strategy_cannot_read_future_analysis_cache_or_saved_source) ... ok
+test_timeout_kills_worker_no_background_child (test_execution.ExecutionTests.test_timeout_kills_worker_no_background_child) ... ok
+
+======================================================================
+FAIL: test_gap_rejects_fixed_quantity_and_last_day_not_liquidated (test_core.DataAndTimelineTests.test_gap_rejects_fixed_quantity_and_last_day_not_liquidated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/test_core.py", line 137, in test_gap_rejects_fixed_quantity_and_last_day_not_liquidated
+    self.assertEqual(out["daily"][-1]["market_value"],str(Decimal(out["daily"][-1]["raw_close"])*out["daily"][-1]["quantity"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1050.00' != '1050.0'
+- 1050.00
+?       -
++ 1050.0
+
+
+======================================================================
+FAIL: test_analysis_artifacts_separate_from_account_and_symlinks_denied (test_execution.ExecutionTests.test_analysis_artifacts_separate_from_account_and_symlinks_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/test_execution.py", line 167, in test_analysis_artifacts_separate_from_account_and_symlinks_denied
+    self.assertEqual(result['record']['status'],'completed',result['outcome'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'completed'
+- failed
++ completed
+ : {'error': 'Traceback (most recent call last):\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/runner.py", line 39, in compute\n    w.stop()  # seal files before collection, avoid symlink replacement races\n    ~~~~~~^^\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/sandbox.py", line 137, in stop\n    os.killpg(self.proc.pid, signal.SIGKILL)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/runner.py", line 37, in compute\n    with Worker(source, "analysis", limits, scratch, cfg["seed"]) as w:\n         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/sandbox.py", line 153, in __exit__\n    self.close()\n    ~~~~~~~~~~^^\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/sandbox.py", line 142, in close\n    self.stop()\n    ~~~~~~~~~^^\n  File "/Users/rickon/src/learn/mew_czsc_trader/quant_lab/tests/tmp/tmpc52jq6zf/runs/run-b2568b92029f4c27b3460b8a2efdda7d/platform/sandbox.py", line 137, in stop\n    os.killpg(self.proc.pid, signal.SIGKILL)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n', 'logs': [], 'status': 'failed'}
+
+----------------------------------------------------------------------
+Ran 28 tests in 4.556s
+
+FAILED (failures=2)

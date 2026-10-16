@@ -1,0 +1,2393 @@
+{
+  "provider": "Tushare via connected MCP",
+  "retrieved_at_utc": "2026-10-15 17:32:14 UTC",
+  "request": {
+    "exchange": "SSE",
+    "start_date": "20231201",
+    "end_date": "20241231"
+  },
+  "rows": [
+    {
+      "exchange": "SSE",
+      "cal_date": "20241231",
+      "is_open": 1,
+      "pretrade_date": "20241230"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241230",
+      "is_open": 1,
+      "pretrade_date": "20241227"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241229",
+      "is_open": 0,
+      "pretrade_date": "20241227"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241228",
+      "is_open": 0,
+      "pretrade_date": "20241227"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241227",
+      "is_open": 1,
+      "pretrade_date": "20241226"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241226",
+      "is_open": 1,
+      "pretrade_date": "20241225"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241225",
+      "is_open": 1,
+      "pretrade_date": "20241224"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241224",
+      "is_open": 1,
+      "pretrade_date": "20241223"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241223",
+      "is_open": 1,
+      "pretrade_date": "20241220"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241222",
+      "is_open": 0,
+      "pretrade_date": "20241220"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241221",
+      "is_open": 0,
+      "pretrade_date": "20241220"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241220",
+      "is_open": 1,
+      "pretrade_date": "20241219"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241219",
+      "is_open": 1,
+      "pretrade_date": "20241218"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241218",
+      "is_open": 1,
+      "pretrade_date": "20241217"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241217",
+      "is_open": 1,
+      "pretrade_date": "20241216"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241216",
+      "is_open": 1,
+      "pretrade_date": "20241213"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241215",
+      "is_open": 0,
+      "pretrade_date": "20241213"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241214",
+      "is_open": 0,
+      "pretrade_date": "20241213"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241213",
+      "is_open": 1,
+      "pretrade_date": "20241212"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241212",
+      "is_open": 1,
+      "pretrade_date": "20241211"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241211",
+      "is_open": 1,
+      "pretrade_date": "20241210"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241210",
+      "is_open": 1,
+      "pretrade_date": "20241209"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241209",
+      "is_open": 1,
+      "pretrade_date": "20241206"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241208",
+      "is_open": 0,
+      "pretrade_date": "20241206"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241207",
+      "is_open": 0,
+      "pretrade_date": "20241206"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241206",
+      "is_open": 1,
+      "pretrade_date": "20241205"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241205",
+      "is_open": 1,
+      "pretrade_date": "20241204"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241204",
+      "is_open": 1,
+      "pretrade_date": "20241203"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241203",
+      "is_open": 1,
+      "pretrade_date": "20241202"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241202",
+      "is_open": 1,
+      "pretrade_date": "20241129"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241201",
+      "is_open": 0,
+      "pretrade_date": "20241129"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241130",
+      "is_open": 0,
+      "pretrade_date": "20241129"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241129",
+      "is_open": 1,
+      "pretrade_date": "20241128"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241128",
+      "is_open": 1,
+      "pretrade_date": "20241127"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241127",
+      "is_open": 1,
+      "pretrade_date": "20241126"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241126",
+      "is_open": 1,
+      "pretrade_date": "20241125"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241125",
+      "is_open": 1,
+      "pretrade_date": "20241122"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241124",
+      "is_open": 0,
+      "pretrade_date": "20241122"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241123",
+      "is_open": 0,
+      "pretrade_date": "20241122"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241122",
+      "is_open": 1,
+      "pretrade_date": "20241121"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241121",
+      "is_open": 1,
+      "pretrade_date": "20241120"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241120",
+      "is_open": 1,
+      "pretrade_date": "20241119"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241119",
+      "is_open": 1,
+      "pretrade_date": "20241118"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241118",
+      "is_open": 1,
+      "pretrade_date": "20241115"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241117",
+      "is_open": 0,
+      "pretrade_date": "20241115"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241116",
+      "is_open": 0,
+      "pretrade_date": "20241115"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241115",
+      "is_open": 1,
+      "pretrade_date": "20241114"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241114",
+      "is_open": 1,
+      "pretrade_date": "20241113"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241113",
+      "is_open": 1,
+      "pretrade_date": "20241112"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241112",
+      "is_open": 1,
+      "pretrade_date": "20241111"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241111",
+      "is_open": 1,
+      "pretrade_date": "20241108"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241110",
+      "is_open": 0,
+      "pretrade_date": "20241108"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241109",
+      "is_open": 0,
+      "pretrade_date": "20241108"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241108",
+      "is_open": 1,
+      "pretrade_date": "20241107"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241107",
+      "is_open": 1,
+      "pretrade_date": "20241106"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241106",
+      "is_open": 1,
+      "pretrade_date": "20241105"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241105",
+      "is_open": 1,
+      "pretrade_date": "20241104"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241104",
+      "is_open": 1,
+      "pretrade_date": "20241101"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241103",
+      "is_open": 0,
+      "pretrade_date": "20241101"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241102",
+      "is_open": 0,
+      "pretrade_date": "20241101"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241101",
+      "is_open": 1,
+      "pretrade_date": "20241031"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241031",
+      "is_open": 1,
+      "pretrade_date": "20241030"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241030",
+      "is_open": 1,
+      "pretrade_date": "20241029"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241029",
+      "is_open": 1,
+      "pretrade_date": "20241028"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241028",
+      "is_open": 1,
+      "pretrade_date": "20241025"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241027",
+      "is_open": 0,
+      "pretrade_date": "20241025"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241026",
+      "is_open": 0,
+      "pretrade_date": "20241025"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241025",
+      "is_open": 1,
+      "pretrade_date": "20241024"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241024",
+      "is_open": 1,
+      "pretrade_date": "20241023"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241023",
+      "is_open": 1,
+      "pretrade_date": "20241022"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241022",
+      "is_open": 1,
+      "pretrade_date": "20241021"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241021",
+      "is_open": 1,
+      "pretrade_date": "20241018"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241020",
+      "is_open": 0,
+      "pretrade_date": "20241018"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241019",
+      "is_open": 0,
+      "pretrade_date": "20241018"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241018",
+      "is_open": 1,
+      "pretrade_date": "20241017"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241017",
+      "is_open": 1,
+      "pretrade_date": "20241016"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241016",
+      "is_open": 1,
+      "pretrade_date": "20241015"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241015",
+      "is_open": 1,
+      "pretrade_date": "20241014"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241014",
+      "is_open": 1,
+      "pretrade_date": "20241011"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241013",
+      "is_open": 0,
+      "pretrade_date": "20241011"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241012",
+      "is_open": 0,
+      "pretrade_date": "20241011"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241011",
+      "is_open": 1,
+      "pretrade_date": "20241010"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241010",
+      "is_open": 1,
+      "pretrade_date": "20241009"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241009",
+      "is_open": 1,
+      "pretrade_date": "20241008"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241008",
+      "is_open": 1,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241007",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241006",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241005",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241004",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241003",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241002",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20241001",
+      "is_open": 0,
+      "pretrade_date": "20240930"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240930",
+      "is_open": 1,
+      "pretrade_date": "20240927"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240929",
+      "is_open": 0,
+      "pretrade_date": "20240927"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240928",
+      "is_open": 0,
+      "pretrade_date": "20240927"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240927",
+      "is_open": 1,
+      "pretrade_date": "20240926"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240926",
+      "is_open": 1,
+      "pretrade_date": "20240925"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240925",
+      "is_open": 1,
+      "pretrade_date": "20240924"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240924",
+      "is_open": 1,
+      "pretrade_date": "20240923"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240923",
+      "is_open": 1,
+      "pretrade_date": "20240920"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240922",
+      "is_open": 0,
+      "pretrade_date": "20240920"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240921",
+      "is_open": 0,
+      "pretrade_date": "20240920"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240920",
+      "is_open": 1,
+      "pretrade_date": "20240919"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240919",
+      "is_open": 1,
+      "pretrade_date": "20240918"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240918",
+      "is_open": 1,
+      "pretrade_date": "20240913"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240917",
+      "is_open": 0,
+      "pretrade_date": "20240913"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240916",
+      "is_open": 0,
+      "pretrade_date": "20240913"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240915",
+      "is_open": 0,
+      "pretrade_date": "20240913"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240914",
+      "is_open": 0,
+      "pretrade_date": "20240913"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240913",
+      "is_open": 1,
+      "pretrade_date": "20240912"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240912",
+      "is_open": 1,
+      "pretrade_date": "20240911"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240911",
+      "is_open": 1,
+      "pretrade_date": "20240910"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240910",
+      "is_open": 1,
+      "pretrade_date": "20240909"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240909",
+      "is_open": 1,
+      "pretrade_date": "20240906"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240908",
+      "is_open": 0,
+      "pretrade_date": "20240906"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240907",
+      "is_open": 0,
+      "pretrade_date": "20240906"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240906",
+      "is_open": 1,
+      "pretrade_date": "20240905"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240905",
+      "is_open": 1,
+      "pretrade_date": "20240904"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240904",
+      "is_open": 1,
+      "pretrade_date": "20240903"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240903",
+      "is_open": 1,
+      "pretrade_date": "20240902"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240902",
+      "is_open": 1,
+      "pretrade_date": "20240830"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240901",
+      "is_open": 0,
+      "pretrade_date": "20240830"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240831",
+      "is_open": 0,
+      "pretrade_date": "20240830"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240830",
+      "is_open": 1,
+      "pretrade_date": "20240829"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240829",
+      "is_open": 1,
+      "pretrade_date": "20240828"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240828",
+      "is_open": 1,
+      "pretrade_date": "20240827"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240827",
+      "is_open": 1,
+      "pretrade_date": "20240826"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240826",
+      "is_open": 1,
+      "pretrade_date": "20240823"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240825",
+      "is_open": 0,
+      "pretrade_date": "20240823"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240824",
+      "is_open": 0,
+      "pretrade_date": "20240823"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240823",
+      "is_open": 1,
+      "pretrade_date": "20240822"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240822",
+      "is_open": 1,
+      "pretrade_date": "20240821"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240821",
+      "is_open": 1,
+      "pretrade_date": "20240820"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240820",
+      "is_open": 1,
+      "pretrade_date": "20240819"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240819",
+      "is_open": 1,
+      "pretrade_date": "20240816"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240818",
+      "is_open": 0,
+      "pretrade_date": "20240816"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240817",
+      "is_open": 0,
+      "pretrade_date": "20240816"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240816",
+      "is_open": 1,
+      "pretrade_date": "20240815"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240815",
+      "is_open": 1,
+      "pretrade_date": "20240814"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240814",
+      "is_open": 1,
+      "pretrade_date": "20240813"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240813",
+      "is_open": 1,
+      "pretrade_date": "20240812"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240812",
+      "is_open": 1,
+      "pretrade_date": "20240809"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240811",
+      "is_open": 0,
+      "pretrade_date": "20240809"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240810",
+      "is_open": 0,
+      "pretrade_date": "20240809"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240809",
+      "is_open": 1,
+      "pretrade_date": "20240808"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240808",
+      "is_open": 1,
+      "pretrade_date": "20240807"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240807",
+      "is_open": 1,
+      "pretrade_date": "20240806"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240806",
+      "is_open": 1,
+      "pretrade_date": "20240805"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240805",
+      "is_open": 1,
+      "pretrade_date": "20240802"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240804",
+      "is_open": 0,
+      "pretrade_date": "20240802"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240803",
+      "is_open": 0,
+      "pretrade_date": "20240802"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240802",
+      "is_open": 1,
+      "pretrade_date": "20240801"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240801",
+      "is_open": 1,
+      "pretrade_date": "20240731"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240731",
+      "is_open": 1,
+      "pretrade_date": "20240730"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240730",
+      "is_open": 1,
+      "pretrade_date": "20240729"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240729",
+      "is_open": 1,
+      "pretrade_date": "20240726"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240728",
+      "is_open": 0,
+      "pretrade_date": "20240726"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240727",
+      "is_open": 0,
+      "pretrade_date": "20240726"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240726",
+      "is_open": 1,
+      "pretrade_date": "20240725"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240725",
+      "is_open": 1,
+      "pretrade_date": "20240724"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240724",
+      "is_open": 1,
+      "pretrade_date": "20240723"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240723",
+      "is_open": 1,
+      "pretrade_date": "20240722"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240722",
+      "is_open": 1,
+      "pretrade_date": "20240719"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240721",
+      "is_open": 0,
+      "pretrade_date": "20240719"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240720",
+      "is_open": 0,
+      "pretrade_date": "20240719"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240719",
+      "is_open": 1,
+      "pretrade_date": "20240718"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240718",
+      "is_open": 1,
+      "pretrade_date": "20240717"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240717",
+      "is_open": 1,
+      "pretrade_date": "20240716"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240716",
+      "is_open": 1,
+      "pretrade_date": "20240715"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240715",
+      "is_open": 1,
+      "pretrade_date": "20240712"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240714",
+      "is_open": 0,
+      "pretrade_date": "20240712"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240713",
+      "is_open": 0,
+      "pretrade_date": "20240712"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240712",
+      "is_open": 1,
+      "pretrade_date": "20240711"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240711",
+      "is_open": 1,
+      "pretrade_date": "20240710"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240710",
+      "is_open": 1,
+      "pretrade_date": "20240709"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240709",
+      "is_open": 1,
+      "pretrade_date": "20240708"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240708",
+      "is_open": 1,
+      "pretrade_date": "20240705"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240707",
+      "is_open": 0,
+      "pretrade_date": "20240705"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240706",
+      "is_open": 0,
+      "pretrade_date": "20240705"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240705",
+      "is_open": 1,
+      "pretrade_date": "20240704"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240704",
+      "is_open": 1,
+      "pretrade_date": "20240703"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240703",
+      "is_open": 1,
+      "pretrade_date": "20240702"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240702",
+      "is_open": 1,
+      "pretrade_date": "20240701"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240701",
+      "is_open": 1,
+      "pretrade_date": "20240628"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240630",
+      "is_open": 0,
+      "pretrade_date": "20240628"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240629",
+      "is_open": 0,
+      "pretrade_date": "20240628"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240628",
+      "is_open": 1,
+      "pretrade_date": "20240627"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240627",
+      "is_open": 1,
+      "pretrade_date": "20240626"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240626",
+      "is_open": 1,
+      "pretrade_date": "20240625"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240625",
+      "is_open": 1,
+      "pretrade_date": "20240624"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240624",
+      "is_open": 1,
+      "pretrade_date": "20240621"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240623",
+      "is_open": 0,
+      "pretrade_date": "20240621"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240622",
+      "is_open": 0,
+      "pretrade_date": "20240621"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240621",
+      "is_open": 1,
+      "pretrade_date": "20240620"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240620",
+      "is_open": 1,
+      "pretrade_date": "20240619"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240619",
+      "is_open": 1,
+      "pretrade_date": "20240618"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240618",
+      "is_open": 1,
+      "pretrade_date": "20240617"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240617",
+      "is_open": 1,
+      "pretrade_date": "20240614"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240616",
+      "is_open": 0,
+      "pretrade_date": "20240614"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240615",
+      "is_open": 0,
+      "pretrade_date": "20240614"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240614",
+      "is_open": 1,
+      "pretrade_date": "20240613"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240613",
+      "is_open": 1,
+      "pretrade_date": "20240612"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240612",
+      "is_open": 1,
+      "pretrade_date": "20240611"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240611",
+      "is_open": 1,
+      "pretrade_date": "20240607"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240610",
+      "is_open": 0,
+      "pretrade_date": "20240607"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240609",
+      "is_open": 0,
+      "pretrade_date": "20240607"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240608",
+      "is_open": 0,
+      "pretrade_date": "20240607"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240607",
+      "is_open": 1,
+      "pretrade_date": "20240606"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240606",
+      "is_open": 1,
+      "pretrade_date": "20240605"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240605",
+      "is_open": 1,
+      "pretrade_date": "20240604"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240604",
+      "is_open": 1,
+      "pretrade_date": "20240603"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240603",
+      "is_open": 1,
+      "pretrade_date": "20240531"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240602",
+      "is_open": 0,
+      "pretrade_date": "20240531"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240601",
+      "is_open": 0,
+      "pretrade_date": "20240531"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240531",
+      "is_open": 1,
+      "pretrade_date": "20240530"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240530",
+      "is_open": 1,
+      "pretrade_date": "20240529"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240529",
+      "is_open": 1,
+      "pretrade_date": "20240528"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240528",
+      "is_open": 1,
+      "pretrade_date": "20240527"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240527",
+      "is_open": 1,
+      "pretrade_date": "20240524"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240526",
+      "is_open": 0,
+      "pretrade_date": "20240524"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240525",
+      "is_open": 0,
+      "pretrade_date": "20240524"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240524",
+      "is_open": 1,
+      "pretrade_date": "20240523"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240523",
+      "is_open": 1,
+      "pretrade_date": "20240522"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240522",
+      "is_open": 1,
+      "pretrade_date": "20240521"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240521",
+      "is_open": 1,
+      "pretrade_date": "20240520"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240520",
+      "is_open": 1,
+      "pretrade_date": "20240517"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240519",
+      "is_open": 0,
+      "pretrade_date": "20240517"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240518",
+      "is_open": 0,
+      "pretrade_date": "20240517"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240517",
+      "is_open": 1,
+      "pretrade_date": "20240516"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240516",
+      "is_open": 1,
+      "pretrade_date": "20240515"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240515",
+      "is_open": 1,
+      "pretrade_date": "20240514"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240514",
+      "is_open": 1,
+      "pretrade_date": "20240513"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240513",
+      "is_open": 1,
+      "pretrade_date": "20240510"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240512",
+      "is_open": 0,
+      "pretrade_date": "20240510"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240511",
+      "is_open": 0,
+      "pretrade_date": "20240510"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240510",
+      "is_open": 1,
+      "pretrade_date": "20240509"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240509",
+      "is_open": 1,
+      "pretrade_date": "20240508"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240508",
+      "is_open": 1,
+      "pretrade_date": "20240507"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240507",
+      "is_open": 1,
+      "pretrade_date": "20240506"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240506",
+      "is_open": 1,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240505",
+      "is_open": 0,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240504",
+      "is_open": 0,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240503",
+      "is_open": 0,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240502",
+      "is_open": 0,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240501",
+      "is_open": 0,
+      "pretrade_date": "20240430"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240430",
+      "is_open": 1,
+      "pretrade_date": "20240429"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240429",
+      "is_open": 1,
+      "pretrade_date": "20240426"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240428",
+      "is_open": 0,
+      "pretrade_date": "20240426"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240427",
+      "is_open": 0,
+      "pretrade_date": "20240426"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240426",
+      "is_open": 1,
+      "pretrade_date": "20240425"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240425",
+      "is_open": 1,
+      "pretrade_date": "20240424"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240424",
+      "is_open": 1,
+      "pretrade_date": "20240423"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240423",
+      "is_open": 1,
+      "pretrade_date": "20240422"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240422",
+      "is_open": 1,
+      "pretrade_date": "20240419"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240421",
+      "is_open": 0,
+      "pretrade_date": "20240419"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240420",
+      "is_open": 0,
+      "pretrade_date": "20240419"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240419",
+      "is_open": 1,
+      "pretrade_date": "20240418"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240418",
+      "is_open": 1,
+      "pretrade_date": "20240417"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240417",
+      "is_open": 1,
+      "pretrade_date": "20240416"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240416",
+      "is_open": 1,
+      "pretrade_date": "20240415"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240415",
+      "is_open": 1,
+      "pretrade_date": "20240412"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240414",
+      "is_open": 0,
+      "pretrade_date": "20240412"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240413",
+      "is_open": 0,
+      "pretrade_date": "20240412"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240412",
+      "is_open": 1,
+      "pretrade_date": "20240411"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240411",
+      "is_open": 1,
+      "pretrade_date": "20240410"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240410",
+      "is_open": 1,
+      "pretrade_date": "20240409"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240409",
+      "is_open": 1,
+      "pretrade_date": "20240408"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240408",
+      "is_open": 1,
+      "pretrade_date": "20240403"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240407",
+      "is_open": 0,
+      "pretrade_date": "20240403"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240406",
+      "is_open": 0,
+      "pretrade_date": "20240403"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240405",
+      "is_open": 0,
+      "pretrade_date": "20240403"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240404",
+      "is_open": 0,
+      "pretrade_date": "20240403"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240403",
+      "is_open": 1,
+      "pretrade_date": "20240402"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240402",
+      "is_open": 1,
+      "pretrade_date": "20240401"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240401",
+      "is_open": 1,
+      "pretrade_date": "20240329"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240331",
+      "is_open": 0,
+      "pretrade_date": "20240329"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240330",
+      "is_open": 0,
+      "pretrade_date": "20240329"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240329",
+      "is_open": 1,
+      "pretrade_date": "20240328"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240328",
+      "is_open": 1,
+      "pretrade_date": "20240327"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240327",
+      "is_open": 1,
+      "pretrade_date": "20240326"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240326",
+      "is_open": 1,
+      "pretrade_date": "20240325"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240325",
+      "is_open": 1,
+      "pretrade_date": "20240322"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240324",
+      "is_open": 0,
+      "pretrade_date": "20240322"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240323",
+      "is_open": 0,
+      "pretrade_date": "20240322"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240322",
+      "is_open": 1,
+      "pretrade_date": "20240321"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240321",
+      "is_open": 1,
+      "pretrade_date": "20240320"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240320",
+      "is_open": 1,
+      "pretrade_date": "20240319"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240319",
+      "is_open": 1,
+      "pretrade_date": "20240318"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240318",
+      "is_open": 1,
+      "pretrade_date": "20240315"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240317",
+      "is_open": 0,
+      "pretrade_date": "20240315"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240316",
+      "is_open": 0,
+      "pretrade_date": "20240315"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240315",
+      "is_open": 1,
+      "pretrade_date": "20240314"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240314",
+      "is_open": 1,
+      "pretrade_date": "20240313"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240313",
+      "is_open": 1,
+      "pretrade_date": "20240312"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240312",
+      "is_open": 1,
+      "pretrade_date": "20240311"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240311",
+      "is_open": 1,
+      "pretrade_date": "20240308"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240310",
+      "is_open": 0,
+      "pretrade_date": "20240308"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240309",
+      "is_open": 0,
+      "pretrade_date": "20240308"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240308",
+      "is_open": 1,
+      "pretrade_date": "20240307"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240307",
+      "is_open": 1,
+      "pretrade_date": "20240306"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240306",
+      "is_open": 1,
+      "pretrade_date": "20240305"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240305",
+      "is_open": 1,
+      "pretrade_date": "20240304"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240304",
+      "is_open": 1,
+      "pretrade_date": "20240301"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240303",
+      "is_open": 0,
+      "pretrade_date": "20240301"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240302",
+      "is_open": 0,
+      "pretrade_date": "20240301"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240301",
+      "is_open": 1,
+      "pretrade_date": "20240229"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240229",
+      "is_open": 1,
+      "pretrade_date": "20240228"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240228",
+      "is_open": 1,
+      "pretrade_date": "20240227"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240227",
+      "is_open": 1,
+      "pretrade_date": "20240226"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240226",
+      "is_open": 1,
+      "pretrade_date": "20240223"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240225",
+      "is_open": 0,
+      "pretrade_date": "20240223"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240224",
+      "is_open": 0,
+      "pretrade_date": "20240223"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240223",
+      "is_open": 1,
+      "pretrade_date": "20240222"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240222",
+      "is_open": 1,
+      "pretrade_date": "20240221"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240221",
+      "is_open": 1,
+      "pretrade_date": "20240220"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240220",
+      "is_open": 1,
+      "pretrade_date": "20240219"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240219",
+      "is_open": 1,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240218",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240217",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240216",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240215",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240214",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240213",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240212",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240211",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240210",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240209",
+      "is_open": 0,
+      "pretrade_date": "20240208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240208",
+      "is_open": 1,
+      "pretrade_date": "20240207"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240207",
+      "is_open": 1,
+      "pretrade_date": "20240206"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240206",
+      "is_open": 1,
+      "pretrade_date": "20240205"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240205",
+      "is_open": 1,
+      "pretrade_date": "20240202"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240204",
+      "is_open": 0,
+      "pretrade_date": "20240202"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240203",
+      "is_open": 0,
+      "pretrade_date": "20240202"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240202",
+      "is_open": 1,
+      "pretrade_date": "20240201"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240201",
+      "is_open": 1,
+      "pretrade_date": "20240131"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240131",
+      "is_open": 1,
+      "pretrade_date": "20240130"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240130",
+      "is_open": 1,
+      "pretrade_date": "20240129"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240129",
+      "is_open": 1,
+      "pretrade_date": "20240126"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240128",
+      "is_open": 0,
+      "pretrade_date": "20240126"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240127",
+      "is_open": 0,
+      "pretrade_date": "20240126"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240126",
+      "is_open": 1,
+      "pretrade_date": "20240125"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240125",
+      "is_open": 1,
+      "pretrade_date": "20240124"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240124",
+      "is_open": 1,
+      "pretrade_date": "20240123"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240123",
+      "is_open": 1,
+      "pretrade_date": "20240122"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240122",
+      "is_open": 1,
+      "pretrade_date": "20240119"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240121",
+      "is_open": 0,
+      "pretrade_date": "20240119"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240120",
+      "is_open": 0,
+      "pretrade_date": "20240119"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240119",
+      "is_open": 1,
+      "pretrade_date": "20240118"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240118",
+      "is_open": 1,
+      "pretrade_date": "20240117"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240117",
+      "is_open": 1,
+      "pretrade_date": "20240116"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240116",
+      "is_open": 1,
+      "pretrade_date": "20240115"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240115",
+      "is_open": 1,
+      "pretrade_date": "20240112"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240114",
+      "is_open": 0,
+      "pretrade_date": "20240112"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240113",
+      "is_open": 0,
+      "pretrade_date": "20240112"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240112",
+      "is_open": 1,
+      "pretrade_date": "20240111"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240111",
+      "is_open": 1,
+      "pretrade_date": "20240110"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240110",
+      "is_open": 1,
+      "pretrade_date": "20240109"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240109",
+      "is_open": 1,
+      "pretrade_date": "20240108"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240108",
+      "is_open": 1,
+      "pretrade_date": "20240105"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240107",
+      "is_open": 0,
+      "pretrade_date": "20240105"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240106",
+      "is_open": 0,
+      "pretrade_date": "20240105"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240105",
+      "is_open": 1,
+      "pretrade_date": "20240104"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240104",
+      "is_open": 1,
+      "pretrade_date": "20240103"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240103",
+      "is_open": 1,
+      "pretrade_date": "20240102"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240102",
+      "is_open": 1,
+      "pretrade_date": "20231229"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20240101",
+      "is_open": 0,
+      "pretrade_date": "20231229"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231231",
+      "is_open": 0,
+      "pretrade_date": "20231229"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231230",
+      "is_open": 0,
+      "pretrade_date": "20231229"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231229",
+      "is_open": 1,
+      "pretrade_date": "20231228"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231228",
+      "is_open": 1,
+      "pretrade_date": "20231227"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231227",
+      "is_open": 1,
+      "pretrade_date": "20231226"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231226",
+      "is_open": 1,
+      "pretrade_date": "20231225"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231225",
+      "is_open": 1,
+      "pretrade_date": "20231222"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231224",
+      "is_open": 0,
+      "pretrade_date": "20231222"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231223",
+      "is_open": 0,
+      "pretrade_date": "20231222"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231222",
+      "is_open": 1,
+      "pretrade_date": "20231221"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231221",
+      "is_open": 1,
+      "pretrade_date": "20231220"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231220",
+      "is_open": 1,
+      "pretrade_date": "20231219"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231219",
+      "is_open": 1,
+      "pretrade_date": "20231218"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231218",
+      "is_open": 1,
+      "pretrade_date": "20231215"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231217",
+      "is_open": 0,
+      "pretrade_date": "20231215"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231216",
+      "is_open": 0,
+      "pretrade_date": "20231215"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231215",
+      "is_open": 1,
+      "pretrade_date": "20231214"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231214",
+      "is_open": 1,
+      "pretrade_date": "20231213"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231213",
+      "is_open": 1,
+      "pretrade_date": "20231212"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231212",
+      "is_open": 1,
+      "pretrade_date": "20231211"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231211",
+      "is_open": 1,
+      "pretrade_date": "20231208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231210",
+      "is_open": 0,
+      "pretrade_date": "20231208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231209",
+      "is_open": 0,
+      "pretrade_date": "20231208"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231208",
+      "is_open": 1,
+      "pretrade_date": "20231207"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231207",
+      "is_open": 1,
+      "pretrade_date": "20231206"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231206",
+      "is_open": 1,
+      "pretrade_date": "20231205"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231205",
+      "is_open": 1,
+      "pretrade_date": "20231204"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231204",
+      "is_open": 1,
+      "pretrade_date": "20231201"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231203",
+      "is_open": 0,
+      "pretrade_date": "20231201"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231202",
+      "is_open": 0,
+      "pretrade_date": "20231201"
+    },
+    {
+      "exchange": "SSE",
+      "cal_date": "20231201",
+      "is_open": 1,
+      "pretrade_date": "20231130"
+    }
+  ]
+}

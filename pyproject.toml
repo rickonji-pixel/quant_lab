@@ -1,0 +1,10 @@
+[project]
+name = "quant-lab"
+version = "0.3.0"
+description = "A small, auditable daily research and backtest platform"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.quant_lab]
+execution_platform = "macOS/Linux subprocess; optional macOS sandbox-exec"
+entrypoint = "python3 -B main.py"

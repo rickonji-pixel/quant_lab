@@ -1,0 +1,19 @@
+{
+  "preserved_files": 600,
+  "changed_files": [],
+  "valid_runs": 31,
+  "expected_legacy_rejections": [
+    {
+      "task": "stage1-hand",
+      "run_id": "run-45800576afc24398953a041e04bbbcfe",
+      "reason": "分析结果材料不完整"
+    },
+    {
+      "task": "stage1-real",
+      "run_id": "run-a729348891f74a0f81ee4fecb605c70f",
+      "reason": "分析结果材料不完整"
+    }
+  ],
+  "current_platform_sha256": "b5585dfd97d1b57cfcffc92edd0b4a7ce790c727cd9ebd22ae4fd4ac234a05b7",
+  "regression_used_current_platform": true
+}

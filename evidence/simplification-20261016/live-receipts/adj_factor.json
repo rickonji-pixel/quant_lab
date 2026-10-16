@@ -1,0 +1,121 @@
+{
+  "provider": "Tushare via connected MCP",
+  "retrieved_at_utc": "2026-10-16 17:42:17 UTC",
+  "request": {
+    "ts_code": "000001.SZ",
+    "start_date": "20240101",
+    "end_date": "20240131"
+  },
+  "rows": [
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240131",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240130",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240129",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240126",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240125",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240124",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240123",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240122",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240119",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240118",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240117",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240116",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240115",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240112",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240111",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240110",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240109",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240108",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240105",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240104",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240103",
+      "adj_factor": 116.713
+    },
+    {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240102",
+      "adj_factor": 116.713
+    }
+  ]
+}

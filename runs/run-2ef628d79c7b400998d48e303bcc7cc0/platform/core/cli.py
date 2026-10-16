@@ -1,0 +1,74 @@
+"""Human/developer CLI and bound research gateway; separate actual command sets."""
+import argparse
+import json
+import sys
+from pathlib import Path
+from core.common import LabError, dumps, read_json
+from core.research import OPERATIONS, Platform
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="量化研究平台第一阶段（只读历史回放，不接账户）")
+    sub = parser.add_subparsers(dest="command",required=True)
+    dev = sub.add_parser("developer",help="人用开发入口：导入数据、创建任务、运行工程测试")
+    devsub = dev.add_subparsers(dest="action",required=True)
+    devsub.add_parser("import-example")
+    prepare = devsub.add_parser("prepare-data", help="按标的、日期联网取数或导入原始响应；不创建或扩展研究任务")
+    prepare.add_argument("--symbol", required=True)
+    prepare.add_argument("--start", required=True, help="含前置历史，YYYY-MM-DD")
+    prepare.add_argument("--end", required=True)
+    method = prepare.add_mutually_exclusive_group(required=True)
+    method.add_argument("--plan", action="store_true", help="输出六个数据请求，供已连接的 Tushare 工具执行")
+    method.add_argument("--fetch", action="store_true", help="使用环境变量 TUSHARE_TOKEN 实际联网取数")
+    method.add_argument("--receipts", help="导入六份已保存的原始响应 JSON；不联网")
+    create = devsub.add_parser("create-task")
+    create.add_argument("task")
+    create.add_argument("--config",required=True)
+    serve = sub.add_parser("research",help="绑定单任务的研究接入；启动即提供说明与剩余额度")
+    serve.add_argument("task")
+    for name in sorted(OPERATIONS):
+        p = sub.add_parser(name,help="直接命令方式（宿主权限仍由启动者负责）")
+        p.add_argument("task")
+        p.add_argument("--request",default="{}",help="JSON 对象；复杂请求使用 --request-file")
+        p.add_argument("--request-file")
+        if name in ("run_analysis","run_backtest"):
+            p.add_argument("--source",required=True,help="研究工作区相对路径，例如 strategies/buy_hold.py")
+            p.add_argument("--request-id",required=True)
+    args = parser.parse_args()
+    try:
+        p = Platform(ROOT)
+        if args.command == "developer":
+            if args.action == "import-example":
+                from core.import_tushare import import_fixed
+                value = {"data_version":import_fixed(ROOT)}
+            elif args.action == "prepare-data":
+                from core.prepare_data import request_plan, fetch_documents, load_documents, prepare_data
+                plan = request_plan(args.symbol, args.start, args.end)
+                if args.plan:
+                    value = {"requests": plan, "meaning": "仅生成请求，不联网；dividend 为该标的全部分红记录，其他接口严格使用所给日期"}
+                else:
+                    documents = fetch_documents(args.symbol, args.start, args.end) if args.fetch else load_documents(args.receipts)
+                    value = prepare_data(ROOT, args.symbol, args.start, args.end, documents)
+            else:
+                value = p.create_task(args.task,read_json(args.config))
+        elif args.command == "research":
+            from core.gateway import serve
+            serve(ROOT,args.task,sys.stdin,sys.stdout)
+            return
+        else:
+            request = read_json(args.request_file) if args.request_file else json.loads(args.request)
+            if args.command in ("run_analysis","run_backtest"):
+                from core.gateway import ResearchGateway
+                path = ResearchGateway(ROOT,args.task).workspace_path(args.source)
+                request.update(source=path.read_text(encoding="utf-8"),request_id=args.request_id)
+            value = p.dispatch(args.task,args.command,**request)
+        print(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False))
+    except (LabError,KeyError,ValueError,TypeError,OSError) as exc:
+        print(dumps({"error":str(exc)}),file=sys.stderr)
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

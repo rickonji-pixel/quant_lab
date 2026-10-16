@@ -1,0 +1,37 @@
+{
+  "platform_sha256": "9c38a3b3026f40911581f503a42d4d1a677c18db4d650be567e6626420c9e7f5",
+  "test_log": "evidence/design-rebuild/tests.log",
+  "matches_previous_business_results": [
+    "hand/buy_hold",
+    "hand/ma5",
+    "hand/buy_hold_replay",
+    "hand/analysis",
+    "real/buy_hold",
+    "real/ma5",
+    "real/buy_hold_replay",
+    "real/analysis"
+  ],
+  "rejected_legacy_records": [
+    {
+      "task": "stage1-hand",
+      "run_id": "run-45800576afc24398953a041e04bbbcfe",
+      "reason": "分析结果材料不完整"
+    },
+    {
+      "task": "stage1-real",
+      "run_id": "run-a729348891f74a0f81ee4fecb605c70f",
+      "reason": "分析结果材料不完整"
+    }
+  ],
+  "task_files_unchanged": true,
+  "root_python_files": [
+    "main.py"
+  ],
+  "unique_backtest_loop": "core/backtest.py:run",
+  "design_source": {
+    "path": "docs/从零重做量化系统设计.md",
+    "sha256": "4bb347e51d6fab90881d1434e7d1b50d9d5ad83907bae824cbf5ccd77ca4c3b1"
+  },
+  "outside_files_checked_unchanged": 13375
+}
+Verified historical and new records: 24
