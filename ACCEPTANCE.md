@@ -1,3 +1,21 @@
+# A 研究目标 / E 实验目录调整
+
+日期：2026-10-17。新研究统一放到 `research/A-xxxx/`，整个目标的工作文件和平台材料都在目标目录内。每个实验使用 E-xxx 子目录，分析代码、策略代码和笔记集中存放。目标级 platform/task.json 记录范围、总额度和运行索引；实验级 platform/run-编号/ 保存实际源码、参数、数据、平台代码副本、日志和结果。
+
+新计算必须指定 experiment_id；源码关联到本实验文件，工作文件与提交内容不一致时拒绝，工作文件之后的编辑不改写旧运行。不同 E 共用 A 的范围和预算，同请求编号不能改绑实验。文件入口支持实验内普通子目录，同时拒绝跨目标、写 platform、路径逃逸和符号链接。旧任务、运行及工作样例保留原路径并继续核验。
+
+功能实现、文档和工程示例已完成。完整测试 **74 项全部通过，47.221 秒**，其中 12 项新增测试覆盖目录、代码和产物归属、预算、重复请求、失败修正、运行中查询、恢复、命令行及跨目标/路径拒绝。见 [完整测试日志](evidence/goal-experiment-layout/tests-full.log)。
+
+实际工程示例 [A-9001](research/A-9001/README.md) 使用原有手工数据，包含 E-001 的分析和持有回测、E-002 的固定均线回测及同输入复算，共四次实际运行。完整交互和索引在该目标的 [platform](research/A-9001/platform/demo-summary.json) 内，同输入复算结果一致。该示例只是目录联调，没有开始第二阶段策略研究。
+
+[材料核查](evidence/goal-experiment-layout/verification.json) 确认旧历史文件保持原样，31 条旧运行核验通过，两条已知不完整的早期记录仍拒绝，四条新记录使用本次平台源码。此前的说明保存在 [previous-docs](evidence/goal-experiment-layout/previous-docs/)。
+
+按用户要求，在上述实现、说明、74 项测试和工程示例全部完成之后，另做了一次代码复查。临时目录实际复现了两处问题：复制目标记录后未核对读取位置，以及本机大小写不敏感时 Platform 可绕过 platform 名称检查。两处均已修复并增加回归测试；修复后完整重跑 **76 项全部通过，43.537 秒**，日志见 [复查后测试](evidence/goal-experiment-layout/tests-after-review.log)。
+
+复查结论及修复后的实际复现检查见 [review-final.json](evidence/goal-experiment-layout/review-final.json)；没有遗留已知的本次改动问题。使用最终代码又跑通了 [A-9002](research/A-9002/README.md)，其中两个 E、四次运行均通过核验，[结果索引](research/A-9002/platform/demo-summary.json) 保存在目标内部。A-9001 保留复查前的工程记录，A-9002 是复查后验证，旧材料未改写。
+
+---
+
 # 独立仓库迁移验收
 
 日期：2026-10-17。项目已迁到 `/Users/rickon/src/learn/quant_lab`，远端为 [quant_lab](https://e.coding.net/xverse-git/rickon-self/quant_lab.git)，沿用新仓库已有的 `master` 分支。源码、设计文档、示例数据、任务和历史运行都在独立仓库内；老项目中的 `quant_lab/` 已移走，迁移时的源副本暂存在系统临时目录，位置记录在下方核查文件。

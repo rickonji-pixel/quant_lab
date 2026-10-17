@@ -34,8 +34,9 @@ def main():
         p.add_argument("--request",default="{}",help="JSON 对象；复杂请求使用 --request-file")
         p.add_argument("--request-file")
         if name in ("run_analysis","run_backtest"):
-            p.add_argument("--source",required=True,help="研究工作区相对路径，例如 strategies/buy_hold.py")
+            p.add_argument("--source",required=True,help="工作文件相对路径，例如 research/A-0001/E-001/strategy.py")
             p.add_argument("--request-id",required=True)
+            p.add_argument("--experiment", help="本次实验编号，例如 E-001；也可从源码路径推断")
     args = parser.parse_args()
     try:
         p = Platform(ROOT)
@@ -63,6 +64,12 @@ def main():
                 from core.gateway import ResearchGateway
                 path = ResearchGateway(ROOT,args.task).workspace_path(args.source)
                 request.update(source=path.read_text(encoding="utf-8"),request_id=args.request_id)
+                from core.workspace import is_goal
+                if is_goal(args.task):
+                    request["experiment_id"] = args.experiment or request.get("experiment_id") or Path(args.source).parts[2]
+                    request["source_path"] = args.source
+                elif args.experiment:
+                    raise LabError("实验编号只用于 A 编号研究目标")
             value = p.dispatch(args.task,args.command,**request)
         print(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False))
     except (LabError,KeyError,ValueError,TypeError,OSError) as exc:

@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from core.common import LabError, atomic_json, date, digest, dumps, identifier, immutable_text, read_json, require, today_utc
 from core.account import validate_rules
-from core import data, records, report
+from core import data, records, report, workspace
 from core.records import platform_version
 
 OPERATIONS = {"inspect_data", "run_analysis", "run_backtest", "compare_runs", "read_run"}
@@ -38,12 +38,20 @@ class Platform:
             yield f.fileno()
 
     def path(self, task):
+        if workspace.is_goal(task):
+            return workspace.safe_path(self.root, f"research/{task}/platform/task.json")
         return self.root / "tasks" / (identifier(task) + ".json")
+
+    def rejection_directory(self, task):
+        if workspace.is_goal(task):
+            return workspace.safe_path(self.root, f"research/{task}/platform/rejections")
+        return self.root / "tasks/rejections" / identifier(task)
 
     def state(self, task):
         p = self.path(task)
         require(p.is_file(), "研究任务不存在；研究入口不能自行新建任务")
         state = read_json(p)
+        require(state.get("task_id") == task, "研究任务编号与读取位置不一致，停止执行")
         require(digest(state["config"]) == state["config_hash"], "任务配置被修改，停止执行")
         return state
 
@@ -67,6 +75,11 @@ class Platform:
             require(type(limits["output_bytes"]) is int and 1024 <= limits["output_bytes"] <= 4*1024*1024, "输出上限应在 1 KiB 至 4 MiB")
             require(set(config["allowed_operations"]) <= OPERATIONS, "任务包含不支持的操作")
             value = {"task_id": task, "created_at": today_utc(), "config": config, "config_hash": digest(config), "runs": [], "rejections": []}
+            if workspace.is_goal(task):
+                require(isinstance(config["purpose"], str) and 0 < len(config["purpose"].strip()) <= 4000, "研究目标必须是简短的非空文字")
+                note = workspace.goal_directory(self.root, task) / "README.md"
+                if not note.exists():
+                    immutable_text(note, "# "+task+"\n\n"+config["purpose"]+"\n\n各次实验放在 E-xxx/，代码和实验笔记放在对应实验内；运行材料由平台保存。\n")
             immutable_text(self.path(task), dumps(value)+"\n")
             return self.summary(value)
 
@@ -98,9 +111,13 @@ class Platform:
         counts = {k: sum(r["kind"] == k for r in state["runs"]) for k in ("backtests", "analyses", "checks")}
         seconds = sum(r.get("charged_seconds", r["reserved_seconds"]) for r in state["runs"])
         budget = state["config"]["budget"]
-        return {"task_id": state["task_id"], "config": state["config"], "used": {**counts, "seconds": round(seconds, 6)},
+        result = {"task_id": state["task_id"], "config": state["config"], "used": {**counts, "seconds": round(seconds, 6)},
                 "remaining": {**{k: budget[k]-v for k,v in counts.items()}, "seconds": round(max(0,budget["total_seconds"]-seconds), 6)},
-                "runs": state["runs"], "rejections": state["rejections"] + [read_json(p) for p in sorted((self.root / "tasks" / "rejections" / state["task_id"]).glob("*.json"))], "research_boundary": "第一阶段通过统一入口记录与核验；外部自行计算不能直接作为平台结果，外层工具权限不是本阶段完成条件"}
+                "runs": state["runs"], "rejections": state["rejections"] + [read_json(p) for p in sorted(self.rejection_directory(state["task_id"]).glob("*.json"))], "research_boundary": "第一阶段通过统一入口记录与核验；外部自行计算不能直接作为平台结果，外层工具权限不是本阶段完成条件"}
+
+        if workspace.is_goal(state["task_id"]):
+            result["workspace"] = workspace.describe(self.root, state)
+        return result
 
     def snapshot(self, task):
         # Atomic task files are readable while the writer owns its lock.
@@ -149,12 +166,12 @@ class Platform:
             except (TypeError, ValueError):
                 request_hash = "invalid_request_encoding"
             rejection = {"at": today_utc(), "operation": operation, "request_hash": request_hash, "reason": str(exc)[:2000]}
-            atomic_json(self.root / "tasks" / "rejections" / identifier(task) / (uuid.uuid4().hex+".json"), rejection)
+            atomic_json(self.rejection_directory(task) / (uuid.uuid4().hex+".json"), rejection)
             raise LabError(str(exc)) from None
 
-    @staticmethod
-    def request_identity(state, operation, request):
-        require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"}, "计算请求包含未授权配置；额度、数据、费用只能由人用入口设置")
+    def request_identity(self, state, operation, request):
+        extra = {"experiment_id", "source_path"} if workspace.is_goal(state["task_id"]) else set()
+        require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"} | extra, "计算请求包含未授权配置；额度、数据、费用只能由人用入口设置")
         request_id = identifier(request["request_id"])
         source = request["source"]
         require(isinstance(source, str) and 0 < len(source.encode()) <= 65536, "源码必须是 1 至 65536 字节")
@@ -163,8 +180,12 @@ class Platform:
         require(type(seed) is int and 0 <= seed <= 2**32-1, "随机种子范围错误")
         question = request.get("question", "接口与工程样例检查")
         require(isinstance(question, str) and 0 < len(question) <= 4000, "研究问题必须是简短文字")
-        return request_id, digest({"operation": operation, "source": source, "params": params, "seed": seed, "question": question,
-                                  "retry_of": request.get("retry_of"), "config_hash": state["config_hash"]})
+        identity = {"operation": operation, "source": source, "params": params, "seed": seed, "question": question,
+                    "retry_of": request.get("retry_of"), "config_hash": state["config_hash"]}
+        experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
+        if experiment:
+            identity.update(experiment_id=experiment, source_path=source_path)
+        return request_id, digest(identity)
 
     def execute(self, state, operation, request, lock_fd):
         request_id, fingerprint = self.request_identity(state, operation, request)
@@ -183,18 +204,30 @@ class Platform:
         remaining = self.summary(state)["remaining"]
         require(remaining[kind] > 0, "本轮次数额度已用完；研究员不能续开任务")
         require(remaining["seconds"] >= cfg["limits"]["seconds"], "剩余总时间不足以预留下一次计算上限")
+        experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
+        if experiment:
+            working_source = workspace.workspace_path(self.root, state["task_id"], source_path)
+            if working_source.exists():
+                require(working_source.read_text(encoding="utf-8") == source, "实验源码文件与提交内容不同；请先更新对应工作文件再提交")
+            else:
+                immutable_text(working_source, source)
         run_id = "run-"+uuid.uuid4().hex
-        run_dir = self.root / "runs" / run_id
-        run_dir.mkdir()
+        location = {"run_id": run_id, "experiment_id": experiment}
+        run_dir = workspace.run_directory(self.root, state, location)
+        run_dir.mkdir(parents=True)
         snapshot = {"operation": operation, "params": params, "seed": seed, "question": question, "scope": cfg["scope"], "rules": cfg["rules"],
                     "data_version": cfg["data_version"], "source_sha256": digest(source.encode()), "limits": cfg["limits"], "retry_of": retry_of,
-                    "platform": platform_version(), "record_version": 3, "task_id": state["task_id"],
+                    "platform": platform_version(), "record_version": 4 if experiment else 3, "task_id": state["task_id"],
                     "run_id": run_id, "request_id": request_id, "config_hash": state["config_hash"],
                     "execution_mode": cfg.get("execution_mode", "process"),
                     "random_policy": "seed_and_load_once_per_worker; preflight_and_backtest_use_separate_workers"}
+        if experiment:
+            snapshot.update(experiment_id=experiment, source_path=source_path)
         records.save_inputs(run_dir, snapshot, source, bundle)
         rec = {"run_id": run_id, "request_id": request_id, "request_hash": fingerprint, "input_sha256": digest(snapshot), "kind": kind, "status": "running",
                "reserved_seconds": cfg["limits"]["seconds"], "accepted_at": today_utc()}
+        if experiment:
+            rec["experiment_id"] = experiment
         state["runs"].append(rec)
         atomic_json(self.path(state["task_id"]), state)  # durable charge BEFORE launch
         started = time.monotonic()
@@ -237,9 +270,9 @@ class Platform:
     def read_run(self, state, run_id, date=None, trade_id=None):
         rec = next((x for x in state["runs"] if x["run_id"] == run_id), None)
         require(rec is not None, "运行编号不属于当前任务")
-        path = self.root / "runs" / identifier(run_id)
+        path = workspace.run_directory(self.root, state, rec)
         cfg, outcome = records.verify_run(path, rec)
-        if cfg.get("record_version") in (2, 3):
+        if cfg.get("record_version") in (2, 3, 4):
             require(cfg["task_id"] == state["task_id"] and cfg["config_hash"] == state["config_hash"], "运行所属任务不符")
         if rec["status"] not in ("completed", "failed"):
             outcome = {"status": rec["status"], "error": rec.get("error", "计算尚未完成提交"),

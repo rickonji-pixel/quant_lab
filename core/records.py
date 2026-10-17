@@ -3,7 +3,7 @@ import platform
 import sys
 from pathlib import Path, PurePosixPath
 
-from core import backtest, data
+from core import backtest, data, workspace
 from core.common import LabError, atomic_json, digest, dumps, immutable_text, read_json, require
 
 
@@ -73,10 +73,16 @@ def verify_run(directory, record, expected_snapshot=None, committed=True):
         require(digest(snapshot) == record["input_sha256"], "历史运行输入被修改")
         if expected_snapshot is not None:
             require(snapshot == expected_snapshot, "运行输入与已接收内容不符")
-        if snapshot.get("record_version") in (2, 3):
+        if snapshot.get("record_version") in (2, 3, 4):
             require(snapshot["run_id"] == record["run_id"] and snapshot["request_id"] == record["request_id"], "运行编号与材料不符")
-        if snapshot.get("record_version") == 3:
+        if snapshot.get("record_version") in (3, 4):
             require(snapshot.get("execution_mode") in ("process", "seatbelt"), "缺少实际执行方式")
+        if snapshot.get("record_version") == 4:
+            require(workspace.is_goal(snapshot["task_id"]), "运行缺少 A 编号研究目标")
+            experiment = workspace.experiment_id(snapshot["experiment_id"])
+            require(record.get("experiment_id") == experiment, "实验编号与运行材料不符")
+            _, source_path = workspace.submission_location(directory, snapshot["task_id"], snapshot["operation"], snapshot)
+            require(snapshot["source_path"] == source_path, "运行缺少对应实验源码路径")
         require(digest((directory / "source.py").read_bytes()) == snapshot["source_sha256"], "历史源码副本被修改")
         bundle = read_json(directory / "data.json")
         require(digest(bundle) == snapshot["data_version"], "历史数据副本被修改")

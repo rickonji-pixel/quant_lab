@@ -1,8 +1,8 @@
 """Bound-task JSON-lines tool gateway. No shell, admin operation or arbitrary path."""
-import re
 from pathlib import Path
 from core.common import LabError, dumps, require
 from core.research import OPERATIONS, Platform
+from core import workspace
 
 
 class ResearchGateway:
@@ -16,10 +16,9 @@ class ResearchGateway:
                 "task": self.platform.dispatch(self.task,"read_run")}
 
     def workspace_path(self, value):
-        require(isinstance(value,str) and re.fullmatch(r"(?:strategies|analyses|notes)/[A-Za-z0-9_-]{1,80}\.(?:py|md|txt|json)",value), "只能访问研究工作区的一层普通文件")
-        path = self.platform.root / value
-        require(not path.is_symlink() and not path.parent.is_symlink() and path.resolve().is_relative_to(self.platform.root), "禁止符号链接或目录逃逸")
-        return path
+        if workspace.is_goal(self.task):
+            self.platform.state(self.task)
+        return workspace.workspace_path(self.platform.root, self.task, value)
 
     def call(self, request):
         require(isinstance(request,dict) and set(request) == {"operation","arguments"}, "请求只允许 operation 和 arguments；不接受 role、task、root")
@@ -30,6 +29,7 @@ class ResearchGateway:
             path = self.workspace_path(args["path"])
             if op == "write_file":
                 require(isinstance(args["content"],str) and len(args["content"].encode()) <= 65536, "研究文件过大")
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(args["content"], encoding="utf-8")
                 return {"saved":args["path"],"label":"研究工作文件；不能覆盖机器结果"}
             require(path.stat().st_size <= 65536,"研究文件过大")

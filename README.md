@@ -24,20 +24,93 @@ quant_lab/
     runner.py             执行一次分析或回测，处理超时和日志
     runner_entry.py        启动已保存的平台副本
     sandbox.py / worker.py 脚本进程和资源限制
+    workspace.py          A 研究目标、E 实验和平台材料的目录约定
     gateway.py / cli.py    研究接入和命令行
     common.py / fixtures.py 公共函数和手工测试数据
-  strategies/             候选策略源码
-  analyses/               分析源码
-  notes/                  人或 AI 的解释，与机器结果分开
+  research/A-xxxx/         一个研究目标的整个周期，详见下节
+  strategies/ / analyses/ / notes/  旧工程样例工作文件，保留兼容
   config/                 人设置的任务配置
   data/                   原始响应和固定数据版本
-  tasks/                  已用额度、运行索引和拒绝记录
-  runs/                   每次运行的源码、数据、平台副本及结果
+  tasks/ / runs/          旧样例记录；tasks/.writer.lock 为全局计算锁
   tests/ / scripts/       工程测试和固定示例
   evidence/               验证输出；旧记录继续保留
 ```
 
 `research.py` 安排计算，`runner.py` 管理一次执行；它们都调用 `backtest.run`，没有第二套逐日回测。账户接收已确定的成交再记账，不判断历史成交。查询时的账本核对和统计复算不调用策略，也不重新撮合，因此不扣回测次数。
+
+## 研究目标与实验目录
+
+每个研究目标用一个 `A-xxxx` 编号，例如 `A-0001`；该目标下的每次实验用 `E-xxx` 子目录，例如 `E-001`。整个目标的代码、笔记、范围、额度和结果都归在同一个 A 目录：
+
+```text
+research/
+  A-0001/
+    README.md                     目标、整体进度、实验索引和最终结论
+    notes.md                      可选的目标级笔记
+    platform/
+      task.json                   平台保存的固定范围、配置、额度和运行索引
+      rejections/*.json           平台保存的拒绝记录
+    E-001/
+      analysis.py                 本次实验的分析代码
+      strategy.py                 本次实验的策略代码
+      notes.md                    实验依据、过程和结论
+      platform/
+        run-编号/
+          source.py               这次实际执行的源码副本
+          input.json              参数、种子、A/E 归属及平台代码快照
+          data.json               本次固定数据副本
+          outcome.json            完成结果或失败原因，回测含订单、成交和账本
+          supervisor.log          执行日志
+          research_artifacts/     分析脚本生成的表格、图等
+          platform/core/          这次使用的平台源码副本
+    E-002/
+      ...
+```
+
+A 是研究目标，E 是该目标下的实验，`run-编号` 是一次实际分析或回测。一次实验可以先分析再回测，也可以包含修正和复算，因此一个 E 下可能有多个运行。E 编号只在各自 A 内唯一；目标下各实验共用任务的范围和总额度。改变想法或参数进行下一次实验时使用新 E 编号，不把一次新实验当作重新开额度。
+
+新目标编号为 `A-` 加 4 至 12 位数字，实验编号为 `E-` 加 3 至 12 位数字。目标由人使用开发入口建立，AI 可在已有目标内写新的实验工作文件，不需要另建任务。旧样例沿用原任务名及根目录，历史文件不迁写。
+
+例如，由人明确配置后创建目标并启动：
+
+```bash
+python3 -B main.py developer create-task A-0001 --config /path/to/goal-config.json
+python3 -B main.py research A-0001
+```
+
+平台会创建目标目录，保存配置并生成 README；启动研究时同时返回目标目录、已有实验及其运行编号。AI 用现有文件入口写 `research/A-0001/E-001/analysis.py`、`strategy.py` 和 `notes.md`，所需普通子目录自动创建。目标级可写 README.md、notes.md；实验内可写 `.py/.md/.txt/.json/.csv/.svg` 工作文件，最多三层普通子目录。平台目录由平台维护，文件入口拒绝跨目标、路径逃逸及符号链接。
+
+新目标的计算请求必须带 `experiment_id`；请求编号在整个 A 内唯一，建议使用 `E-001-analysis-v1` 这种名字。提交实际源码时，平台默认关联该实验的 `analysis.py` 或 `strategy.py`；文件不存在就保存这份提交源码，已有文件内容不一致则明确拒绝，要求先更新工作文件。可用 `source_path` 指明本实验下的其他 Python 文件。运行只执行保存的副本，后续编辑工作文件不改变旧运行。
+
+```json
+{
+  "operation": "run_analysis",
+  "arguments": {
+    "experiment_id": "E-001",
+    "request_id": "E-001-analysis-v1",
+    "source": "def analyze(data, params, output_dir): return {\"rows\": len(data)}",
+    "params": {},
+    "question": "检查本次实验的数据输入"
+  }
+}
+```
+
+也可以从实际工作文件直接提交；实验编号可由路径推断，显式提供时必须一致：
+
+```bash
+python3 -B main.py run_backtest A-0001 --experiment E-001 --source research/A-0001/E-001/strategy.py --request-id E-001-backtest-v1
+python3 -B main.py read_run A-0001
+```
+
+恢复研究时，先查 A 的状态，再读目标 README 和对应实验的 notes.md；用运行编号查询或比较结果。原始数据版本仍由公共数据能力保存，每次运行也有数据副本，便于按目标追溯材料。每份源码目前独立提交，辅助函数放在该源码中；工作目录里其他 Python 文件不会自动作为依赖装入研究进程。
+
+目录工程示例已经固定为手工数据，不进行策略搜索：
+
+```bash
+python3 -B scripts/goal_workspace_demo.py --goal A-9002
+```
+
+它在一个 A 下建立两个 E，完成分析、两条固定策略、一次同输入复算，并把交互和结果索引存到该 A 的 platform 内；已有目标不会重置，重复请求只查旧记录。
 
 ## 运行方法
 
@@ -121,7 +194,7 @@ result = inspect_data(root, "stage1-rebuild-real", fields=["date", "raw_close", 
 state = read_run(root, "stage1-rebuild-real")
 ```
 
-计算请求提交 `request_id`（请求编号）、`source`（实际源码）、`params`（参数）、`question`（研究问题）及可选 `seed`（随机种子）、`retry_of`（关联原运行）。资金、费用、标的、数据版本和额度由已有任务确定。命令行用 `--source strategies/文件.py --request-id 编号`，其余参数通过 `--request` 或 `--request-file` 传入。
+新 A 目标还需提交 `experiment_id`（实验编号）；计算请求提交 `request_id`（请求编号）、`source`（实际源码）、`params`（参数）、`question`（研究问题）及可选 `seed`（随机种子）、`retry_of`（关联原运行）。资金、费用、标的、数据版本和额度由已有任务确定。新研究命令行用 `--source research/A-xxxx/E-xxx/文件.py --request-id 编号`，其余参数通过 `--request` 或 `--request-file` 传入。
 
 `read_run` 的筛选形状为 `{"run_id":"运行编号","date":"2024-07-11"}`；`compare_runs` 为 `{"run_ids":["运行编号一","运行编号二"]}`。比较条件包含资金、期间、成交费用、数据和平台运行环境；不一致时返回具体差异，不给相对基准差额。交易次数指实际成交笔数，期末持仓按市值计入资产。
 
@@ -151,7 +224,7 @@ def decide(history, holding, params):
 - 金额用十进制计算、分项费用取到分。回测截止时不虚构卖出，保留现金、持仓和应收款。
 - 运行先保存源码、配置、数据和平台副本，再持久记录额度，之后执行已保存的副本。单写入者文件锁避免重复启动；错误、超时和中断保留，相同请求不会再次扣次数。
 - 完成后自动核对文件内容、版本、决策日期、订单关联、账本及统计。保存成功状态失败，就不返回成功。中断记录即使留下计算结果，也不能进入比较。
-- 查询及比较再次检查原始材料，包括保存的平台代码。指纹有助于发现差异，但不能阻止同权限者一起修改文件和指纹。AI 解释另存 `notes/`。
+- 查询及比较再次检查原始材料，包括保存的平台代码。指纹有助于发现差异，但不能阻止同权限者一起修改文件和指纹。AI 解释写入对应 A/E 的 README 或 notes.md。
 
 普通进程能够读取宿主上有权限的其他文件，也能够联网，因此不能声称完整安全隔离或杜绝主动绕过。平台正常调用只传入截至当日的历史，这是一项输入约定，不是普通进程的文件访问限制。明确选择系统沙箱时，才限制脚本读取工作区外文件、写平台文件、联网及派生进程；它仍不限制外层 AI 工具。
 
