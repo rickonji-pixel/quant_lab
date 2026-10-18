@@ -170,6 +170,8 @@ python3 -B main.py inspect_data A-9007 --request '{"fields":["date","raw_close",
 
 本项目独立读取 `config/tushare.local.json` 中的 `token`。它已被 Git 忽略，示例模板是 `config/tushare.example.json`；新克隆时复制模板并填入自己的令牌。已有本地配置优先，不再搜索老仓库或父目录的 `.env`；没有本地配置时才读取显式设置的 `TUSHARE_TOKEN` 环境变量。空白或损坏的本地配置直接报错，不悄悄回退。令牌不放在命令参数、源码、日志或运行材料里。
 
+账号权限说明（用户于 2026-10-19 确认）：账号积分很高，绝大部分接口可调用，且已付费开通 **A 股个股分钟级、A 股 ETF 分钟级、美股日线** 数据。AI 应主动评估并使用这些能力，具体研究要求见 [Tushare 使用指引](RESEARCH.md#主动用好-tushare-数据能力)。当前导入和回测的支持范围需单独核对；新增频率或市场先完成相应适配。
+
 配置好后可通过 HTTPS 实际联网取数。本机 Python 默认没有根证书时，程序会加载 macOS 自带的 `/etc/ssl/cert.pem`；仍校验证书和域名，不修改系统设置，也不忽略显式指定的证书配置：
 
 ```bash
