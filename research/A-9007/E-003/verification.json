@@ -1,0 +1,111 @@
+{
+  "stopped_after_experiments": [
+    "E-001",
+    "E-002",
+    "E-003"
+  ],
+  "same_research_inputs": {
+    "source_sha256": true,
+    "params": true,
+    "seed": true,
+    "scope": true,
+    "rules": true,
+    "data_version": true,
+    "platform": true,
+    "random_policy": true,
+    "execution_mode": true
+  },
+  "same_result_sections": {
+    "metrics": true,
+    "daily": true,
+    "decisions": true,
+    "orders": true,
+    "fills": true,
+    "ledger": true,
+    "assumptions": true,
+    "evidence_limit": true
+  },
+  "entire_outcome_identical": true,
+  "outcome_sha256": "8a60cf7cef710274199b1c6618d79eb4c978bf49516f9ce8f9d5343383e8f2e5",
+  "source_sha256": "8a8c1bfe5f60eec9dbdce88c55bdae2282d4a139d2a9289f3fd7df7d03e3b36a",
+  "platform_sha256": "2aadf178eec6ef6a643f5d3d52cb50afb868afd088e22f933c666b927055f910",
+  "config_hash_unchanged": true,
+  "all_six_runs_completed_and_verified": true,
+  "comparison": {
+    "comparable": true,
+    "differences": [],
+    "rows": [
+      {
+        "run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1,
+        "net_profit_difference_from_first": "0.00"
+      },
+      {
+        "run_id": "run-d9e6ed5512824b65ad8f3201dbd73b86",
+        "ending_cash": "5549.80",
+        "ending_quantity": 12100,
+        "ending_receivable": "0",
+        "final_equity": "111908.80",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12346470",
+        "net_profit": "11908.80",
+        "return": "0.11908800",
+        "total_fees": "1529.20",
+        "trade_count": 29,
+        "net_profit_difference_from_first": "-24781.92"
+      },
+      {
+        "run_id": "run-d15c646e773141d3a45059a88ff29df2",
+        "ending_cash": "6112.93",
+        "ending_quantity": 12900,
+        "ending_receivable": "0",
+        "final_equity": "119503.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12021021",
+        "net_profit": "19503.93",
+        "return": "0.19503930",
+        "total_fees": "579.07",
+        "trade_count": 11,
+        "net_profit_difference_from_first": "-17186.79"
+      },
+      {
+        "run_id": "run-826a96fea08b427aa0e33474ed31af9e",
+        "ending_cash": "6112.93",
+        "ending_quantity": 12900,
+        "ending_receivable": "0",
+        "final_equity": "119503.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12021021",
+        "net_profit": "19503.93",
+        "return": "0.19503930",
+        "total_fees": "579.07",
+        "trade_count": 11,
+        "net_profit_difference_from_first": "-17186.79"
+      }
+    ],
+    "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+  },
+  "used": {
+    "backtests": 4,
+    "analyses": 2,
+    "checks": 0,
+    "seconds": 71.474846
+  },
+  "remaining": {
+    "backtests": 2,
+    "analyses": 2,
+    "checks": 1,
+    "seconds": 528.525154
+  },
+  "rejections": [],
+  "meaning": "通过五个研究入口查询及核验后比较现有材料，不新增计算。复算一致只证明本次确定性，不证明未来收益。"
+}

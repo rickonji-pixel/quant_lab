@@ -16,6 +16,7 @@ class ResearchGateway:
                 "task": self.platform.dispatch(self.task,"read_run")}
 
     def workspace_path(self, value):
+        require(not self.platform.is_archived(self.task), "历史样例已经归档，请通过 read_run 查看材料，不再使用旧工作目录")
         if workspace.is_goal(self.task):
             self.platform.state(self.task)
         return workspace.workspace_path(self.platform.root, self.task, value)

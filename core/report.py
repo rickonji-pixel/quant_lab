@@ -21,8 +21,8 @@ def metrics(initial_cash, daily, fills):
             "ending_quantity": last["quantity"], "ending_cash": last["cash"], "ending_receivable": last["receivable"]}
 
 
-def compare(runs):
-    require(2 <= len(runs) <= 20, "比较需要 2 至 20 个运行编号")
+def compare(runs, statistics=None):
+    require(2 <= len(runs) <= 21, "内部比较最多20个候选加1个基准")
     for run in runs:
         require(run["record"]["status"] == "completed" and run["input"]["operation"] == "run_backtest"
                 and run["outcome"]["status"] == "completed", "只比较已完成且材料核验通过的平台账户回测")
@@ -34,8 +34,12 @@ def compare(runs):
     if any(r["input"]["platform"] != runs[0]["input"]["platform"] for r in runs[1:]):
         differences.append("platform_version")
     rows = [{"run_id": r["record"]["run_id"], **r["outcome"]["result"]["metrics"]} for r in runs]
+    from core.diagnostics import returns, sharpe
+    for row, run in zip(rows, runs):
+        row["sharpe"] = sharpe([r["return"] for r in returns(run["outcome"]["result"])], statistics)
     if not differences:
         for row in rows:
             row["net_profit_difference_from_first"] = str(number(row["net_profit"])-number(rows[0]["net_profit"]))
     return {"comparable": not differences, "differences": differences, "rows": rows,
+            "trade_count_definition": "成交笔数，不是完整买卖往返次数",
             "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"}

@@ -1,0 +1,94 @@
+{
+  "comparison": {
+    "comparable": true,
+    "differences": [],
+    "rows": [
+      {
+        "run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1,
+        "net_profit_difference_from_first": "0.00"
+      },
+      {
+        "run_id": "run-d9e6ed5512824b65ad8f3201dbd73b86",
+        "ending_cash": "5549.80",
+        "ending_quantity": 12100,
+        "ending_receivable": "0",
+        "final_equity": "111908.80",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12346470",
+        "net_profit": "11908.80",
+        "return": "0.11908800",
+        "total_fees": "1529.20",
+        "trade_count": 29,
+        "net_profit_difference_from_first": "-24781.92"
+      },
+      {
+        "run_id": "run-d15c646e773141d3a45059a88ff29df2",
+        "ending_cash": "6112.93",
+        "ending_quantity": 12900,
+        "ending_receivable": "0",
+        "final_equity": "119503.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12021021",
+        "net_profit": "19503.93",
+        "return": "0.19503930",
+        "total_fees": "579.07",
+        "trade_count": 11,
+        "net_profit_difference_from_first": "-17186.79"
+      }
+    ],
+    "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+  },
+  "read_run_aggregations": {
+    "metrics": {
+      "ending_cash": "6112.93",
+      "ending_quantity": 12900,
+      "ending_receivable": "0",
+      "final_equity": "119503.93",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.12021021",
+      "net_profit": "19503.93",
+      "return": "0.19503930",
+      "total_fees": "579.07",
+      "trade_count": 11
+    },
+    "holding_days": 165,
+    "total_days": 242,
+    "mean_close_exposure": "0.6435633475893217506089357996",
+    "slippage_vs_raw_open": "1501.00",
+    "rejected_orders": [],
+    "dividend_ledger": [
+      {
+        "assumed_tax": "1064.00",
+        "cash_after": "4981.38",
+        "cash_delta": "0",
+        "date": "2024-07-12",
+        "eligible_quantity": 13300,
+        "gross": "5320.00",
+        "id": "ex-cash-20240712",
+        "kind": "dividend_receivable",
+        "quantity_after": 13300,
+        "quantity_delta": 0,
+        "receivable": "4256.00"
+      },
+      {
+        "cash_after": "9237.38",
+        "cash_delta": "4256.00",
+        "date": "2024-07-12",
+        "id": "pay-cash-20240712",
+        "kind": "dividend_paid",
+        "quantity_after": 13300,
+        "quantity_delta": 0
+      }
+    ]
+  }
+}

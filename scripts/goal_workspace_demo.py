@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from core import fixtures
+from core import periods, fixtures
 from core.common import dumps, immutable_text, read_json, require
 from core.data import save_version
 from core.gateway import ResearchGateway
@@ -17,18 +17,23 @@ from core.workspace import is_goal
 def main():
     parser = argparse.ArgumentParser(description="A/E 目录工程示例，不开展策略搜索，不重置已有目标")
     parser.add_argument("--goal", default="A-9001")
-    task = parser.parse_args().goal
+    parser.add_argument("--output", required=True, help="独立工程工作区，例如 /tmp/quant-goal-demo；不能使用项目根目录或正式研究目录")
+    args = parser.parse_args()
+    task = args.goal
+    output = Path(args.output).expanduser().resolve()
+    require(output != ROOT and not output.is_relative_to(ROOT / "research"), "演示必须使用独立工作区，不能写正式研究目录")
     require(is_goal(task), "示例必须使用 A 研究目标编号")
-    p = Platform(ROOT)
-    config = {"scope": fixtures.scope(), "data_version": save_version(ROOT, fixtures.bundle()), "rules": fixtures.rules(),
+    p = Platform(output)
+    config = {"scope": fixtures.scope(), "data_version": save_version(output, fixtures.bundle()), "rules": fixtures.rules(),
               "budget": {"analyses": 1, "backtests": 1, "checks": 3, "total_seconds": 60},
               "limits": {"seconds": 10, "memory_mb": 128, "output_bytes": 1048576},
               "allowed_operations": sorted(OPERATIONS),
               "purpose": "A/E 目录工程示例：手工小数据，E-001 持有与价格概览，E-002 固定均线及同输入复算；不搜索参数，不作为策略研究结论。"}
     if not p.path(task).exists():
         p.create_task(task, config)
+    config["partition"] = periods.partition(config["scope"], fixtures.bundle())
     require(p.state(task)["config"] == config, "已有目标配置不同，不覆盖或续开")
-    g = ResearchGateway(ROOT, task)
+    g = ResearchGateway(output, task)
     transcript = [{"session": g.session()}]
 
     def call(operation, **arguments):
@@ -37,15 +42,15 @@ def main():
         return response
 
     def write(path, content):
-        location = ROOT / path
+        location = output / path
         if location.exists():
             require(location.read_text() == content, "已有工作文件不同，不覆盖："+path)
         else:
             call("write_file", path=path, content=content)
 
-    overview = (ROOT / "analyses/overview.py").read_text()
-    hold = (ROOT / "strategies/buy_hold.py").read_text()
-    ma = (ROOT / "strategies/ma5.py").read_text()
+    overview = (ROOT / "examples/analyses/overview.py").read_text()
+    hold = (ROOT / "examples/strategies/buy_hold.py").read_text()
+    ma = (ROOT / "examples/strategies/ma5.py").read_text()
     for relative, content in (("E-001/analysis.py", overview), ("E-001/strategy.py", hold), ("E-002/strategy.py", ma)):
         write(f"research/{task}/"+relative, content)
     runs = {}

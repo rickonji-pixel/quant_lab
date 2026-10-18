@@ -151,7 +151,7 @@ open({str(marker)!r}, "w").write(str(child.pid))
 
     def test_preflight_and_real_run_use_separate_strategy_state(self):
         from core.prepare_data import build_bundle, load_documents
-        bundle = build_bundle("600036.SH", "2023-12-01", "2024-12-31", load_documents(ROOT / "data/source"))
+        bundle = build_bundle("600036.SH", "2023-12-01", "2024-12-31", load_documents(ROOT / "tests/fixtures/tushare-600036/source"))
         cfg = copy.deepcopy(self.cfg)
         cfg["data_version"] = save_version(self.root, bundle)
         cfg["scope"] = {"symbol": "600036.SH", "frequency": "1d", "price_type": "hfq", "history_start": "2023-12-01", "start": "2024-01-01", "end": "2024-01-05"}

@@ -1,0 +1,22 @@
+test_analysis_batch_cannot_be_declared_as_one_account_trial (test_stage3.StageThreeTests.test_analysis_batch_cannot_be_declared_as_one_account_trial) ... ok
+test_budget_exhaustion_is_incomplete_and_recovery_keeps_charge (test_stage3.StageThreeTests.test_budget_exhaustion_is_incomplete_and_recovery_keeps_charge) ... ok
+test_different_screened_rules_cannot_use_identical_replays (test_stage3.StageThreeTests.test_different_screened_rules_cannot_use_identical_replays) ... ok
+test_fresh_account_has_no_pre_start_dividend_eligibility (test_stage3.StageThreeTests.test_fresh_account_has_no_pre_start_dividend_eligibility) ... ok
+test_holdout_only_selected_and_reselection_never_resets_independence (test_stage3.StageThreeTests.test_holdout_only_selected_and_reselection_never_resets_independence) ... ok
+test_latest_inspection_uses_acceptance_order_after_reload (test_stage3.StageThreeTests.test_latest_inspection_uses_acceptance_order_after_reload) ... ok
+test_missing_history_and_changed_freeze_parameters_do_not_pass (test_stage3.StageThreeTests.test_missing_history_and_changed_freeze_parameters_do_not_pass) ... ok
+test_multiple_candidates_need_explicit_choice_and_repeat_not_new_trial (test_stage3.StageThreeTests.test_multiple_candidates_need_explicit_choice_and_repeat_not_new_trial) ... ok
+test_negative_criterion_is_strategy_rejection_not_run_failure (test_stage3.StageThreeTests.test_negative_criterion_is_strategy_rejection_not_run_failure) ... ok
+test_new_research_invalidates_submission_but_exact_replay_does_not (test_stage3.StageThreeTests.test_new_research_invalidates_submission_but_exact_replay_does_not) ... ok
+test_partition_blocks_inspection_analysis_backtest_and_old_result_query (test_stage3.StageThreeTests.test_partition_blocks_inspection_analysis_backtest_and_old_result_query) ... ok
+test_required_unavailable_statistic_defers_and_actual_interruption_recovers (test_stage3.StageThreeTests.test_required_unavailable_statistic_defers_and_actual_interruption_recovers) ... ok
+test_single_candidate_checks_freeze_load_and_tamper (test_stage3.StageThreeTests.test_single_candidate_checks_freeze_load_and_tamper) ... ok
+test_walk_forward_order_quota_and_no_concatenation (test_stage3.StageThreeTests.test_walk_forward_order_quota_and_no_concatenation) ... ok
+test_calendar_three_year_boundary_and_nine_months (test_stage3.StatisticsTests.test_calendar_three_year_boundary_and_nine_months) ... ok
+test_pbo_hand_rank_examples (test_stage3.StatisticsTests.test_pbo_hand_rank_examples) ... ok
+test_sharpe_hand_and_degenerate (test_stage3.StatisticsTests.test_sharpe_hand_and_degenerate) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 203.496s
+
+OK

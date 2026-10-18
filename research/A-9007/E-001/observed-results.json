@@ -1,0 +1,139 @@
+{
+  "comparison": {
+    "comparable": true,
+    "differences": [],
+    "rows": [
+      {
+        "run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1,
+        "net_profit_difference_from_first": "0.00"
+      },
+      {
+        "run_id": "run-d9e6ed5512824b65ad8f3201dbd73b86",
+        "ending_cash": "5549.80",
+        "ending_quantity": 12100,
+        "ending_receivable": "0",
+        "final_equity": "111908.80",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12346470",
+        "net_profit": "11908.80",
+        "return": "0.11908800",
+        "total_fees": "1529.20",
+        "trade_count": 29,
+        "net_profit_difference_from_first": "-24781.92"
+      }
+    ],
+    "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+  },
+  "read_run_aggregations": [
+    {
+      "run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+      "metrics": {
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1
+      },
+      "holding_days": 241,
+      "total_days": 242,
+      "mean_close_exposure": "0.9300113822364921362361780450",
+      "slippage_vs_raw_open": "144.00",
+      "rejected_orders": [],
+      "dividend_ledger": [
+        {
+          "assumed_tax": "1152.00",
+          "cash_after": "5506.72",
+          "cash_delta": "0",
+          "date": "2024-07-12",
+          "eligible_quantity": 14400,
+          "gross": "5760.00",
+          "id": "ex-cash-20240712",
+          "kind": "dividend_receivable",
+          "quantity_after": 14400,
+          "quantity_delta": 0,
+          "receivable": "4608.00"
+        },
+        {
+          "cash_after": "10114.72",
+          "cash_delta": "4608.00",
+          "date": "2024-07-12",
+          "id": "pay-cash-20240712",
+          "kind": "dividend_paid",
+          "quantity_after": 14400,
+          "quantity_delta": 0
+        }
+      ]
+    },
+    {
+      "run_id": "run-d9e6ed5512824b65ad8f3201dbd73b86",
+      "metrics": {
+        "ending_cash": "5549.80",
+        "ending_quantity": 12100,
+        "ending_receivable": "0",
+        "final_equity": "111908.80",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12346470",
+        "net_profit": "11908.80",
+        "return": "0.11908800",
+        "total_fees": "1529.20",
+        "trade_count": 29
+      },
+      "holding_days": 159,
+      "total_days": 242,
+      "mean_close_exposure": "0.6227731978366995047104328066",
+      "slippage_vs_raw_open": "3865.00",
+      "rejected_orders": [
+        {
+          "decision_date": "2024-04-29",
+          "execution_date": "2024-04-30",
+          "id": "order-10",
+          "quantity": 13500,
+          "reason": "成交价超出日内范围，未成交",
+          "reference_raw_close": "7.07",
+          "side": "sell",
+          "status": "rejected"
+        }
+      ],
+      "dividend_ledger": [
+        {
+          "assumed_tax": "1040.00",
+          "cash_after": "4990.20",
+          "cash_delta": "0",
+          "date": "2024-07-12",
+          "eligible_quantity": 13000,
+          "gross": "5200.00",
+          "id": "ex-cash-20240712",
+          "kind": "dividend_receivable",
+          "quantity_after": 13000,
+          "quantity_delta": 0,
+          "receivable": "4160.00"
+        },
+        {
+          "cash_after": "9150.20",
+          "cash_delta": "4160.00",
+          "date": "2024-07-12",
+          "id": "pay-cash-20240712",
+          "kind": "dividend_paid",
+          "quantity_after": 13000,
+          "quantity_delta": 0
+        }
+      ]
+    }
+  ],
+  "meaning": "仅汇总五入口返回的已核验结果，不新建账户或重新匹配成交"
+}

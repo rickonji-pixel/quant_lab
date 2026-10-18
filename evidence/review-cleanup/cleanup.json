@@ -1,0 +1,104 @@
+{
+  "removed": [
+    {
+      "path": "archive",
+      "files": 763,
+      "bytes": 10814639
+    },
+    {
+      "path": "research/A-9001",
+      "files": 112,
+      "bytes": 911914
+    },
+    {
+      "path": "evidence/experiment-platform-version",
+      "files": 11,
+      "bytes": 217618
+    },
+    {
+      "path": "evidence/goal-experiment-layout",
+      "files": 12,
+      "bytes": 238910
+    },
+    {
+      "path": "evidence/shared-platform-snapshots",
+      "files": 10,
+      "bytes": 191396
+    },
+    {
+      "path": "evidence/directory-cleanup",
+      "files": 7,
+      "bytes": 178767
+    },
+    {
+      "path": "evidence/stage3/engineering-20261018",
+      "files": 176,
+      "bytes": 2157181
+    },
+    {
+      "path": "evidence/stage3/final-20261018",
+      "files": 176,
+      "bytes": 2167533
+    },
+    {
+      "path": "evidence/stage3/accepted-20261018/workspace",
+      "files": 174,
+      "bytes": 1905134
+    },
+    {
+      "path": "evidence/stage3/verification/before-protected-files.json",
+      "files": 1,
+      "bytes": 149710
+    },
+    {
+      "path": "artifacts/platform/d4b8835de5590fba62f7acd687422a48aeb7074cbe41357f187d11d3481369a3",
+      "files": 21,
+      "bytes": 109539
+    },
+    {
+      "path": "artifacts/platform/35f28696fdfe6165f5fe46159395a37486ce316714ad2b2071bd41b5b441fcd7",
+      "files": 21,
+      "bytes": 114223
+    },
+    {
+      "path": "artifacts/platform/b917963dd38d35afd47bd01c01e8b582808d00ac639d8c61f4123f4f993d2899",
+      "files": 21,
+      "bytes": 113422
+    },
+    {
+      "path": "artifacts/platform/2c9eb226829da1cf09d7ca691338225523ac4a0062f5244da00859c8e5c02b3b",
+      "files": 21,
+      "bytes": 109553
+    },
+    {
+      "path": "artifacts/platform/adb260c324f1e477cc898e46778aa8512ec92419f34679d6bb94807b4badd0f8",
+      "files": 21,
+      "bytes": 113492
+    },
+    {
+      "path": "data/receipts/1b135627e8d422ce903c9334b6e2e679d48c3a172b47ff0da588ca70a5e309ec",
+      "files": 6,
+      "bytes": 30443
+    },
+    {
+      "path": "data/012adfdc56c33fc2808bd65daa47e7251dc9a5817d1ccf4be86c8f89cd523d2a.json",
+      "files": 1,
+      "bytes": 1863
+    },
+    {
+      "path": "data/75251e30de5f046efbef187b2cdda1f695cbe933a720e6e288ddb4dfb03e6136.json",
+      "files": 1,
+      "bytes": 8025
+    }
+  ],
+  "removed_files": 1555,
+  "removed_bytes": 19533362,
+  "local_recovery_archive": "/tmp/quant-lab-cleanup-20261018-235343.tar.gz",
+  "retained_research": [
+    "A-9007"
+  ],
+  "protected_files": 115,
+  "protected_unchanged": true,
+  "test_fixture_moved": "tests/fixtures/tushare-600036",
+  "note": "旧工程生成材料按用户本轮要求清除；原第三阶段验收记录描述清理前状态。"
+}

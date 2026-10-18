@@ -47,9 +47,9 @@ class PrepareDataTests(unittest.TestCase):
                 prepare_data(root, "000001.SZ", "2024-01-06", "2024-01-09", docs)
 
     def test_existing_real_receipts_keep_prices_factors_and_dividend(self):
-        docs = load_documents(ROOT / "data/source")
+        docs = load_documents(ROOT / "tests/fixtures/tushare-600036/source")
         b = build_bundle("600036.SH", "2023-12-01", "2024-12-31", docs)
-        old = read_json(ROOT / "data/92349e728cca418cd12d25449ff1a8d6e49f95c73710b2de060c10dd1e543a9f.json")
+        old = read_json(ROOT / "tests/fixtures/tushare-600036/expected-bundle.json")
         for key in ("calendar", "bars", "factors", "events", "suspensions"):
             self.assertEqual(b[key], old[key], key)
         self.assertEqual(b["events"][0]["cash_per_share"], "1.972")

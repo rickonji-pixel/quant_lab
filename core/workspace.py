@@ -2,7 +2,7 @@
 import re
 from pathlib import Path, PurePosixPath
 
-from core.common import identifier, require
+from core.common import digest, identifier, read_json, require
 
 GOAL_PATTERN = r"A-[0-9]{4,12}"
 EXPERIMENT_PATTERN = r"E-[0-9]{3,12}"
@@ -36,9 +36,36 @@ def safe_path(root, relative):
     return path
 
 
+def legacy_path(root, category, name):
+    """Locate old records in the live compatibility tree or the stage-one archive."""
+    require(category in ("tasks", "runs"), "旧记录类别错误")
+    live = safe_path(root, category+"/"+name)
+    if live.exists():
+        return live
+    archived = safe_path(root, "archive/stage1/"+category+"/"+name)
+    return archived if archived.exists() else live
+
+
 def goal_directory(root, task):
     require(is_goal(task), "此任务使用旧样例目录，不是 A 编号研究目标")
     return safe_path(root, "research/"+task)
+
+
+def experiment_binding_path(root, task, experiment):
+    require(is_goal(task), "实验平台版本需要 A 编号目标")
+    experiment_id(experiment)
+    return safe_path(root, f"research/{task}/{experiment}/platform/experiment.json")
+
+
+def read_experiment_binding(root, task, experiment):
+    path = experiment_binding_path(root, task, experiment)
+    require(path.is_file(), "实验平台绑定记录缺失，请停止本实验并核查材料")
+    binding = read_json(path)
+    require(isinstance(binding, dict) and set(binding) == {"format_version", "task_id", "experiment_id", "platform_sha256"}
+            and type(binding["format_version"]) is int and binding["format_version"] == 1, "实验平台绑定记录格式错误")
+    require(binding["task_id"] == task and binding["experiment_id"] == experiment, "实验平台绑定归属不符")
+    require(isinstance(binding["platform_sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", binding["platform_sha256"]), "实验平台版本指纹错误")
+    return binding
 
 
 def workspace_path(root, task, value):
@@ -75,7 +102,7 @@ def run_directory(root, state, record):
     if is_goal(state["task_id"]):
         experiment = experiment_id(record["experiment_id"])
         return safe_path(root, f'research/{state["task_id"]}/{experiment}/platform/{run_id}')
-    return safe_path(root, "runs/"+run_id)
+    return legacy_path(root, "runs", run_id)
 
 
 def describe(root, state):
@@ -86,7 +113,21 @@ def describe(root, state):
         if not re.fullmatch(EXPERIMENT_PATTERN, path.name):
             continue
         require(not path.is_symlink() and path.is_dir(), "实验工作目录不是普通目录")
-        experiments.append({"experiment_id": path.name, "path": path.relative_to(root).as_posix(),
-                            "run_ids": [r["run_id"] for r in state["runs"] if r["experiment_id"] == path.name]})
+        runs = [r for r in state["runs"] if r["experiment_id"] == path.name]
+        entry = {"experiment_id": path.name, "path": path.relative_to(root).as_posix(),
+                 "run_ids": [r["run_id"] for r in runs]}
+        binding = None
+        if experiment_binding_path(root, task, path.name).exists():
+            binding = read_experiment_binding(root, task, path.name)
+            entry["platform_sha256"] = binding["platform_sha256"]
+        for rec in runs:
+            saved = read_json(run_directory(root, state, rec) / "input.json")
+            require(digest(saved) == rec["input_sha256"], "历史运行输入被修改")
+            if saved.get("record_version") == 6:
+                require(binding is not None, "实验平台绑定记录缺失，请停止本实验并核查材料")
+                require(digest(binding) == saved["experiment_binding_sha256"], "实验平台绑定记录被修改")
+            if binding is not None:
+                require(saved["platform"]["sha256"] == binding["platform_sha256"], "实验平台绑定与历史运行不一致")
+        experiments.append(entry)
     return {"goal": base.relative_to(root).as_posix(), "goal_notes": (base/"README.md").relative_to(root).as_posix(),
             "task_record": (base/"platform/task.json").relative_to(root).as_posix(), "experiments": experiments}

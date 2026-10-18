@@ -19,8 +19,7 @@ def run(bundle, scope, rules, decide, params):
     public = view(bundle, scope["history_start"], scope["end"])
     raw = {b["date"]: b for b in bundle["bars"]}
     events = [e for e in bundle["events"] if scope["start"] <= e["record_date"] <= scope["end"]]
-    for e in bundle["events"]:
-        require(not (e["record_date"] < scope["start"] <= e["ex_date"]), "回测起点跨越登记/除权事件，需重新核定范围")
+    # Every run starts flat: pre-start record dates confer no dividend rights.
     history, daily, decisions, orders = [], [], [], []
     pending = None
     for row in public:

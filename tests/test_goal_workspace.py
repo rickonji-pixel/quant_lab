@@ -89,13 +89,15 @@ class GoalWorkspaceTests(unittest.TestCase):
         b = self.run_code("backtest")
         for run in (a, b):
             self.assertEqual(run["record"]["status"], "completed", run["outcome"])
-            self.assertEqual(run["input"]["record_version"], 4)
+            self.assertEqual(run["input"]["record_version"], 6)
             self.assertEqual(run["record"]["experiment_id"], "E-001")
             self.assertEqual(run["input"]["experiment_id"], "E-001")
             directory = self.directory(run)
             self.assertEqual(directory.parent, self.root / "research/A-0001/E-001/platform")
-            for file in ("source.py", "input.json", "data.json", "outcome.json", "platform/core/backtest.py"):
+            for file in ("source.py", "input.json", "data.json", "outcome.json"):
                 self.assertTrue((directory / file).is_file(), file)
+        self.assertFalse((self.directory(a) / "platform").exists())
+        self.assertNotIn("sources", a["input"]["platform"])
         self.assertEqual((self.root / "research/A-0001/E-001/analysis.py").read_text(), ANALYSIS)
         self.assertEqual((self.root / "research/A-0001/E-001/strategy.py").read_text(), HOLD)
         self.assertTrue((self.directory(a) / "research_artifacts/table.csv").is_file())

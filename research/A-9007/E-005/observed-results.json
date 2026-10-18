@@ -1,0 +1,156 @@
+{
+  "run_id": "run-27063d516e864f3f80c031f898b0711d",
+  "comparison": {
+    "comparable": true,
+    "differences": [],
+    "rows": [
+      {
+        "run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1,
+        "net_profit_difference_from_first": "0.00"
+      },
+      {
+        "run_id": "run-27063d516e864f3f80c031f898b0711d",
+        "ending_cash": "7429.93",
+        "ending_quantity": 15100,
+        "ending_receivable": "0",
+        "final_equity": "140158.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.09247441",
+        "net_profit": "40158.93",
+        "return": "0.40158930",
+        "total_fees": "527.07",
+        "trade_count": 9,
+        "net_profit_difference_from_first": "3468.21"
+      }
+    ],
+    "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+  },
+  "holding_days": 214,
+  "total_days": 242,
+  "mean_close_exposure": "0.8313061942266207078791060521",
+  "slippage_vs_raw_open": "1355.00",
+  "dividend_ledger": [
+    {
+      "assumed_tax": "1168.00",
+      "cash_after": "6135.61",
+      "cash_delta": "0",
+      "date": "2024-07-12",
+      "eligible_quantity": 14600,
+      "gross": "5840.00",
+      "id": "ex-cash-20240712",
+      "kind": "dividend_receivable",
+      "quantity_after": 14600,
+      "quantity_delta": 0,
+      "receivable": "4672.00"
+    },
+    {
+      "cash_after": "10807.61",
+      "cash_delta": "4672.00",
+      "date": "2024-07-12",
+      "id": "pay-cash-20240712",
+      "kind": "dividend_paid",
+      "quantity_after": 14600,
+      "quantity_delta": 0
+    }
+  ],
+  "rejected_orders": [],
+  "actual_closed_flat_intervals": [
+    {
+      "sell_date": "2024-03-13",
+      "sell_price": "6.86",
+      "sell_quantity": 14400,
+      "rebuy_date": "2024-03-20",
+      "rebuy_price": "6.71",
+      "rebuy_quantity": 14700,
+      "flat_trading_days": 5,
+      "paired_fees": "110.60",
+      "gap_before_sell_close_date": "2024-03-12",
+      "equity_gap_before_sell": "0.00",
+      "equity_gap_after_rebuy_close": "2058.40",
+      "equity_gap_change_over_interval": "2058.40"
+    },
+    {
+      "sell_date": "2024-04-29",
+      "sell_price": "7.09",
+      "sell_quantity": 14700,
+      "rebuy_date": "2024-05-14",
+      "rebuy_price": "7.09",
+      "rebuy_quantity": 14600,
+      "flat_trading_days": 8,
+      "paired_fees": "116.51",
+      "gap_before_sell_close_date": "2024-04-26",
+      "equity_gap_before_sell": "2172.40",
+      "equity_gap_after_rebuy_close": "2036.89",
+      "equity_gap_change_over_interval": "-135.51"
+    },
+    {
+      "sell_date": "2024-08-30",
+      "sell_price": "7.86",
+      "sell_quantity": 14600,
+      "rebuy_date": "2024-09-09",
+      "rebuy_price": "7.16",
+      "rebuy_quantity": 16500,
+      "flat_trading_days": 6,
+      "paired_fees": "129.58",
+      "gap_before_sell_close_date": "2024-08-29",
+      "equity_gap_before_sell": "2274.89",
+      "equity_gap_after_rebuy_close": "12131.31",
+      "equity_gap_change_over_interval": "9856.42"
+    },
+    {
+      "sell_date": "2024-09-30",
+      "sell_price": "7.64",
+      "sell_quantity": 16500,
+      "rebuy_date": "2024-10-17",
+      "rebuy_price": "8.33",
+      "rebuy_quantity": 15100,
+      "flat_trading_days": 8,
+      "paired_fees": "141.10",
+      "gap_before_sell_close_date": "2024-09-27",
+      "equity_gap_before_sell": "13244.31",
+      "equity_gap_after_rebuy_close": "3111.21",
+      "equity_gap_change_over_interval": "-10133.10"
+    }
+  ],
+  "quarter_account_summary": [
+    {
+      "quarter": 1,
+      "end_date": "2024-03-29",
+      "baseline_return": "0.0443472",
+      "candidate_return": "0.0653212",
+      "end_equity_gap": "2097.40"
+    },
+    {
+      "quarter": 2,
+      "end_date": "2024-06-28",
+      "baseline_return": "0.073079144560353108621347383",
+      "candidate_return": "0.071748220161205841017713719",
+      "end_equity_gap": "2108.89"
+    },
+    {
+      "quarter": 3,
+      "end_date": "2024-09-30",
+      "baseline_return": "0.109220649984223683891167690",
+      "candidate_return": "0.167078678187048880229323934",
+      "end_equity_gap": "8945.20"
+    },
+    {
+      "quarter": 4,
+      "end_date": "2024-12-31",
+      "baseline_return": "0.099624541617701762221704506",
+      "candidate_return": "0.051834224977771427233468756",
+      "end_equity_gap": "3468.21"
+    }
+  ],
+  "meaning": "仅汇总五入口返回的已核验账户材料。区间权益差额变化依赖两个账户各自的持仓及已有路径，是阶段描述，不能当删除某一交易后的反事实回测。季度结果是已看过的开发历史分段，不是独立验证。"
+}

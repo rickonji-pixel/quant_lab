@@ -2,8 +2,9 @@ __pycache__/
 *.pyc
 worker-*/
 tests/tmp/
-tasks/.writer.lock
-runs/*/scratch/
+.runtime/
+**/.writer.lock
+**/run-*/scratch/
 .DS_Store
 .venv/
 .env
@@ -17,3 +18,4 @@ dist/
 *.egg-info/
 .pytest_cache/
 .coverage
+artifacts/platform/.pending-*/

@@ -1,0 +1,151 @@
+{
+  "goal": "A-0001",
+  "runs": {
+    "overview": {
+      "run_id": "run-454c860d9978412899c039459506f326",
+      "experiment_id": "E-001"
+    },
+    "hold": {
+      "run_id": "run-69be7a7c31514675b317dcb18c13f32a",
+      "experiment_id": "E-001"
+    },
+    "ma": {
+      "run_id": "run-f23cedcf7fbb4a37864f1c38bfbfee6c",
+      "experiment_id": "E-002"
+    },
+    "ma-replay": {
+      "run_id": "run-0176415fa0654187af17b08a43c7dfb8",
+      "experiment_id": "E-002"
+    }
+  },
+  "comparison": {
+    "comparable": true,
+    "differences": [],
+    "rows": [
+      {
+        "run_id": "run-69be7a7c31514675b317dcb18c13f32a",
+        "ending_cash": "4995.00",
+        "ending_quantity": 500,
+        "ending_receivable": "0",
+        "final_equity": "10245.00",
+        "initial_equity": "10000.00",
+        "max_drawdown": "0.04764173",
+        "net_profit": "245.00",
+        "return": "0.02450000",
+        "total_fees": "5.00",
+        "trade_count": 1,
+        "sharpe": {
+          "status": "computed",
+          "daily": 0.1606258078142345,
+          "annualized": 2.5498556496919194,
+          "n": 6,
+          "skewness": -1.3533963049595072,
+          "kurtosis": 3.400156670048938,
+          "settings": {
+            "annual_periods": 252,
+            "risk_free_annual": 0.0,
+            "pbo_partitions": 8,
+            "pbo_metric": "sharpe"
+          },
+          "algorithm": "cscv-dsr-v1",
+          "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+        },
+        "net_profit_difference_from_first": "0.00"
+      },
+      {
+        "run_id": "run-f23cedcf7fbb4a37864f1c38bfbfee6c",
+        "ending_cash": "5347.52",
+        "ending_quantity": 400,
+        "ending_receivable": "0",
+        "final_equity": "9547.52",
+        "initial_equity": "10000.00",
+        "max_drawdown": "0.04883200",
+        "net_profit": "-452.48",
+        "return": "-0.04524800",
+        "total_fees": "12.48",
+        "trade_count": 3,
+        "sharpe": {
+          "status": "computed",
+          "daily": -0.4611535902249011,
+          "annualized": -7.3205862956380505,
+          "n": 6,
+          "skewness": -1.5569503333619141,
+          "kurtosis": 3.7426536476838197,
+          "settings": {
+            "annual_periods": 252,
+            "risk_free_annual": 0.0,
+            "pbo_partitions": 8,
+            "pbo_metric": "sharpe"
+          },
+          "algorithm": "cscv-dsr-v1",
+          "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+        },
+        "net_profit_difference_from_first": "-697.48"
+      },
+      {
+        "run_id": "run-0176415fa0654187af17b08a43c7dfb8",
+        "ending_cash": "5347.52",
+        "ending_quantity": 400,
+        "ending_receivable": "0",
+        "final_equity": "9547.52",
+        "initial_equity": "10000.00",
+        "max_drawdown": "0.04883200",
+        "net_profit": "-452.48",
+        "return": "-0.04524800",
+        "total_fees": "12.48",
+        "trade_count": 3,
+        "sharpe": {
+          "status": "computed",
+          "daily": -0.4611535902249011,
+          "annualized": -7.3205862956380505,
+          "n": 6,
+          "skewness": -1.5569503333619141,
+          "kurtosis": 3.7426536476838197,
+          "settings": {
+            "annual_periods": 252,
+            "risk_free_annual": 0.0,
+            "pbo_partitions": 8,
+            "pbo_metric": "sharpe"
+          },
+          "algorithm": "cscv-dsr-v1",
+          "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+        },
+        "net_profit_difference_from_first": "-697.48"
+      }
+    ],
+    "trade_count_definition": "成交笔数，不是完整买卖往返次数",
+    "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+  },
+  "same_input_replay_equal": true,
+  "used": {
+    "backtests": 0,
+    "analyses": 1,
+    "checks": 3,
+    "seconds": 1.491754
+  },
+  "workspace": {
+    "goal": "research/A-0001",
+    "goal_notes": "research/A-0001/README.md",
+    "task_record": "research/A-0001/platform/task.json",
+    "experiments": [
+      {
+        "experiment_id": "E-001",
+        "path": "research/A-0001/E-001",
+        "run_ids": [
+          "run-454c860d9978412899c039459506f326",
+          "run-69be7a7c31514675b317dcb18c13f32a"
+        ],
+        "platform_sha256": "a4e38c8e539fb7bdd8aef04d0da917c107db5bc9c49bd16d4371f8a7a826faac"
+      },
+      {
+        "experiment_id": "E-002",
+        "path": "research/A-0001/E-002",
+        "run_ids": [
+          "run-f23cedcf7fbb4a37864f1c38bfbfee6c",
+          "run-0176415fa0654187af17b08a43c7dfb8"
+        ],
+        "platform_sha256": "a4e38c8e539fb7bdd8aef04d0da917c107db5bc9c49bd16d4371f8a7a826faac"
+      }
+    ]
+  }
+}

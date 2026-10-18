@@ -11,23 +11,25 @@ from contextlib import contextmanager
 from pathlib import Path
 from core.common import LabError, atomic_json, date, digest, dumps, identifier, immutable_text, read_json, require, today_utc
 from core.account import validate_rules
-from core import data, records, report, workspace
+from core import data, records, report, workspace, periods
+from copy import deepcopy
 from core.records import platform_version
 
-OPERATIONS = {"inspect_data", "run_analysis", "run_backtest", "compare_runs", "read_run"}
-CODE_DIR = Path(__file__).resolve().parent
+BASE_OPERATIONS = {"inspect_data", "run_analysis", "run_backtest", "compare_runs", "read_run"}
+REVIEW_OPERATIONS = {"submit_review", "select_candidate", "inspect_review", "read_review", "return_review", "freeze_release", "load_release", "walk_forward"}
+OPERATIONS = BASE_OPERATIONS | REVIEW_OPERATIONS
 
 
 
 class Platform:
     def __init__(self, root):
         self.root = Path(root).resolve()
-        for name in ("tasks", "runs", "data", "strategies", "analyses", "notes"):
+        for name in ("data", "research", ".runtime"):
             (self.root / name).mkdir(parents=True, exist_ok=True)
 
     @contextmanager
     def lock(self, optional=False):
-        with (self.root / "tasks" / ".writer.lock").open("a+") as f:
+        with (self.root / ".runtime" / "writer.lock").open("a+") as f:
             try:
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
@@ -40,12 +42,15 @@ class Platform:
     def path(self, task):
         if workspace.is_goal(task):
             return workspace.safe_path(self.root, f"research/{task}/platform/task.json")
-        return self.root / "tasks" / (identifier(task) + ".json")
+        return workspace.legacy_path(self.root, "tasks", identifier(task)+".json")
+
+    def is_archived(self, task):
+        return not workspace.is_goal(task) and self.path(task).is_relative_to(self.root / "archive/stage1")
 
     def rejection_directory(self, task):
         if workspace.is_goal(task):
             return workspace.safe_path(self.root, f"research/{task}/platform/rejections")
-        return self.root / "tasks/rejections" / identifier(task)
+        return workspace.safe_path(self.root, (self.path(task).parent / "rejections" / identifier(task)).relative_to(self.root).as_posix())
 
     def state(self, task):
         p = self.path(task)
@@ -58,12 +63,21 @@ class Platform:
     def create_task(self, task, config):
         """Administrator-only host API, deliberately absent from ResearchGateway."""
         with self.lock():
+            config = deepcopy(config)
             require(not self.path(task).exists(), "任务已存在，不能覆盖或清零")
             required = {"scope", "data_version", "rules", "budget", "limits", "allowed_operations", "purpose"}
-            require(required <= set(config) <= required | {"execution_mode"}, "任务配置字段不完整或有未知项")
+            require(required <= set(config) <= required | {"execution_mode", "prior_data_use", "review_policy", "statistics"}, "任务配置字段不完整或有未知项")
             require(config.get("execution_mode", "process") in ("process", "seatbelt"), "执行方式只能是 process 或 seatbelt")
             bundle = data.load_version(self.root, config["data_version"])
             self.validate_scope(config["scope"], bundle)
+            if workspace.is_goal(task):
+                config["partition"] = periods.partition(config["scope"], bundle, config.get("prior_data_use", "unknown"))
+            from core.review import validate_policy
+            from core.diagnostics import settings
+            if "review_policy" in config:
+                validate_policy(config["review_policy"])
+            if "statistics" in config:
+                settings(config["statistics"])
             validate_rules(config["rules"])
             require(set(config["budget"]) == {"backtests", "analyses", "checks", "total_seconds"}, "预算字段错误")
             for k, v in config["budget"].items():
@@ -80,6 +94,10 @@ class Platform:
                 note = workspace.goal_directory(self.root, task) / "README.md"
                 if not note.exists():
                     immutable_text(note, "# "+task+"\n\n"+config["purpose"]+"\n\n各次实验放在 E-xxx/，代码和实验笔记放在对应实验内；运行材料由平台保存。\n")
+            else:
+                # Only old-style engineering tasks need these compatibility folders.
+                for name in ("strategies", "analyses", "notes"):
+                    (self.root / name).mkdir(exist_ok=True)
             immutable_text(self.path(task), dumps(value)+"\n")
             return self.summary(value)
 
@@ -104,12 +122,17 @@ class Platform:
             if r["status"] == "running":
                 r.update(status="interrupted", error="上次调用未完成提交；原材料保留，不自动重跑。用新请求编号重算并重新计数。", charged_seconds=r["reserved_seconds"])
                 changed = True
+        for flow in state.get("workflows", {}).values():
+            if flow["status"] == "running":
+                flow.update(status="interrupted", charged_seconds=flow.get("reserved_seconds", 0), error="上次流程未完成；已有计算和额度保留。用新请求编号重新检查。")
+                changed = True
         if changed:
             atomic_json(self.path(state["task_id"]), state)
 
     def summary(self, state):
         counts = {k: sum(r["kind"] == k for r in state["runs"]) for k in ("backtests", "analyses", "checks")}
         seconds = sum(r.get("charged_seconds", r["reserved_seconds"]) for r in state["runs"])
+        seconds += sum(w.get("charged_seconds", w.get("reserved_seconds", 0)) for w in state.get("workflows", {}).values())
         budget = state["config"]["budget"]
         result = {"task_id": state["task_id"], "config": state["config"], "used": {**counts, "seconds": round(seconds, 6)},
                 "remaining": {**{k: budget[k]-v for k,v in counts.items()}, "seconds": round(max(0,budget["total_seconds"]-seconds), 6)},
@@ -132,12 +155,20 @@ class Platform:
         try:
             state = self.snapshot(task)
             require(operation in state["config"]["allowed_operations"] and operation in OPERATIONS, "任务未允许此操作")
+            if operation in REVIEW_OPERATIONS:
+                from core.review import ReviewService
+                if operation in ("read_review", "load_release"):
+                    return ReviewService(self, state).call(operation, request)
+                with self.lock() as lock_fd:
+                    state = self.state(task)
+                    self.recover(state)
+                    return ReviewService(self, state, lock_fd).call(operation, request)
             if operation in ("run_analysis", "run_backtest"):
                 request_id, fingerprint = self.request_identity(state, operation, request)
                 existing = next((r for r in state["runs"] if r["request_id"] == request_id), None)
                 if existing:
                     require(existing["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未多扣额度")
-                    return self.read_run(state, existing["run_id"])
+                    return self.read_run(state, existing["run_id"], research_only=True)
                 with self.lock() as lock_fd:
                     state = self.state(task)
                     self.recover(state)
@@ -147,11 +178,11 @@ class Platform:
                 if not request.get("run_id"):
                     require(not request, "按日期查询必须指定运行编号")
                     return self.summary(state)
-                return self.read_run(state, **request)
+                return self.read_run(state, **request, research_only=True)
             if operation == "compare_runs":
                 require(set(request) == {"run_ids"}, "compare_runs 请求字段错误")
                 return self.compare_runs(state, request["run_ids"])
-            cfg, scope = state["config"], state["config"]["scope"]
+            cfg, scope = state["config"], self.active_scope(state)
             require(set(request) <= {"symbol", "start", "end", "fields", "frequency", "price_type"}, "inspect_data 请求字段错误")
             for k in ("symbol", "frequency", "price_type"):
                 require(request.get(k, scope[k]) == scope[k], "数据请求超出任务范围")
@@ -169,7 +200,12 @@ class Platform:
             atomic_json(self.rejection_directory(task) / (uuid.uuid4().hex+".json"), rejection)
             raise LabError(str(exc)) from None
 
-    def request_identity(self, state, operation, request):
+    def active_scope(self, state):
+        if state.get("holdout_released_to_research"):
+            return state["config"]["scope"]
+        return periods.research_scope(state["config"])
+
+    def request_identity(self, state, operation, request, context=None):
         extra = {"experiment_id", "source_path"} if workspace.is_goal(state["task_id"]) else set()
         require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"} | extra, "计算请求包含未授权配置；额度、数据、费用只能由人用入口设置")
         request_id = identifier(request["request_id"])
@@ -185,27 +221,70 @@ class Platform:
         experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
         if experiment:
             identity.update(experiment_id=experiment, source_path=source_path)
+        if context is not None:
+            identity["internal_context"] = context
         return request_id, digest(identity)
 
-    def execute(self, state, operation, request, lock_fd):
-        request_id, fingerprint = self.request_identity(state, operation, request)
+    def experiment_platform(self, state, experiment):
+        """Bind once under the writer lock; existing runs are the version authority."""
+        task = state["task_id"]
+        path = workspace.experiment_binding_path(self.root, task, experiment)
+        previous = []
+        for rec in state["runs"]:
+            if rec["experiment_id"] != experiment:
+                continue
+            directory = workspace.run_directory(self.root, state, rec)
+            saved, _ = records.verify_run(directory, rec, root=self.root)
+            require(saved["task_id"] == task and saved["experiment_id"] == experiment
+                    and saved["config_hash"] == state["config_hash"], "运行所属实验或任务不符")
+            previous.append(saved)
+        versions = {saved["platform"]["sha256"] for saved in previous}
+        require(len(versions) <= 1, "历史实验存在多个平台版本，不能继续绑定；请新建 E 继续研究")
+        if path.exists():
+            binding = workspace.read_experiment_binding(self.root, task, experiment)
+            require(not versions or versions == {binding["platform_sha256"]}, "实验平台绑定与历史运行不一致")
+        else:
+            if previous:
+                version = previous[0]["platform"]
+                if "sources" in version:
+                    records.save_platform(self.root, version)
+                else:
+                    records.verify_platform(self.root, version)
+                sha256 = version["sha256"]
+            else:
+                sha256 = records.save_platform(self.root, platform_version())["sha256"]
+            binding = {"format_version": 1, "task_id": task, "experiment_id": experiment, "platform_sha256": sha256}
+            immutable_text(path, dumps(binding)+"\n")
+        reference = {"sha256": binding["platform_sha256"], **records.runtime_environment()}
+        records.verify_platform(self.root, reference)
+        return reference, digest(binding)
+
+    def execute(self, state, operation, request, lock_fd, context=None):
+        request_id, fingerprint = self.request_identity(state, operation, request, context)
         source, params, seed = request["source"], request.get("params", {}), request.get("seed", 0)
         question = request.get("question", "接口与工程样例检查")
         for r in state["runs"]:
             if r["request_id"] == request_id:
                 require(r["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未多扣额度")
                 return self.read_run(state, r["run_id"])
+        require(request_id not in state.get("workflows", {}), "请求编号已经用于评审或滚动流程")
+        require(not self.is_archived(state["task_id"]), "历史样例已经归档，仅支持查询和比较；新研究请使用 A 编号目标")
         retry_of = request.get("retry_of")
         if retry_of:
             require(any(r["run_id"] == retry_of for r in state["runs"]), "关联重算编号不属于当前任务")
-        cfg = state["config"]
+        cfg = deepcopy(state["config"])
+        cfg["scope"] = self.active_scope(state)
+        if context:
+            for key in ("scope", "rules", "data_version"):
+                if key in context:
+                    cfg[key] = context[key]
         bundle = data.load_version(self.root, cfg["data_version"])
         kind = "analyses" if operation == "run_analysis" else ("checks" if bundle["metadata"]["kind"] == "synthetic" else "backtests")
         remaining = self.summary(state)["remaining"]
         require(remaining[kind] > 0, "本轮次数额度已用完；研究员不能续开任务")
         require(remaining["seconds"] >= cfg["limits"]["seconds"], "剩余总时间不足以预留下一次计算上限")
         experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
-        if experiment:
+        if experiment and not context:
             working_source = workspace.workspace_path(self.root, state["task_id"], source_path)
             if working_source.exists():
                 require(working_source.read_text(encoding="utf-8") == source, "实验源码文件与提交内容不同；请先更新对应工作文件再提交")
@@ -214,15 +293,21 @@ class Platform:
         run_id = "run-"+uuid.uuid4().hex
         location = {"run_id": run_id, "experiment_id": experiment}
         run_dir = workspace.run_directory(self.root, state, location)
+        if experiment:
+            platform_reference, binding_hash = self.experiment_platform(state, experiment)
+        else:
+            platform_reference = records.save_platform(self.root, platform_version())
         run_dir.mkdir(parents=True)
         snapshot = {"operation": operation, "params": params, "seed": seed, "question": question, "scope": cfg["scope"], "rules": cfg["rules"],
                     "data_version": cfg["data_version"], "source_sha256": digest(source.encode()), "limits": cfg["limits"], "retry_of": retry_of,
-                    "platform": platform_version(), "record_version": 4 if experiment else 3, "task_id": state["task_id"],
+                    "platform": platform_reference, "record_version": 6 if experiment else 5, "task_id": state["task_id"],
                     "run_id": run_id, "request_id": request_id, "config_hash": state["config_hash"],
                     "execution_mode": cfg.get("execution_mode", "process"),
                     "random_policy": "seed_and_load_once_per_worker; preflight_and_backtest_use_separate_workers"}
         if experiment:
-            snapshot.update(experiment_id=experiment, source_path=source_path)
+            snapshot.update(experiment_id=experiment, source_path=source_path, experiment_binding_sha256=binding_hash)
+        if context:
+            snapshot["context"] = context
         records.save_inputs(run_dir, snapshot, source, bundle)
         rec = {"run_id": run_id, "request_id": request_id, "request_hash": fingerprint, "input_sha256": digest(snapshot), "kind": kind, "status": "running",
                "reserved_seconds": cfg["limits"]["seconds"], "accepted_at": today_utc()}
@@ -233,9 +318,10 @@ class Platform:
         started = time.monotonic()
         proc = None
         try:
+            platform_dir = records.verify_platform(self.root, snapshot["platform"])
             with (run_dir / "supervisor.log").open("xb") as log:
-                proc = subprocess.Popen([sys.executable, "-I", "-S", "-B", str(run_dir / "platform" / "core" / "runner_entry.py"), str(run_dir), str(time.time()+cfg["limits"]["seconds"])],
-                    cwd=CODE_DIR, env={"PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8"}, stdout=log, stderr=log,
+                proc = subprocess.Popen([sys.executable, "-I", "-S", "-B", str(platform_dir / "core" / "runner_entry.py"), str(run_dir), str(time.time()+cfg["limits"]["seconds"])],
+                    cwd=platform_dir, env={"PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8"}, stdout=log, stderr=log,
                     start_new_session=True, pass_fds=(lock_fd,))
                 try:
                     proc.wait(timeout=cfg["limits"]["seconds"]+2)
@@ -249,7 +335,7 @@ class Platform:
             outcome_path = run_dir / "outcome.json"
             if not outcome_path.exists():
                 atomic_json(outcome_path, {"status": "failed", "error": "计算进程异常退出", "exit_code": proc.returncode})
-            _, outcome = records.verify_run(run_dir, rec, snapshot, committed=False)
+            _, outcome = records.verify_run(run_dir, rec, snapshot, committed=False, root=self.root)
             rec.update(status=outcome["status"], outcome_sha256=digest(outcome), completed_at=today_utc(),
                        charged_seconds=time.monotonic()-started)
             atomic_json(self.path(state["task_id"]), state)
@@ -267,12 +353,15 @@ class Platform:
         shutil.rmtree(run_dir / "scratch", ignore_errors=True)
         return self.read_run(state, run_id)
 
-    def read_run(self, state, run_id, date=None, trade_id=None):
+    def read_run(self, state, run_id, date=None, trade_id=None, research_only=False):
         rec = next((x for x in state["runs"] if x["run_id"] == run_id), None)
         require(rec is not None, "运行编号不属于当前任务")
         path = workspace.run_directory(self.root, state, rec)
-        cfg, outcome = records.verify_run(path, rec)
-        if cfg.get("record_version") in (2, 3, 4):
+        cfg, outcome = records.verify_run(path, rec, root=self.root)
+        if research_only:
+            require(cfg.get("context", {}).get("phase") != "holdout", "预留期运行只能通过 read_review 查询，不能参与研究期比较")
+            periods.assert_research({**state["config"], "partition": {"research_scope": self.active_scope(state)}}, cfg)
+        if cfg.get("record_version") in (2, 3, 4, 5, 6):
             require(cfg["task_id"] == state["task_id"] and cfg["config_hash"] == state["config_hash"], "运行所属任务不符")
         if rec["status"] not in ("completed", "failed"):
             outcome = {"status": rec["status"], "error": rec.get("error", "计算尚未完成提交"),
@@ -286,7 +375,7 @@ class Platform:
 
     def compare_runs(self, state, run_ids):
         require(isinstance(run_ids, list) and 2 <= len(run_ids) <= 20, "比较需要 2 至 20 个运行编号")
-        return report.compare([self.read_run(state, r) for r in run_ids])
+        return report.compare([self.read_run(state, r, research_only=True) for r in run_ids], state["config"].get("statistics"))
 
 
 def inspect_data(root, task, **kwargs): return Platform(root).dispatch(task, "inspect_data", **kwargs)

@@ -224,7 +224,8 @@ class ExecutionTests(unittest.TestCase):
 
     def test_result_tampering_detected_and_platform_snapshot_kept(self):
         result=self.run_code();r=self.root/'runs'/result['record']['run_id']
-        self.assertTrue((r/'platform/core/account.py').exists())
+        self.assertTrue((self.root/'artifacts/platform'/result['input']['platform']['sha256']/'core/account.py').exists())
+        self.assertFalse((r/'platform').exists())
         outcome=read_json(r/'outcome.json');outcome['result']['metrics']['final_equity']='999999'
         atomic_json(r/'outcome.json',outcome)
         with self.assertRaises(LabError):self.p.dispatch('test','read_run',run_id=result['record']['run_id'])

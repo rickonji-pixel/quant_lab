@@ -1,6 +1,0 @@
-"""Trusted bootstrap: isolated Python ignores external PYTHONPATH/site customizations."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import compute
-compute(sys.argv[1])

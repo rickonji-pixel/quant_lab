@@ -1,0 +1,18 @@
+test_latest_inspection_uses_acceptance_order_after_reload (test_stage3.StageThreeTests.test_latest_inspection_uses_acceptance_order_after_reload) ... FAIL
+
+======================================================================
+FAIL: test_latest_inspection_uses_acceptance_order_after_reload (test_stage3.StageThreeTests.test_latest_inspection_uses_acceptance_order_after_reload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rickon/src/learn/quant_lab/tests/test_stage3.py", line 161, in test_latest_inspection_uses_acceptance_order_after_reload
+    self.assertEqual(denied["record"]["status"], "failed", denied)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'completed' != 'failed'
+- completed
++ failed
+ : {'record': {'operation': 'freeze_release', 'request_id': 'freeze-old', 'input_sha256': '2994ac19a35ef9a71a785bcb213e776de1f2c9261718a46df01ce5298e654173', 'status': 'completed', 'accepted_at': '2026-10-18T15:51:01.175957+00:00', 'review_id': 'submission', 'format_version': 1, 'platform': {'sha256': '5261b72b3027905e8d404a8a6e781e779fc8781359ae85c23ee4d7668962c9c2', 'python': '3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]', 'os': 'macOS-27.2-arm64-arm-64bit-Mach-O', 'dependencies': 'Python standard library only'}, 'reserved_seconds': 0, 'outcome_sha256': '4b27cdb3fdf9b794d71620067ab16d2e914514634fa2f871d2d5fdaff15346b9', 'completed_at': '2026-10-18T15:51:01.279747+00:00', 'charged_seconds': 0.0977421251591295}, 'input': {'config_hash': '05ebca48df6802a53af4b4e34147aba2d40fe213e67bfbd99eede095c3f2e228', 'operation': 'freeze_release', 'request': {'expected_params': {}, 'expected_source_sha256': '83121e8ccbedab291c4480482dd6ee4caaddecf395a91875f45ec3af9c072179', 'inspection_id': 'z_old_pass', 'release_id': 'must-not-freeze', 'request_id': 'freeze-old', 'review_id': 'submission'}}, 'result': {'account_started': False, 'path': '/private/var/folders/gq/g05_sm312pd4d4tcf1lr89th0000gn/T/quant-stage3-test-iauslitm/releases/must-not-freeze', 'release_id': 'must-not-freeze', 'status': 'frozen'}}
+
+----------------------------------------------------------------------
+Ran 1 test in 18.427s
+
+FAILED (failures=1)

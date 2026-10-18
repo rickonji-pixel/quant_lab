@@ -1,8 +1,8 @@
-# 量化研究平台：第一阶段
+# 量化研究平台：研究、评审与冻结
 
 独立仓库：[quant_lab](https://e.coding.net/xverse-git/rickon-self/quant_lab.git)。本地目录为 `/Users/rickon/src/learn/quant_lab`；源码、配置、设计、示例数据与运行材料都在本项目内，不依赖老仓库启动。历史运行和验收材料里的旧绝对路径保留原样，它们表示当时的来源位置。
 
-按 [更新后的设计文档](docs/从零重做量化系统设计.md) 实现，核心代码统一放在 `core/`。当前提供数据、账户、唯一的历史回测和五个研究入口。它们供后续 AI 研究使用；固定版本、本地模拟盘和券商模拟接口留到后续阶段。
+按 [更新后的设计文档](docs/从零重做量化系统设计.md) 实现，核心代码统一放在 `core/`。当前提供数据、账户、唯一的历史回测、基础研究入口，以及第三阶段的日期划分、送审、选择、检查、退回、冻结加载和滚动检验。完整请求格式和工程练习见 [第三阶段使用说明](docs/第三阶段使用说明.md)。本地模拟盘和券商模拟接口仍留到后续阶段。
 
 第一阶段采用明确约定、统一入口、自动记录和结果核验。默认用普通独立进程执行，macOS 系统沙箱改为可选。外层 AI 是否仍有文件、终端工具，不再作为本阶段完成的前提。外部自行计算的收益不能直接进入平台比较。
 
@@ -20,7 +20,9 @@ quant_lab/
     strategy.py           公共策略加载和返回值检查
     report.py             公共收益、回撤、费用统计与比较
     records.py            保存材料、读取文件、自动核验
-    research.py           五个入口、任务范围、预算及执行安排
+    research.py           研究和评审入口、任务范围、预算及执行安排
+    periods.py / diagnostics.py 日期划分、搜索统计
+    review.py / walk_forward.py 送审、检查、冻结及滚动检验
     runner.py             执行一次分析或回测，处理超时和日志
     runner_entry.py        启动已保存的平台副本
     sandbox.py / worker.py 脚本进程和资源限制
@@ -28,12 +30,13 @@ quant_lab/
     gateway.py / cli.py    研究接入和命令行
     common.py / fixtures.py 公共函数和手工测试数据
   research/A-xxxx/         一个研究目标的整个周期，详见下节
-  strategies/ / analyses/ / notes/  旧工程样例工作文件，保留兼容
+  artifacts/platform/     按源码指纹保存的公共平台快照，同一版本只存一份
+  examples/               固定的分析和策略源码样例
   config/                 人设置的任务配置
   data/                   原始响应和固定数据版本
-  tasks/ / runs/          旧样例记录；tasks/.writer.lock 为全局计算锁
-  tests/ / scripts/       工程测试和固定示例
-  evidence/               验证输出；旧记录继续保留
+  .runtime/               全局计算锁等临时状态，不提交 Git
+  tests/ / scripts/       工程测试和固定示例；静态样本在 tests/fixtures/
+  evidence/               当前改动的验证输出
 ```
 
 `research.py` 安排计算，`runner.py` 管理一次执行；它们都调用 `backtest.run`，没有第二套逐日回测。账户接收已确定的成交再记账，不判断历史成交。查询时的账本核对和统计复算不调用策略，也不重新撮合，因此不扣回测次数。
@@ -55,21 +58,40 @@ research/
       strategy.py                 本次实验的策略代码
       notes.md                    实验依据、过程和结论
       platform/
+        experiment.json           本 E 固定的平台源码版本，由平台维护
         run-编号/
           source.py               这次实际执行的源码副本
-          input.json              参数、种子、A/E 归属及平台代码快照
+          input.json              参数、种子、A/E 归属、平台指纹和环境信息
           data.json               本次固定数据副本
           outcome.json            完成结果或失败原因，回测含订单、成交和账本
           supervisor.log          执行日志
           research_artifacts/     分析脚本生成的表格、图等
-          platform/core/          这次使用的平台源码副本
     E-002/
       ...
 ```
 
+平台代码由各目标共享，按源码内容指纹保存：
+
+```text
+artifacts/platform/
+  <源码指纹>/
+    manifest.json                 文件清单与各文件指纹，不再内嵌源码
+    core/*.py                     这一版平台源码，只保存一份
+```
+
+新 A/E 运行采用第 6 版记录格式，`input.json` 的 `platform.sha256` 指向上述公共快照；`experiment_binding_sha256` 关联 E 的版本绑定记录。平台源码不再内嵌到输入，也不创建每次运行自己的 `platform/core/`。同一源码版本跨 A、E、分析和回测仍只保存一份。Python、系统和依赖信息按每次运行的实际环境记录。
+
+每个 E 第一次通过范围、源码和额度检查并提交计算时，把当时的平台源码版本固定到 `E-xxx/platform/experiment.json`；单纯写工作文件或查询不绑定。该 E 后续的分析、回测、失败修正和复算都执行同一个快照，重启或修改当前 core 不改变绑定。第一次计算即使失败，也保留绑定。新 E 才会绑定当时的新版平台，研究请求不能指定或替换平台版本。
+
+例如，E-001 发现平台错误，可以在 E-001 的 notes.md 记录复现、修改及开发测试；修改真实 core 后，E-001 的正式研究运行仍用原版。由新 E-002 使用修复版做正式验证并继续原研究；A 的数据、范围及总额度不变。版本绑定只管理执行版本，不会自动识别受影响实验或触发补跑，研究 AI 要根据问题和影响记录安排下一次实验。
+
+公共快照写完临时目录后一次性发布；复用、执行前和查询时核验文件清单与指纹。实验绑定也参与运行输入指纹核验，缺失、被改动或与运行不符时拒绝，不用当前代码替代或自动修补。
+
+已有旧记录的源码副本和输入保持原样，按原格式继续核验，只查询不补写绑定。旧 E 若只用过一个平台版本，继续提交时绑定其原版；若已经混用多个版本，保留查询并要求换新 E 继续。复制或备份一个研究目标时，除 A 目录外，还要带上其引用的 `artifacts/platform/<指纹>/`；这些是共用的平台材料，研究代码、笔记和结果仍在 A/E 内。
+
 A 是研究目标，E 是该目标下的实验，`run-编号` 是一次实际分析或回测。一次实验可以先分析再回测，也可以包含修正和复算，因此一个 E 下可能有多个运行。E 编号只在各自 A 内唯一；目标下各实验共用任务的范围和总额度。改变想法或参数进行下一次实验时使用新 E 编号，不把一次新实验当作重新开额度。
 
-新目标编号为 `A-` 加 4 至 12 位数字，实验编号为 `E-` 加 3 至 12 位数字。目标由人使用开发入口建立，AI 可在已有目标内写新的实验工作文件，不需要另建任务。旧样例沿用原任务名及根目录，历史文件不迁写。
+新目标编号为 `A-` 加 4 至 12 位数字，实验编号为 `E-` 加 3 至 12 位数字。目标由人使用开发入口建立，AI 可在已有目标内写新的实验工作文件，不需要另建任务。本次清理后，正式研究只保留 `A-9007`；旧工程目标和归档生成物已移除。旧记录兼容读取能力仍由临时目录中的回归测试覆盖。
 
 例如，由人明确配置后创建目标并启动：
 
@@ -107,10 +129,18 @@ python3 -B main.py read_run A-0001
 目录工程示例已经固定为手工数据，不进行策略搜索：
 
 ```bash
-python3 -B scripts/goal_workspace_demo.py --goal A-9002
+python3 -B scripts/goal_workspace_demo.py --goal A-0001 --output /tmp/quant-goal-demo
 ```
 
 它在一个 A 下建立两个 E，完成分析、两条固定策略、一次同输入复算，并把交互和结果索引存到该 A 的 platform 内；已有目标不会重置，重复请求只查旧记录。
+
+E 固定版本的工程演示使用手工数据和明确的故障注入，也必须指定独立工作区：
+
+```bash
+python3 -B scripts/experiment_version_demo.py --goal A-0001 --output /tmp/quant-version-demo
+```
+
+它在 E-001 固定故障版并记录失败；恢复正常平台后，同一 E 再次研究运行仍用故障版，E-002 才采用正常版继续。不会修改当前 core 或重置已有目标，重复运行只查询已有请求。
 
 ## 运行方法
 
@@ -123,24 +153,16 @@ python3 -B scripts/hand_account.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-已完成的本次工程示例使用 `stage1-rebuild-hand`、`stage1-rebuild-real` 两个任务。查询不启动计算：
+当前正式研究是建设银行 `A-9007`。下列命令只查询已有记录，不新增计算或占用次数：
 
 ```bash
-python3 -B main.py read_run stage1-rebuild-real
-python3 -B main.py inspect_data stage1-rebuild-real --request '{"start":"2024-07-10","end":"2024-07-12","fields":["date","raw_close","close","factor"]}'
+python3 -B main.py read_run A-9007
+python3 -B main.py inspect_data A-9007 --request '{"fields":["date","raw_close","close"]}'
 ```
 
-需要重新执行固定工程示例时，由人指定一个新的任务前缀：
+新研究的任务配置可从 `config/research.example.json` 复制，再由人确认目的、数据、范围、费用和额度后创建下一个 A 编号目标。示例引用已有建设银行数据，不会修改 A-9007 的范围或额度。
 
-```bash
-python3 -B scripts/setup_examples.py --prefix stage1-example
-python3 -B scripts/demo.py stage1-example-hand
-python3 -B scripts/demo.py stage1-example-real
-```
-
-准备脚本不会重置已有任务。示例固定运行买入持有、5 日均线和买入持有复算，再运行一次价格分析，不做参数搜索。相同请求再次提交只查原记录；确实重新计算需要新请求编号并重新计数。
-
-真实样例沿用已保存的数据：招商银行 `600036.SH`，2024 年执行区间，2023 年 12 月作为前置历史。数据、交易日历、因子、分红、涨跌停及停牌查询的原始响应在 `data/source/`。导入过程验证覆盖和响应限制，不发起新的取数请求。
+`data/` 保留建设银行 `601939.SH` 的固定数据和原始响应。旧招商银行样本已移到 `tests/fixtures/tushare-600036/`，用于导入、复权和分红回归，不是正式研究目标。工程生成的运行副本与临时输出请放到仓库外的独立目录。
 
 ## 按标的和日期准备数据
 
@@ -157,8 +179,8 @@ python3 -B main.py developer prepare-data --symbol 000001.SZ --start 2024-01-01 
 如果使用聊天中已连接的 Tushare 数据工具，先输出同一套六个请求，按原样调用工具，再保存响应并导入：
 
 ```bash
-python3 -B main.py developer prepare-data --symbol 000001.SZ --start 2024-01-01 --end 2024-01-31 --plan
-python3 -B main.py developer prepare-data --symbol 000001.SZ --start 2024-01-01 --end 2024-01-31 --receipts evidence/simplification-20261016/live-receipts
+python3 -B main.py developer prepare-data --symbol 601939.SH --start 2023-12-01 --end 2024-12-31 --plan
+python3 -B main.py developer prepare-data --symbol 601939.SH --start 2023-12-01 --end 2024-12-31 --receipts data/receipts/6d1e638c0fd2c8a529ba465215db02be65424ac754c3ef8a911f74a990211d95
 ```
 
 `--plan` 只生成请求；`--receipts` 只导入，不联网。响应目录包含 `daily.json`、`adj_factor.json`、`trade_cal.json`、`dividend.json`、`stk_limit.json`、`suspend_d.json`。每个文件保存 `provider`、`retrieved_at_utc`、`request` 和原始 `rows`；实际格式见上述已联网取得的示例。原始响应另存到 `data/receipts/内容指纹/`，检查通过后才保存数据版本。
@@ -222,7 +244,7 @@ def decide(history, holding, params):
 - 股权登记日保存资格，除息日形成应收分红，到账日才转现金。到账前不能使用这笔应收；本模型保守地在到账日开盘执行之后入账。公司事件日取消昨日未执行订单，等待收盘重新决定。
 - 已支持核定范围内的现金分红及整数拆股。停牌、配股等未支持情形明确拒绝；不自行删年份绕开问题。日线涨跌停和成交量无法证明真实可成交，采用保守成交假设。
 - 金额用十进制计算、分项费用取到分。回测截止时不虚构卖出，保留现金、持仓和应收款。
-- 运行先保存源码、配置、数据和平台副本，再持久记录额度，之后执行已保存的副本。单写入者文件锁避免重复启动；错误、超时和中断保留，相同请求不会再次扣次数。
+- 运行先保存或核验公共平台快照，保存研究源码、配置和数据，再持久记录额度，之后执行指纹对应的平台快照。单写入者文件锁避免重复启动；错误、超时和中断保留，相同请求不会再次扣次数。
 - 完成后自动核对文件内容、版本、决策日期、订单关联、账本及统计。保存成功状态失败，就不返回成功。中断记录即使留下计算结果，也不能进入比较。
 - 查询及比较再次检查原始材料，包括保存的平台代码。指纹有助于发现差异，但不能阻止同权限者一起修改文件和指纹。AI 解释写入对应 A/E 的 README 或 notes.md。
 
@@ -230,8 +252,6 @@ def decide(history, holding, params):
 
 内存按研究进程组的实际占用采样，超限后终止，不是硬分配上限。正常子进程随运行结束或超时一起清理；普通模式不防御脚本故意脱离进程组。输出限制约束通信和平台收集的产物，不能限制普通模式任意写宿主文件。这些边界适用于有人参与的本地协作。
 
-本阶段结果只证明已测工程链路。历史数据事后下载，无法证明每个历史时点可取得同样数据；真实样例的费率、滑点和统一 20% 分红税是固定测试情景，不代表个人账户实际税费。没有开始自主研究、采用候选、连接账户或部署交易。
+本阶段结果只证明已测工程链路。历史数据事后下载，无法证明每个历史时点可取得同样数据；真实样例的费率、滑点和统一 20% 分红税是固定测试情景，不代表个人账户实际税费。A-9007 已开展限定次数的开发研究；尚未采用候选、连接账户或部署交易。
 
-验证结果和运行编号见 [ACCEPTANCE.md](ACCEPTANCE.md)。均线全流程的[分析代码](analyses/ma5_forward.py)、[策略代码](strategies/ma5.py)、[逐次交互](evidence/ma5-walkthrough/interactions.json)和[执行脚本](scripts/ma5_walkthrough.py)仍保留。该历史示例按原平台版本执行；新版固定回归见 `python3 -B scripts/verify_simplification.py`，已运行的任务为 `stage1-simple-real`，再次执行只查原记录。
-
-旧运行仍在 `runs/`，旧文档分别在 `evidence/design-rebuild/previous-docs/` 和 `evidence/simplification-20261016/previous-docs/`；旧平台副本保持原结构，读取时核验原版本，不转换成新版运行。
+验证结果和本轮复核见 [ACCEPTANCE.md](ACCEPTANCE.md)。均线接口样例保留[分析代码](examples/analyses/ma5_forward.py)和[策略代码](examples/strategies/ma5.py)。旧工程运行、归档副本及无引用的平台快照已清理；A-9007 的研究文件、原始响应、数据版本和所引用的平台快照完整保留。

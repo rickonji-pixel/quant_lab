@@ -135,10 +135,17 @@ def decide(h,s,p):
     def test_missing_materials_or_outcome_hash_rejected(self):
         for index, name in enumerate(("outcome.json", "platform/core/account.py")):
             run = self.run_code("missing"+str(index))
-            path = self.root / "runs" / run["record"]["run_id"] / name
+            if name.startswith("platform/"):
+                path = self.root / "artifacts/platform" / run["input"]["platform"]["sha256"] / name.removeprefix("platform/")
+            else:
+                path = self.root / "runs" / run["record"]["run_id"] / name
+            saved = path.read_bytes()
             path.unlink()
-            with self.subTest(name=name), self.assertRaises(LabError):
-                self.read(run)
+            try:
+                with self.subTest(name=name), self.assertRaises(LabError):
+                    self.read(run)
+            finally:
+                path.write_bytes(saved)
         run = self.run_code("no_hash")
         path = self.platform.path("contract")
         state = read_json(path)
@@ -149,7 +156,7 @@ def decide(h,s,p):
 
     def test_platform_source_tampering_is_detected(self):
         run = self.run_code()
-        path = self.root / "runs" / run["record"]["run_id"] / "platform/core/account.py"
+        path = self.root / "artifacts/platform" / run["input"]["platform"]["sha256"] / "core/account.py"
         path.write_text(path.read_text()+"\n# edited saved file\n")
         with self.assertRaisesRegex(LabError, "平台代码副本"):
             self.read(run)

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    parser = argparse.ArgumentParser(description="量化研究平台第一阶段（只读历史回放，不接账户）")
+    parser = argparse.ArgumentParser(description="量化研究平台：研究、评审与冻结（不接交易账户）")
     sub = parser.add_subparsers(dest="command",required=True)
     dev = sub.add_parser("developer",help="人用开发入口：导入数据、创建任务、运行工程测试")
     devsub = dev.add_subparsers(dest="action",required=True)

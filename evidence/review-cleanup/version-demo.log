@@ -1,0 +1,56 @@
+{
+  "goal": "A-0001",
+  "fault_injection": true,
+  "runs": {
+    "first": {
+      "run_id": "run-6bfedec9284045659cab88adfe9c2c32",
+      "experiment_id": "E-001",
+      "platform_sha256": "2f2d71a650ec9d1e0ebae67e2f4fa1e3f520e10199d583a7caa3ebeef0fd9146",
+      "status": "failed"
+    },
+    "same_e_after_fix": {
+      "run_id": "run-04165c4c0ba34adfb00fcb220cf461c9",
+      "experiment_id": "E-001",
+      "platform_sha256": "2f2d71a650ec9d1e0ebae67e2f4fa1e3f520e10199d583a7caa3ebeef0fd9146",
+      "status": "failed"
+    },
+    "next_e": {
+      "run_id": "run-6470d897cae045268d79c1ed154b4af0",
+      "experiment_id": "E-002",
+      "platform_sha256": "a4e38c8e539fb7bdd8aef04d0da917c107db5bc9c49bd16d4371f8a7a826faac",
+      "status": "completed"
+    }
+  },
+  "same_e_kept_original_version": true,
+  "next_e_used_fixed_version": true,
+  "used": {
+    "backtests": 0,
+    "analyses": 3,
+    "checks": 0,
+    "seconds": 0.379899
+  },
+  "workspace": {
+    "goal": "research/A-0001",
+    "goal_notes": "research/A-0001/README.md",
+    "task_record": "research/A-0001/platform/task.json",
+    "experiments": [
+      {
+        "experiment_id": "E-001",
+        "path": "research/A-0001/E-001",
+        "run_ids": [
+          "run-6bfedec9284045659cab88adfe9c2c32",
+          "run-04165c4c0ba34adfb00fcb220cf461c9"
+        ],
+        "platform_sha256": "2f2d71a650ec9d1e0ebae67e2f4fa1e3f520e10199d583a7caa3ebeef0fd9146"
+      },
+      {
+        "experiment_id": "E-002",
+        "path": "research/A-0001/E-002",
+        "run_ids": [
+          "run-6470d897cae045268d79c1ed154b4af0"
+        ],
+        "platform_sha256": "a4e38c8e539fb7bdd8aef04d0da917c107db5bc9c49bd16d4371f8a7a826faac"
+      }
+    ]
+  }
+}

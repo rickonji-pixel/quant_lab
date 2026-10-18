@@ -1,0 +1,19 @@
+test_different_screened_rules_cannot_use_identical_replays (test_stage3.StageThreeTests.test_different_screened_rules_cannot_use_identical_replays) ... FAIL
+
+======================================================================
+FAIL: test_different_screened_rules_cannot_use_identical_replays (test_stage3.StageThreeTests.test_different_screened_rules_cannot_use_identical_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rickon/src/learn/quant_lab/tests/test_stage3.py", line 371, in test_different_screened_rules_cannot_use_identical_replays
+    self.assertEqual(history["status"], "incomplete")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'complete' != 'incomplete'
+- complete
++ incomplete
+? ++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 6.659s
+
+FAILED (failures=1)
