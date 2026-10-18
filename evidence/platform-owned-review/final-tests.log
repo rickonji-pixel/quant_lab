@@ -1,0 +1,18 @@
+test_ai_cannot_specify_check_list_neighbours_or_invoke_private_steps (test_stage3.AutomaticReviewTests.test_ai_cannot_specify_check_list_neighbours_or_invoke_private_steps) ... ok
+test_automatic_budget_failure_keeps_all_check_states_and_does_not_freeze (test_stage3.AutomaticReviewTests.test_automatic_budget_failure_keeps_all_check_states_and_does_not_freeze) ... ok
+test_existing_freeze_authorization_is_required_for_automatic_publication (test_stage3.AutomaticReviewTests.test_existing_freeze_authorization_is_required_for_automatic_publication) ... ok
+test_interrupted_automatic_child_is_not_restarted_by_same_submission (test_stage3.AutomaticReviewTests.test_interrupted_automatic_child_is_not_restarted_by_same_submission) ... ok
+test_multiple_candidates_wait_for_ai_choice_then_platform_determines_checks (test_stage3.AutomaticReviewTests.test_multiple_candidates_wait_for_ai_choice_then_platform_determines_checks) ... ok
+test_opaque_parameter_domain_defers_without_ai_exemption (test_stage3.AutomaticReviewTests.test_opaque_parameter_domain_defers_without_ai_exemption) ... ok
+test_returned_pending_review_does_not_start_on_repeat_submission (test_stage3.AutomaticReviewTests.test_returned_pending_review_does_not_start_on_repeat_submission) ... ok
+test_single_submission_checks_freezes_and_reloads_without_ai_steps (test_stage3.AutomaticReviewTests.test_single_submission_checks_freezes_and_reloads_without_ai_steps) ... ok
+test_superseded_pending_choice_does_not_inspect_the_new_selection (test_stage3.AutomaticReviewTests.test_superseded_pending_choice_does_not_inspect_the_new_selection) ... ok
+test_calendar_three_year_boundary_and_nine_months (test_stage3.StatisticsTests.test_calendar_three_year_boundary_and_nine_months) ... ok
+test_pbo_hand_rank_examples (test_stage3.StatisticsTests.test_pbo_hand_rank_examples) ... ok
+test_platform_parameter_plan_handles_types_caps_and_no_mutation (test_stage3.StatisticsTests.test_platform_parameter_plan_handles_types_caps_and_no_mutation) ... ok
+test_sharpe_hand_and_degenerate (test_stage3.StatisticsTests.test_sharpe_hand_and_degenerate) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 160.459s
+
+OK

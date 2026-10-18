@@ -32,6 +32,22 @@ def synthetic(start="2024-01-01", end="2024-03-29"):
     return b
 
 
+class InternalReviewHarness(Platform):
+    """Exercise individual private steps for corruption/recovery tests.
+
+    Production entrypoints never use this harness; automatic public flows are
+    covered separately by AutomaticReviewTests with an unmodified Platform.
+    """
+    def dispatch(self, task, operation, **request):
+        if operation in ("submit_review", "select_candidate", "inspect_review", "freeze_release"):
+            from core.review import ReviewService
+            with self.lock() as fd:
+                state = self.state(task)
+                self.recover(state)
+                return ReviewService(self, state, fd).call(operation, request, advance=False)
+        return super().dispatch(task, operation, **request)
+
+
 class StatisticsTests(unittest.TestCase):
     def test_calendar_three_year_boundary_and_nine_months(self):
         b = synthetic("2022-01-01", "2024-12-31")
@@ -57,6 +73,22 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(flip["splits"][0]["oos_relative_ranks"], [1/3])
         self.assertEqual(diagnostics.pbo([[.01]*12], cfg)["status"], "not_applicable")
         self.assertEqual(diagnostics.pbo([[.01]*12, [.02]*12], {"pbo_partitions": 2})["status"], "insufficient")
+
+    def test_platform_parameter_plan_handles_types_caps_and_no_mutation(self):
+        from core.review_plan import parameter_plan
+        params = {"window": 20, "threshold": 0.5, "enabled": True}
+        before = copy.deepcopy(params)
+        plan = parameter_plan(params)
+        self.assertEqual(plan["status"], "planned")
+        self.assertEqual(len(plan["cases"]), 5)
+        self.assertEqual([x["params"]["window"] for x in plan["cases"] if x["path"] == ["window"]], [18, 22])
+        self.assertEqual(params, before)
+        for case in plan["cases"]:
+            self.assertEqual(sum(params[k] != case["params"][k] for k in params), 1)
+        self.assertEqual(parameter_plan({"choice": "text"})["status"], "insufficient")
+        self.assertEqual(parameter_plan({str(i): i for i in range(11)})["cases"], [])
+        self.assertEqual(parameter_plan({"overflow": 1.79e308})["status"], "insufficient")
+        self.assertEqual(parameter_plan({})["status"], "not_applicable")
 
     def test_sharpe_hand_and_degenerate(self):
         s = diagnostics.sharpe([-.01, 0, .01])
@@ -84,7 +116,7 @@ class StatisticsTests(unittest.TestCase):
 class StageThreeTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="quant-stage3-test-"))
-        self.p = Platform(self.root)
+        self.p = InternalReviewHarness(self.root)
         self.b = synthetic()
         self.task = "A-0001"
         self.cfg = {"scope": fixtures.scope(self.b), "data_version": data.save_version(self.root, self.b),
@@ -109,9 +141,7 @@ class StageThreeTests(unittest.TestCase):
         return result["result"]
 
     def submit(self, runs, name="submission", **overrides):
-        candidates = [{"run_id": r["record"]["run_id"], "reason": "只为验收平台流程",
-                       "neighbours": [{"cycle": 5}] if r["input"]["params"] else [],
-                       "parameter_note": "明确的工程附近参数或无可调参数"} for r in runs]
+        candidates = [{"run_id": r["record"]["run_id"], "reason": "只为验收平台流程"} for r in runs]
         return self.call("submit_review", request_id=name, candidates=candidates,
                          history=overrides.get("history", {"complete": True, "analysis": [], "external": []}))
 
@@ -156,7 +186,7 @@ class StageThreeTests(unittest.TestCase):
         with patch.object(ReviewService, "inspect_review", side_effect=LabError("injected later check failure")):
             failed = self.p.dispatch(self.task, "inspect_review", request_id="a_new_failure", review_id="submission", experiment_id="E-010")
         self.assertEqual(failed["record"]["status"], "failed")
-        self.p = Platform(self.root)
+        self.p = InternalReviewHarness(self.root)
         denied = self.p.dispatch(self.task, "freeze_release", request_id="freeze-old", **freeze)
         self.assertEqual(denied["record"]["status"], "failed", denied)
         self.assertIn("更新的检查", denied["result"]["error"])
@@ -379,6 +409,154 @@ class StageThreeTests(unittest.TestCase):
         self.run_code("new", STRATEGY, {"cycle": 3}, "E-003")
         with self.assertRaisesRegex(LabError, "新增了研究尝试"):
             ReviewService(self.p, self.p.state(self.task)).submitted("submission")
+
+
+class AutomaticReviewTests(unittest.TestCase):
+    def setUp(self):
+        StageThreeTests.setUp(self)
+        self.p = Platform(self.root)
+
+    tearDown = StageThreeTests.tearDown
+    run_code = StageThreeTests.run_code
+
+    def submit(self, runs, name="submit", history=None):
+        return self.p.dispatch(self.task, "submit_review", request_id=name,
+            candidates=[{"run_id": r["record"]["run_id"], "reason": "工程验证候选"} for r in runs],
+            history=history or {"complete": True, "analysis": [], "external": []})
+
+    def test_single_submission_checks_freezes_and_reloads_without_ai_steps(self):
+        from core.review_plan import CHECKS
+        from core.gateway import ResearchGateway
+        r = self.run_code()
+        submitted = self.submit([r])
+        auto = submitted["automatic_review"]
+        self.assertEqual(auto["status"], "frozen", auto)
+        inspection = auto["inspection"]["result"]
+        self.assertEqual(set(inspection["checks"]), set(CHECKS))
+        self.assertEqual(inspection["check_plan"]["owner"], "platform")
+        self.assertNotEqual(auto["inspection_request"]["experiment_id"], "E-001")
+        release = auto["freeze"]["result"]["release_id"]
+        self.assertEqual(self.p.dispatch(self.task, "load_release", release_id=release)["source"], HOLD)
+        used = self.p.dispatch(self.task, "read_run")["used"]
+        self.p = Platform(self.root)
+        self.assertEqual(self.submit([r]), submitted)
+        self.assertEqual(self.p.dispatch(self.task, "read_review", request_id="submit"), submitted)
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+        tools = ResearchGateway(self.root, self.task).session()["tools"]
+        self.assertNotIn("inspect_review", tools)
+        self.assertNotIn("freeze_release", tools)
+
+    def test_multiple_candidates_wait_for_ai_choice_then_platform_determines_checks(self):
+        a = self.run_code("a", STRATEGY, {"cycle": 3})
+        b = self.run_code("b", STRATEGY, {"cycle": 4}, "E-002")
+        sent = self.submit([a, b])
+        self.assertIsNone(sent["result"]["automatic_inspection"])
+        self.assertFalse(any(w["operation"] == "inspect_review" for w in self.p.state(self.task)["workflows"].values()))
+        chosen = self.p.dispatch(self.task, "select_candidate", request_id="choice", review_id="submit", run_id=a["record"]["run_id"], reason="按平台比较选择A", previous_failure="")
+        auto = chosen["automatic_review"]
+        self.assertEqual(auto["status"], "frozen", auto)
+        check = auto["inspection"]["result"]
+        self.assertEqual(check["selected_run_id"], a["record"]["run_id"])
+        self.assertEqual([c["params"] for c in check["check_plan"]["parameters"]["cases"]], [{"cycle": 2}, {"cycle": 4}])
+        self.assertEqual([x["params"] for x in check["checks"]["parameters"]["rows"]], [{"cycle": 2}, {"cycle": 4}])
+        self.assertEqual(a["input"]["params"], {"cycle": 3})
+
+    def test_ai_cannot_specify_check_list_neighbours_or_invoke_private_steps(self):
+        r = self.run_code()
+        base = {"candidates": [{"run_id": r["record"]["run_id"], "reason": "candidate"}],
+                "history": {"complete": True, "analysis": [], "external": []}}
+        for i, extra in enumerate(({"checks": []}, {"skip_checks": ["pbo"]}, {"review_policy": {}})):
+            out = self.p.dispatch(self.task, "submit_review", request_id="bad-"+str(i), **base, **extra)
+            self.assertEqual(out["record"]["status"], "failed")
+        out = self.p.dispatch(self.task, "submit_review", request_id="bad-neighbours",
+                              **{**base, "candidates": [{**base["candidates"][0], "neighbours": [], "parameter_note": "免检"}]})
+        self.assertEqual(out["record"]["status"], "failed")
+        for operation in ("inspect_review", "freeze_release"):
+            with self.assertRaisesRegex(LabError, "未允许"):
+                self.p.dispatch(self.task, operation, request_id="manual")
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"]["checks"], 1)
+
+    def test_automatic_budget_failure_keeps_all_check_states_and_does_not_freeze(self):
+        from core.review_plan import CHECKS
+        cfg = copy.deepcopy(self.cfg);cfg["budget"]["checks"] = 2
+        self.task = "A-0002";self.p.create_task(self.task, cfg)
+        r = self.run_code()
+        sent = self.submit([r])
+        auto = sent["automatic_review"]
+        self.assertEqual(auto["status"], "incomplete")
+        self.assertEqual(set(auto["inspection"]["result"]["checks"]), set(CHECKS))
+        self.assertIn("额度", auto["inspection"]["result"]["error"])
+        self.assertFalse(self.p.state(self.task).get("releases"))
+        used = self.p.dispatch(self.task, "read_run")["used"]
+        self.assertEqual(self.submit([r]), sent)
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+
+    def test_opaque_parameter_domain_defers_without_ai_exemption(self):
+        r = self.run_code(params={"mode": "trend"})
+        auto = self.submit([r])["automatic_review"]
+        self.assertEqual(auto["status"], "deferred", auto)
+        check = auto["inspection"]["result"]
+        self.assertEqual(check["checks"]["parameters"]["status"], "insufficient")
+        self.assertIn("parameters", check["blockers"])
+        self.assertFalse(self.p.state(self.task).get("releases"))
+
+    def test_interrupted_automatic_child_is_not_restarted_by_same_submission(self):
+        from core.review import ReviewService
+        original = self.run_code()
+        compute = ReviewService.compute
+        def interrupt(service, *args, **kwargs):
+            compute(service, *args, **kwargs)
+            raise KeyboardInterrupt("automatic review interruption fixture")
+        with patch.object(ReviewService, "compute", interrupt), self.assertRaises(KeyboardInterrupt):
+            self.submit([original])
+        read = Platform(self.root).dispatch(self.task, "read_review", request_id="submit")
+        self.assertEqual(read["automatic_review"]["inspection"]["record"]["status"], "interrupted")
+        used = self.p.dispatch(self.task, "read_run")["used"]
+        self.assertEqual(used["checks"], 2)
+        self.assertEqual(self.submit([original]), read)
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+
+    def test_returned_pending_review_does_not_start_on_repeat_submission(self):
+        from core.review import ReviewService
+        r = self.run_code()
+        # Crash after durable submission, before the automatic child starts.
+        with patch.object(ReviewService, "advance", side_effect=KeyboardInterrupt("before child")), self.assertRaises(KeyboardInterrupt):
+            self.submit([r])
+        sent = self.p.dispatch(self.task, "read_review", request_id="submit")
+        child_id = sent["result"]["automatic_inspection"]["request_id"]
+        self.assertNotIn(child_id, self.p.state(self.task)["workflows"])
+        self.p.dispatch(self.task, "return_review", request_id="stop", review_id="submit", action="end", reason="结束本次送审", use_opened_period=False)
+        used = self.p.dispatch(self.task, "read_run")["used"]
+        repeated = self.submit([r])
+        self.assertEqual(repeated["automatic_review"]["status"], "returned")
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+        self.assertNotIn(child_id, self.p.state(self.task)["workflows"])
+
+    def test_superseded_pending_choice_does_not_inspect_the_new_selection(self):
+        from core.review import ReviewService
+        a = self.run_code("a")
+        b = self.run_code("b", STRATEGY, {"cycle": 3}, "E-002")
+        self.submit([a, b])
+        choice_a = dict(request_id="choice-a", review_id="submit", run_id=a["record"]["run_id"], reason="初选A", previous_failure="")
+        with patch.object(ReviewService, "advance", side_effect=KeyboardInterrupt("before child")), self.assertRaises(KeyboardInterrupt):
+            self.p.dispatch(self.task, "select_candidate", **choice_a)
+        chosen = self.p.dispatch(self.task, "select_candidate", request_id="choice-b", review_id="submit", run_id=b["record"]["run_id"], reason="改选B", previous_failure="原检查未开始，重新比较后改选")
+        self.assertEqual(chosen["automatic_review"]["status"], "frozen")
+        used = self.p.dispatch(self.task, "read_run")["used"]
+        repeated = self.p.dispatch(self.task, "select_candidate", **choice_a)
+        self.assertEqual(repeated["automatic_review"]["status"], "superseded")
+        self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+        child_id = repeated["result"]["automatic_inspection"]["request_id"]
+        self.assertNotIn(child_id, self.p.state(self.task)["workflows"])
+
+    def test_existing_freeze_authorization_is_required_for_automatic_publication(self):
+        cfg = copy.deepcopy(self.cfg);cfg["review_policy"]["freeze_authorized"] = False
+        self.task = "A-0002";self.p.create_task(self.task, cfg)
+        r = self.run_code()
+        auto = self.submit([r])["automatic_review"]
+        self.assertEqual(auto["status"], "awaiting_freeze_authorization")
+        self.assertEqual(auto["inspection"]["result"]["status"], "ready")
+        self.assertFalse(self.p.state(self.task).get("releases"))
 
 
 if __name__ == "__main__":

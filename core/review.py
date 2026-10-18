@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import time
 
-from core import data, diagnostics, periods, records, report, workspace
+from core import data, diagnostics, periods, records, report, review_plan, workspace
 from core.account import validate_rules
 from core.common import (LabError, atomic_json, date, digest, dumps, identifier,
                          immutable_text, number, read_json, require, sync_dir, today_utc)
@@ -43,6 +43,8 @@ class ReviewService:
         self.stats = diagnostics.settings(self.cfg.get("statistics"))
         self.current = None
         self.refs = {}
+        self.checks = {}
+        self.plan = None
 
     def save(self):
         atomic_json(self.p.path(self.task), self.state)
@@ -64,7 +66,7 @@ class ReviewService:
             require(digest(output) == flow["outcome_sha256"], "评审或滚动结果被修改")
         return {"record": deepcopy(flow), "input": saved, "result": output}
 
-    def call(self, operation, request):
+    def call(self, operation, request, *, advance=True):
         require(workspace.is_goal(self.task), "第三阶段操作需要 A 编号目标")
         if operation == "load_release":
             require(set(request) == {"release_id"}, "load_release 字段错误")
@@ -72,7 +74,7 @@ class ReviewService:
         if operation == "read_review":
             require(set(request) <= {"request_id"}, "read_review 字段错误")
             if request.get("request_id"):
-                return self.read(request["request_id"])
+                return self.view(request["request_id"])
             return {"workflows": deepcopy(self.state.get("workflows", {})),
                     "selections": deepcopy(self.state.get("review_selections", {})),
                     "holdout_use": deepcopy(self.state.get("holdout_use", [])),
@@ -86,7 +88,9 @@ class ReviewService:
         existing = self.state.get("workflows", {}).get(request_id)
         if existing:
             require(existing["input_sha256"] == fingerprint, "同请求编号内容冲突；流程未重跑")
-            return self.read(request_id)
+            if advance:
+                self.advance(request_id)
+            return self.view(request_id)
         # Validate before publishing; accepted workflows keep their failures.
         require(operation in ("submit_review", "select_candidate", "inspect_review", "return_review", "freeze_release", "walk_forward"), "未知评审操作")
         reserve = self.cfg["limits"]["seconds"] if operation in ("inspect_review", "walk_forward", "submit_review") else 0
@@ -96,7 +100,7 @@ class ReviewService:
         sequence = max((w.get("sequence", 0) for w in self.state.get("workflows", {}).values()), default=0) + 1
         flow = {"sequence": sequence, "operation": operation, "request_id": request_id, "input_sha256": fingerprint,
                 "status": "running", "accepted_at": today_utc(), "review_id": request.get("review_id"),
-                "format_version": 1, "platform": records.save_platform(self.root, records.platform_version())}
+                "format_version": 2, "platform": records.save_platform(self.root, records.platform_version())}
         self.state.setdefault("workflows", {})[request_id] = flow
         self.current = request_id
         flow["reserved_seconds"] = reserve
@@ -109,13 +113,104 @@ class ReviewService:
         except (LabError, KeyError, ValueError, TypeError, OSError) as exc:
             result = {"status": "incomplete", "error": str(exc), "run_refs": self.refs,
                       "meaning": "检查未完成，不能据此判断策略无效或冻结；修复后用新请求编号检查"}
+            if self.plan is not None:
+                result["check_plan"] = self.plan
+                result["checks"] = {name: self.checks.get(name, {"status": "not_completed", "reason": "流程中断："+str(exc)})
+                                    for name in self.plan["checks"]}
             status = "failed"
         atomic_json(path / "outcome.json", result)
         account_seconds_after = sum(r.get("charged_seconds", r["reserved_seconds"]) for r in self.state["runs"])
         flow.update(status=status, outcome_sha256=digest(result), completed_at=today_utc(),
                     charged_seconds=max(0, time.monotonic()-started-(account_seconds_after-account_seconds_before)))
         self.save()
-        return self.read(request_id)
+        if advance:
+            self.advance(request_id)
+        return self.view(request_id)
+
+    def inspection_request(self, review_id):
+        # Reserve a separate E under the same writer lock before publishing the
+        # intent, so retries and interrupted requests cannot choose another E.
+        base = workspace.goal_directory(self.root, self.task)
+        numbers = [int(p.name[2:]) for p in base.iterdir()
+                   if p.name.startswith("E-") and p.name[2:].isdigit()]
+        experiment = workspace.experiment_id("E-"+str(max(numbers, default=0)+1).zfill(3))
+        self.p.experiment_platform(self.state, experiment)
+        return {"request_id": "auto-check-"+digest({"task": self.task, "trigger": self.current})[:32],
+                "review_id": review_id, "experiment_id": experiment}
+
+    def automatic_freeze_request(self, inspection_id, check):
+        submission = self.read(check["review_id"])["result"]
+        candidate = next(c for c in submission["candidates"] if c["run_id"] == check["selected_run_id"])
+        token = digest({"task": self.task, "inspection": inspection_id})[:24]
+        return {"request_id": "auto-freeze-"+token, "review_id": check["review_id"],
+                "inspection_id": inspection_id, "release_id": "release-"+self.task+"-"+token,
+                "expected_source_sha256": candidate["input"]["source_sha256"], "expected_params": candidate["params"]}
+
+    def automatic_gate(self, trigger_id, review_id):
+        returns = self.state.get("review_returns", {}).get(review_id, [])
+        if returns and self.workflow_order(returns[-1]) > self.workflow_order(trigger_id):
+            return {"status": "returned", "reason": "该自动检查意图之后已退回；重复旧请求只查询，补充后须重新送审或重新选择"}
+        choices = self.state.get("review_selections", {}).get(review_id, [])
+        if choices and choices[-1] != trigger_id:
+            return {"status": "superseded", "reason": "已存在后续选择，不能用旧选择请求启动检查或冻结新候选"}
+        return None
+
+    def advance(self, request_id):
+        accepted = self.read(request_id)
+        if accepted["record"]["status"] != "completed":
+            return
+        request = accepted["result"].get("automatic_inspection")
+        if not request or self.automatic_gate(request_id, request["review_id"]):
+            return
+        # The parent intent is durable before any child starts. An existing
+        # failed/interrupted child is read as-is, never silently retried.
+        worker = ReviewService(self.p, self.state, self.fd)
+        try:
+            inspected = worker.call("inspect_review", request, advance=False)
+        except LabError as exc:
+            self.state["workflows"][request_id]["automatic_blocker"] = str(exc)
+            self.save()
+            # Resource admission can fail before a child is accepted. Keep the
+            # original intent visible; a new request does not grant more quota.
+            return
+        check = inspected["result"]
+        if (inspected["record"]["status"] == "completed" and check["status"] == "ready"
+                and self.cfg["review_policy"]["freeze_authorized"]):
+            ReviewService(self.p, self.state, self.fd).call(
+                "freeze_release", self.automatic_freeze_request(request["request_id"], check), advance=False)
+
+    def view(self, request_id):
+        value = self.read(request_id)
+        result = value["result"] or {}
+        request = result.get("automatic_inspection")
+        if not request:
+            return value
+        entry = self.state.get("workflows", {}).get(request["request_id"])
+        gate = self.automatic_gate(request_id, request["review_id"])
+        progress = {"status": "pending", "inspection_request": request}
+        if entry:
+            inspected = self.read(request["request_id"])
+            progress["inspection"] = inspected
+            check = inspected["result"] or {}
+            progress["status"] = check.get("status", "running" if entry["status"] == "running" else "incomplete")
+            if entry["status"] == "completed" and check.get("status") == "ready":
+                freeze = self.automatic_freeze_request(request["request_id"], check)
+                if freeze["request_id"] in self.state.get("workflows", {}):
+                    frozen = self.read(freeze["request_id"])
+                    progress["freeze"] = frozen
+                    progress["status"] = (frozen["result"] or {}).get("status", "incomplete")
+                elif gate:
+                    progress.update(gate)
+                else:
+                    progress["status"] = "awaiting_freeze_authorization" if not self.cfg["review_policy"]["freeze_authorized"] else "pending_freeze"
+        elif gate:
+            progress.update(gate)
+        else:
+            progress["reason"] = value["record"].get("automatic_blocker", "自动检查尚未接收；read_review 不启动计算，重复原送审/选择请求可接续尚未开始的步骤")
+            if value["record"].get("automatic_blocker"):
+                progress["status"] = "incomplete"
+        value["automatic_review"] = progress
+        return value
 
     def workflow_order(self, request_id):
         flow = self.state["workflows"][request_id]
@@ -193,16 +288,15 @@ class ReviewService:
                 and isinstance(req["history"]["external"], list), "搜索记录格式错误")
         candidates, runs = [], []
         for item in req["candidates"]:
-            require(isinstance(item, dict) and set(item) == {"run_id", "reason", "neighbours", "parameter_note"}, "候选须包含运行编号、送审理由、附近参数和参数说明")
-            require(isinstance(item["reason"], str) and item["reason"].strip()
-                    and isinstance(item["parameter_note"], str) and item["parameter_note"].strip(), "送审理由和参数说明不能为空")
-            require(isinstance(item["neighbours"], list) and len(item["neighbours"]) <= 20
-                    and all(isinstance(x, dict) for x in item["neighbours"]), "附近参数须为有限参数对象列表")
+            require(isinstance(item, dict) and set(item) == {"run_id", "reason"},
+                    "候选只提交运行编号和送审理由；检测项目、附近参数及检查方法由平台决定")
+            require(isinstance(item["reason"], str) and item["reason"].strip(), "送审理由不能为空")
             run = self.run(item["run_id"], research=True)
             require(run["input"]["operation"] == "run_backtest" and run["input"].get("context", {}).get("phase", "research") not in ("review", "holdout"), "候选必须来自研究期正式账户回测")
             require(run["input"]["scope"] == self.p.active_scope(self.state), "送审候选须覆盖完整研究执行区间；局部分段不能冒充完整策略")
             candidates.append({**item, "source": self.source(run), "params": run["input"]["params"],
-                               "input": run["input"], "input_sha256": run["record"]["input_sha256"],
+                               "input": run["input"], "check_plan": review_plan.build(run["input"], self.cfg, self.stats),
+                               "input_sha256": run["record"]["input_sha256"],
                                "outcome_sha256": run["record"]["outcome_sha256"]})
             runs.append(run)
         require(len({c["run_id"] for c in candidates}) == len(candidates), "候选重复")
@@ -214,7 +308,8 @@ class ReviewService:
                 b = self.compute("submission_buy_hold", HOLD, {}, first["input"]["experiment_id"],
                                  first["input"]["scope"], first["input"]["rules"])
                 comparison = report.compare([b]+runs, self.stats)
-        return {"status": "submitted", "candidates": candidates, "comparison": comparison,
+        automatic = self.inspection_request(self.current) if len(candidates) == 1 else None
+        return {"status": "submitted", "automatic_inspection": automatic, "candidates": candidates, "comparison": comparison,
                 "history": req["history"], "all_run_ids_at_submission": [r["run_id"] for r in self.state["runs"]],
                 "policy": self.cfg["review_policy"], "statistics": self.stats, "run_refs": self.refs,
                 "note": "平台未计算综合分；多个候选仍须研究员选定一个"}
@@ -222,6 +317,7 @@ class ReviewService:
     def select_candidate(self, req):
         require(set(req) == {"request_id", "review_id", "run_id", "reason", "previous_failure"}, "选择须包含候选、理由及前一失败的影响说明")
         submission = self.submitted(req["review_id"])
+        require(len(submission["candidates"]) > 1, "单候选由平台自动检查；补充或修改后请重新送审")
         require(req["run_id"] in [x["run_id"] for x in submission["candidates"]], "只能选已送审候选；修改版应新 E 后重新送审")
         require(submission["comparison"].get("comparable", len(submission["candidates"]) == 1), "候选比较口径不一致，须先补齐共同口径结果")
         require(isinstance(req["reason"], str) and req["reason"].strip(), "选择理由不能为空")
@@ -229,9 +325,11 @@ class ReviewService:
         checks = [x for x in self.state.get("workflows", {}).values() if x.get("review_id") == req["review_id"] and x["operation"] == "inspect_review"]
         if old or checks:
             require(isinstance(req["previous_failure"], str) and req["previous_failure"].strip(), "改选须说明前一个失败是自身问题还是共同问题")
+        automatic = self.inspection_request(req["review_id"])
         self.state.setdefault("review_selections", {}).setdefault(req["review_id"], []).append(self.current)
         return {"status": "selected", "run_id": req["run_id"], "reason": req["reason"],
-                "previous_failure": req["previous_failure"], "holdout_already_used": bool(self.state.get("holdout_use"))}
+                "previous_failure": req["previous_failure"], "holdout_already_used": bool(self.state.get("holdout_use")),
+                "automatic_inspection": automatic}
 
     def history(self, submission, selected):
         all_runs, analyses, failures, unique = [], [], [], {}
@@ -340,13 +438,17 @@ class ReviewService:
         submission = self.submitted(req["review_id"])
         selected, selection_id = self.selection(req["review_id"], submission)
         candidate = next(x for x in submission["candidates"] if x["run_id"] == selected)
+        self.plan = candidate.get("check_plan")
         original = self.run(selected)
         inp, source = candidate["input"], candidate["source"]
         experiment = workspace.experiment_id(req["experiment_id"])
         version, _ = self.p.experiment_platform(self.state, experiment)
         require(self.state["workflows"][self.current]["platform"] == inp["platform"] and version == inp["platform"], "检查平台或运行环境与送审版本不同；先在新 E 重算研究结果后重新送审")
         policy = submission["policy"]
-        checks, values = {}, {}
+        plan = review_plan.build(inp, self.cfg, self.stats)
+        require(candidate.get("check_plan") == plan, "送审时的平台检查方案与当前实现不一致，须重新送审；AI 不能修改方案")
+        self.plan = plan
+        checks, values = self.checks, {}
         history = self.history(submission, selected)
         checks["search_history"] = {k: v for k, v in history.items() if k != "series"}
         if history["issues"]:
@@ -400,12 +502,12 @@ class ReviewService:
                                      "perturbed_dates": changed_days, "preserved_dividend_anchors": sorted(anchors.intersection(days)),
                                      "run_id": changed["record"]["run_id"], "limit": "输入隔离与未来扰动检查不能识别源码里硬编码的历史答案，仍需源码审阅"}
         neighbours = []
-        for i, params in enumerate(candidate["neighbours"]):
-            require(params != inp["params"], "附近参数不能等于原参数")
-            run = self.compute("neighbour_"+str(i), source, params, experiment, scope, rules, seed=inp["seed"])
-            neighbours.append({"params": params, "run_id": run["record"]["run_id"], "metrics": run["outcome"]["result"]["metrics"]})
-        checks["parameters"] = {"status": "computed" if neighbours else ("not_applicable" if not inp["params"] else "insufficient"),
-                                "rows": neighbours, "reason": candidate["parameter_note"], "original_params_unchanged": True}
+        parameters = plan["parameters"]
+        for i, case in enumerate(parameters["cases"]):
+            run = self.compute("neighbour_"+str(i), source, case["params"], experiment, scope, rules, seed=inp["seed"])
+            neighbours.append({**case, "run_id": run["record"]["run_id"], "metrics": run["outcome"]["result"]["metrics"]})
+        checks["parameters"] = {"status": "computed" if neighbours else parameters["status"],
+                                "rows": neighbours, "reason": parameters["reason"], "owner": "platform", "original_params_unchanged": True}
         values["neighbour_excess_min"] = min([float(r["metrics"]["return"])-baseline_return for r in neighbours], default=None)
         cost_rules = deepcopy(rules)
         cost_rules["commission"] = str(number(rules["commission"])*number(policy["cost_stress"]["commission_multiplier"]))
@@ -420,7 +522,7 @@ class ReviewService:
         blocked = [name for name in technical if checks[name]["status"] != "passed"]
         if history["issues"]:
             blocked.append("search_history")
-        if inp["params"] and not neighbours:
+        if checks["parameters"]["status"] not in ("computed", "not_applicable"):
             blocked.append("parameters")
         preconditions = self.evaluate(policy, values, exclude_holdout=True)
         holdout = self.cfg.get("partition", {}).get("holdout_scope")
@@ -451,7 +553,7 @@ class ReviewService:
         incomplete = blocked or any(x["status"] == "insufficient" for x in conditions)
         status = "deferred" if incomplete else ("rejected" if any(x["status"] == "failed" for x in conditions) else "ready")
         return {"status": status, "review_id": req["review_id"], "selection_id": selection_id, "selected_run_id": selected,
-                "candidate_sha256": digest(candidate), "review_platform": self.state["workflows"][self.current]["platform"], "checks": checks, "values": values, "conditions": conditions,
+                "candidate_sha256": digest(candidate), "check_plan": plan, "review_platform": self.state["workflows"][self.current]["platform"], "checks": checks, "values": values, "conditions": conditions,
                 "blockers": blocked, "run_refs": self.refs, "policy": policy,
                 "meaning": "ready 只表示满足本轮明确条件；无阈值统计只展示，不自动标为通过；不启动账户"}
 
@@ -493,6 +595,7 @@ class ReviewService:
         require(not returns or self.workflow_order(returns[-1]) < self.workflow_order(req["inspection_id"]), "检查后已退回，不能沿用退回前的通过结果")
         require(self.cfg["review_policy"]["freeze_authorized"], "本任务没有冻结授权")
         require(req["expected_source_sha256"] == candidate["input"]["source_sha256"] and req["expected_params"] == candidate["params"], "请求冻结的代码或参数不是检查过的版本")
+        require(check.get("check_plan") == candidate.get("check_plan") and set(check["checks"]) == set(review_plan.CHECKS), "平台必审项目不完整或计划不符")
         require(check["policy"] == self.cfg["review_policy"] and check["conditions"] == self.evaluate(check["policy"], check["values"])
                 and check["conditions"] and all(x["status"] == "passed" for x in check["conditions"]), "采用条件不符")
         for run_id, expected in check["run_refs"].items():

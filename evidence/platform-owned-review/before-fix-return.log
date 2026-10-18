@@ -1,0 +1,18 @@
+test_returned_pending_review_does_not_start_on_repeat_submission (test_stage3.AutomaticReviewTests.test_returned_pending_review_does_not_start_on_repeat_submission) ... FAIL
+
+======================================================================
+FAIL: test_returned_pending_review_does_not_start_on_repeat_submission (test_stage3.AutomaticReviewTests.test_returned_pending_review_does_not_start_on_repeat_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rickon/src/learn/quant_lab/tests/test_stage3.py", line 531, in test_returned_pending_review_does_not_start_on_repeat_submission
+    self.assertEqual(repeated["automatic_review"]["status"], "returned")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'frozen' != 'returned'
+- frozen
++ returned
+
+
+----------------------------------------------------------------------
+Ran 1 test in 22.604s
+
+FAILED (failures=1)

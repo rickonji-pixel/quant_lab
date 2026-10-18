@@ -59,20 +59,18 @@ def demo(output, real=False):
         return result
     def submit(task, runs):
         return invoke(task, "submit_review", request_id="submission", candidates=[{
-            "run_id": r["record"]["run_id"], "reason": "工程样例，只验证平台流程", "neighbours": [{"cycle": 5}] if r["input"]["params"] else [],
-            "parameter_note": "工程附近参数；常量持有无参数"} for r in runs], history={"complete": True, "analysis": [], "external": []})
+            "run_id": r["record"]["run_id"], "reason": "工程样例，只验证平台流程"} for r in runs], history={"complete": True, "analysis": [], "external": []})
     b = synthetic(); p.create_task("A-0001", config(p.root, b))
     a = invoke("A-0001", "run_backtest", request_id="a", experiment_id="E-001", source=STRATEGY, params={"cycle": 3})
     second = invoke("A-0001", "run_backtest", request_id="b", experiment_id="E-002", source=STRATEGY, params={"cycle": 4})
     invoke("A-0001", "run_backtest", request_id="repeat", experiment_id="E-003", source=STRATEGY, params={"cycle": 3})
     submit("A-0001", [a, second])
-    invoke("A-0001", "select_candidate", request_id="choice", review_id="submission", run_id=a["record"]["run_id"],
+    selected = invoke("A-0001", "select_candidate", request_id="choice", review_id="submission", run_id=a["record"]["run_id"],
            reason="验收脚本明确选择第一个样例，不代表投资选择", previous_failure="")
-    check = invoke("A-0001", "inspect_review", request_id="inspection", review_id="submission", experiment_id="E-010")["result"]
-    require(check["status"] == "ready", "合成样例没有完成必要检查")
-    invoke("A-0001", "freeze_release", request_id="freeze", review_id="submission", inspection_id="inspection", release_id="engineering-sample",
-           expected_source_sha256=a["input"]["source_sha256"], expected_params=a["input"]["params"])
-    loaded = invoke("A-0001", "load_release", release_id="engineering-sample")
+    automatic = selected["automatic_review"]
+    check = automatic["inspection"]["result"]
+    require(automatic["status"] == "frozen", "合成样例没有自动完成检查与冻结")
+    loaded = invoke("A-0001", "load_release", release_id=automatic["freeze"]["result"]["release_id"])
     require(loaded["source"] == STRATEGY and not loaded["account_started"], "加载内容不符")
     p.create_task("A-0002", config(p.root, b))
     walk = invoke("A-0002", "walk_forward", request_id="walk", experiment_id="E-001", source=STRATEGY,
@@ -95,8 +93,8 @@ def demo(output, real=False):
         cfg["scope"], cfg["rules"] = original["scope"], original["rules"]
         p.create_task("A-0003", cfg)
         r = invoke("A-0003", "run_backtest", request_id="real_hold", experiment_id="E-001", source=HOLD)
-        submit("A-0003", [r])
-        checked = invoke("A-0003", "inspect_review", request_id="real_inspection", review_id="submission", experiment_id="E-010")["result"]
+        sent = submit("A-0003", [r])
+        checked = sent["automatic_review"]["inspection"]["result"]
         require(checked["status"] == "deferred" and "historical_availability" in checked["blockers"], "历史可得性未核实必须暂缓")
         summary["real_data_engineering"] = {"baseline_metrics": r["outcome"]["result"]["metrics"], "review": checked,
                                              "note": "使用已有建行2024数据的独立工程副本；没有继续寻找策略或改变A-9007额度"}

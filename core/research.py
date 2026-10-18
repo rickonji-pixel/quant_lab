@@ -16,7 +16,7 @@ from copy import deepcopy
 from core.records import platform_version
 
 BASE_OPERATIONS = {"inspect_data", "run_analysis", "run_backtest", "compare_runs", "read_run"}
-REVIEW_OPERATIONS = {"submit_review", "select_candidate", "inspect_review", "read_review", "return_review", "freeze_release", "load_release", "walk_forward"}
+REVIEW_OPERATIONS = {"submit_review", "select_candidate", "read_review", "return_review", "load_release", "walk_forward"}
 OPERATIONS = BASE_OPERATIONS | REVIEW_OPERATIONS
 
 

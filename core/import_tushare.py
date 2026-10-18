@@ -11,6 +11,8 @@ def iso(day):
 
 def import_fixed(root):
     source = Path(root) / "data" / "source"
+    if not source.is_dir():
+        source = Path(__file__).resolve().parents[1] / "tests/fixtures/tushare-600036/source"
     names = ("daily", "adj_factor", "trade_cal", "dividend", "stk_limit", "suspend_d")
     documents = {n: read_json(source / (n+".json")) for n in names}
     rows = {n: d["rows"] for n,d in documents.items()}
