@@ -167,6 +167,8 @@ python3 -B main.py read_run A-9007
 python3 -B main.py inspect_data A-9007 --request '{"fields":["date","raw_close","close"]}'
 ```
 
+已有 A 可以按用户授权通过 `python3 -B main.py developer enable-stage3 A-9007 --reason '用户授权开放滚动检验和送审'` 开放第三阶段。平台保存权限扩展，保留原配置、历史哈希和运行；查询返回实际生效权限。未预先设置采用条件的旧目标先提供完整检测报告，冻结授权保持关闭。详见 [旧目标入口开放](docs/第三阶段使用说明.md#为已有-a-开放入口)。
+
 新研究的任务配置可从 `config/research.example.json` 复制，再由人明确目的、数据、范围、费用和单次资源保护后创建下一个 A 编号目标。示例引用已有建设银行数据，不会修改 A-9007 的范围或历史配置。
 
 `data/` 保留建设银行 `601939.SH` 的固定数据和原始响应。旧招商银行样本已移到 `tests/fixtures/tushare-600036/`，用于导入、复权和分红回归，不是正式研究目标。工程生成的运行副本与临时输出请放到仓库外的独立目录。

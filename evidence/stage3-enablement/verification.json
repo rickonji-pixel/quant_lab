@@ -1,0 +1,549 @@
+{
+  "date": "2026-10-19",
+  "repository": "/Users/rickon/src/learn/quant_lab",
+  "tests_unique": 127,
+  "test_coverage": {
+    "test_archive_cleanup.ArchiveCleanupTests.test_archived_results_stay_readable_and_comparable_without_new_computation": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_archive_cleanup.ArchiveCleanupTests.test_new_goal_execution_and_restart_do_not_recreate_old_root_directories": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_empty_mac_python_ca_store_uses_system_roots_without_global_changes": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_http_request_uses_this_project_configuration": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_https_certificate_and_hostname_checks_stay_enabled": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_invalid_local_config_does_not_fall_back_or_leak_values": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_parent_environment_file_is_never_read": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_config.ProjectConfigTests.test_project_config_has_priority_over_inherited_environment": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_comparison_reports_capital_period_and_runtime_differences": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_failed_script_preserves_log_output": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_final_task_commit_failure_stays_interrupted_and_cannot_compare": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_incomplete_result_rejected_even_if_checksum_matches": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_invalid_strategy_contract_is_retained_as_failure": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_loader_rejects_callable_objects_defaults_and_generators": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_missing_materials_or_outcome_hash_rejected": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_module_loaded_once_random_sequence_advances_and_reproduces": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_platform_source_tampering_is_detected": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_read_compare_are_read_only_and_session_includes_instructions": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_result_write_error_is_not_success": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_contract_and_records.ContractAndRecordsTests.test_saved_account_facts_and_metrics_are_reconciled": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.AccountTests.test_cash_shortage_atomic_rejection_and_lot": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.AccountTests.test_hand_calculation_and_idempotent_fills": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.AccountTests.test_limit_prices_and_adverse_tick_rounding": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.AccountTests.test_receivable_is_asset_but_not_cash": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_adjusted_prices_never_used_to_fill_or_value": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_bad_decision_cannot_report_own_performance": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_dividend_event_delayed_payment_and_cancel_old_order": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_future_input_unknown_labels_and_unsupported_events": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_future_price_changes_do_not_change_past_decisions": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_gap_rejects_fixed_quantity_and_last_day_not_liquidated": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_invalid_prices_and_factors": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_missing_duplicate_unsorted_and_factor_checks": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_price_limit_no_fill": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_core.DataAndTimelineTests.test_split_adjustment_account_and_raw_volume": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_analysis_artifacts_separate_from_account_and_symlinks_denied": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_caller_killed_supervisor_keeps_lock_and_times_out": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_crash_recovery_keeps_interrupted_usage": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_data_scope_and_field_refusals": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_failure_retained_and_counted": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_gateway_file_permissions_traversal_and_other_tasks": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_global_single_writer_without_cumulative_time_limit": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_large_input_does_not_block_memory_monitor": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_legacy_budget_is_ignored_across_restart_without_rewriting_history": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_load_time_read_denied_and_account_file_write_denied": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_network_fork_spawn_and_session_escape_denied": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_new_task_needs_no_budget_and_old_templates_do_not_create_a_limit": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_platform_change_is_not_silently_comparable": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_repeat_request_restart_recompute_and_conflict": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_result_tampering_detected_and_platform_snapshot_kept": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_signal_to_supervisor_denied": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_source_copy_used_even_if_working_file_changes": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_stdout_and_artifact_limits_and_memory_threshold": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_strategy_cannot_read_future_analysis_cache_or_saved_source": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_execution.ExecutionTests.test_timeout_kills_worker_no_background_child": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_analysis_backtest_and_restart_use_bound_code_without_reading_current_sources": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_binding_tampering_or_missing_binding_refuses_reads_and_new_runs_without_charge": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_old_mixed_version_experiment_stays_readable_but_requires_new_e_to_continue": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_old_single_version_experiment_continues_original_code_without_rewriting_old_run": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_platform_fix_is_adopted_by_next_experiment_even_after_a_failed_first_run": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_experiment_platform_version.ExperimentPlatformVersionTests.test_writing_notes_and_reading_session_do_not_bind_before_first_computation": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_analysis_backtest_artifacts_and_snapshots_saved_below_experiment": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_case_variants_cannot_overwrite_platform_records": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_cli_infers_experiment_and_submits_actual_source_path": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_copied_task_state_cannot_switch_goal_identity": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_duplicate_requests_conflict_between_experiments_and_usage_is_goal_wide": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_experiment_identity_is_required_and_source_path_must_match": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_failure_and_fix_keep_both_attempts_in_same_experiment": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_goal_and_experiment_files_share_one_tree_and_session_lists_experiments": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_invalid_goal_number_and_recreating_goal_are_rejected": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_run_materials_cannot_be_relabelled_as_another_experiment": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_running_query_and_recovery_use_goal_local_state": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_symlink_in_goal_experiment_file_and_platform_path_is_rejected": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_working_file_mismatch_refused_and_later_edits_do_not_change_snapshot": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_goal_workspace.GoalWorkspaceTests.test_workspace_rejects_cross_goal_platform_escape_and_legacy_paths": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_changed_version_is_saved_separately_and_is_the_code_actually_executed": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_damaged_shared_snapshot_blocks_all_references_and_reuse_before_quota_charge": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_extra_files_manifest_tampering_and_symlinks_are_rejected": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_goals_experiments_and_operations_reuse_one_snapshot_without_inline_sources": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_interrupted_snapshot_save_does_not_publish_a_partial_version": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_legacy_embedded_platform_record_still_verifies_without_shared_store": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_platform_snapshots.PlatformSnapshotTests.test_platform_fingerprint_checks_original_bytes_including_line_endings": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_existing_real_receipts_keep_prices_factors_and_dividend": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_fetcher_receives_exact_six_requests": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_http_protocol_and_token_is_never_exposed_in_provider_errors": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_missing_duplicate_wrong_symbol_range_limit_and_suspension_refused": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_parameterized_plan_and_import_preserve_raw_receipts_and_version": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_prepare_data.PrepareDataTests.test_request_scope_and_exchange_are_explicit": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_simplification.SimplificationTests.test_default_process_does_not_use_os_sandbox": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_simplification.SimplificationTests.test_explicit_unavailable_sandbox_fails_without_fallback": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_simplification.SimplificationTests.test_live_queries_and_duplicate_request_preserve_running_state_and_budget": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_simplification.SimplificationTests.test_normal_and_timeout_runs_clean_up_ordinary_children": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_simplification.SimplificationTests.test_preflight_and_real_run_use_separate_strategy_state": {
+      "status": "ok",
+      "log": "base-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_analysis_batch_cannot_be_declared_as_one_account_trial": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_compute_failure_is_incomplete_and_recovery_keeps_usage": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_different_screened_rules_cannot_use_identical_replays": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_fresh_account_has_no_pre_start_dividend_eligibility": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_holdout_only_selected_and_reselection_never_resets_independence": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_latest_inspection_uses_acceptance_order_after_reload": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_missing_history_and_changed_freeze_parameters_do_not_pass": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_multiple_candidates_need_explicit_choice_and_repeat_not_new_trial": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_negative_criterion_is_strategy_rejection_not_run_failure": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_new_research_invalidates_submission_but_exact_replay_does_not": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_partition_blocks_inspection_analysis_backtest_and_old_result_query": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_required_unavailable_statistic_defers_and_actual_interruption_recovers": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_single_candidate_checks_freeze_load_and_tamper": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.StageThreeTests.test_walk_forward_order_usage_and_no_concatenation": {
+      "status": "ok",
+      "log": "internal-review-tests.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_ai_cannot_specify_check_list_neighbours_or_invoke_private_steps": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_automatic_compute_failure_keeps_all_check_states_and_does_not_freeze": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_existing_freeze_authorization_is_required_for_automatic_publication": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_interrupted_automatic_child_is_not_restarted_by_same_submission": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_legacy_budget_does_not_block_automatic_review_or_walk_forward": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_multiple_candidates_wait_for_ai_choice_then_platform_determines_checks": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_opaque_parameter_domain_defers_without_ai_exemption": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_returned_pending_review_does_not_start_on_repeat_submission": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_single_submission_checks_freezes_and_reloads_without_ai_steps": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.AutomaticReviewTests.test_superseded_pending_choice_does_not_inspect_the_new_selection": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.StatisticsTests.test_calendar_three_year_boundary_and_nine_months": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.StatisticsTests.test_pbo_hand_rank_examples": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.StatisticsTests.test_platform_parameter_plan_handles_types_caps_and_no_mutation": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3.StatisticsTests.test_sharpe_hand_and_degenerate": {
+      "status": "ok",
+      "log": "public-tests-intermediate.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_additive_grant_preserves_legacy_inputs_idempotency_and_run_queries": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_crash_between_extension_and_task_reference_resumes_same_grant": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_developer_cli_enables_existing_goal": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_existing_policy_partition_and_holdout_use_are_preserved": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_extension_tampering_and_foreign_base_are_rejected": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_public_submission_runs_all_checks_and_walk_forward_without_freezing": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    },
+    "test_stage3_extension.StageThreeExtensionTests.test_researcher_cannot_grant_permissions_and_menu_matches_actual_access": {
+      "status": "ok",
+      "log": "extension-tests-final.log"
+    }
+  },
+  "test_note": "公开流程批次曾导入测试修正前的版本，1 项因先新增研究再退回旧送审而失败；调整测试调用顺序后，最终扩展 7 项全部通过。平台源码未因此修改。最终逐项结果覆盖全部 127 项。",
+  "platform_source_sha256": "d0058d07dbaf3b041ed468f8b608978820c532c86d12574a5291b652f8832fe3",
+  "formal_task": "A-9007",
+  "enabled_operations": [
+    "load_release",
+    "read_review",
+    "return_review",
+    "select_candidate",
+    "submit_review",
+    "walk_forward"
+  ],
+  "extension_sha256": "5667e070e3ae21c3136fdc1c843a35c048119928545df0f1e2cb8d3bc467dfb5",
+  "base_config_hash": "be3abbc275513a8378fe266bd712a6c839749ac2060852770be7800e26a7a87a",
+  "base_config_unchanged": true,
+  "old_runs_verified": 10,
+  "formal_used": {
+    "backtests": 6,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 106.437747
+  },
+  "quota_policy": {
+    "mode": "unlimited",
+    "legacy_budget_ignored": true
+  },
+  "freeze_authorized": false,
+  "adoption_conditions": [],
+  "preserved_files": 120,
+  "only_existing_file_changed": "research/A-9007/platform/task.json",
+  "task_change": "仅增加 stage3_extension_sha256；原配置、指纹、运行索引及其他字段完全一致",
+  "only_protected_file_added": "research/A-9007/platform/stage3.json",
+  "repeated_grant_unchanged": true,
+  "other_session_drafts_preserved": true,
+  "formal_new_computations": 0
+}

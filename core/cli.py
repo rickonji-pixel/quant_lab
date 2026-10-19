@@ -26,6 +26,9 @@ def main():
     create = devsub.add_parser("create-task")
     create.add_argument("task")
     create.add_argument("--config",required=True)
+    enable = devsub.add_parser("enable-stage3", help="按用户授权为已有 A 开放滚动检验和送审；保留原配置及历史")
+    enable.add_argument("task")
+    enable.add_argument("--reason", required=True, help="用户授权依据；不会据此增加冻结授权或采用阈值")
     serve = sub.add_parser("research",help="绑定单任务的研究接入；启动即提供说明、历史用量和不限累计次数的执行规则")
     serve.add_argument("task")
     for name in sorted(OPERATIONS):
@@ -44,6 +47,8 @@ def main():
             if args.action == "import-example":
                 from core.import_tushare import import_fixed
                 value = {"data_version":import_fixed(ROOT)}
+            elif args.action == "enable-stage3":
+                value = p.enable_stage3(args.task, args.reason)
             elif args.action == "prepare-data":
                 from core.prepare_data import request_plan, fetch_documents, load_documents, prepare_data
                 plan = request_plan(args.symbol, args.start, args.end)

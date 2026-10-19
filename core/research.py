@@ -58,7 +58,65 @@ class Platform:
         state = read_json(p)
         require(state.get("task_id") == task, "研究任务编号与读取位置不一致，停止执行")
         require(digest(state["config"]) == state["config_hash"], "任务配置被修改，停止执行")
+        self.stage3_extension(state)
         return state
+
+    @staticmethod
+    def stage3_policy(config):
+        # Enabling tools does not authorize adoption or invent performance gates.
+        return deepcopy(config.get("review_policy", {
+            "freeze_authorized": False, "conditions": [],
+            "cost_stress": {"commission_multiplier": 2, "slippage_add": 0.001}}))
+
+    def stage3_extension(self, state):
+        reference = state.get("stage3_extension_sha256")
+        if reference is None:
+            return None
+        require(workspace.is_goal(state["task_id"]), "只有 A 目标支持第三阶段扩展")
+        path = workspace.safe_path(self.root, f"research/{state['task_id']}/platform/stage3.json")
+        extension = read_json(path)
+        require(digest(extension) == reference, "第三阶段权限扩展被修改")
+        require(set(extension) == {"format_version", "task_id", "base_config_hash", "enabled_at", "reason", "allowed_operations", "review_policy"}
+                and extension["format_version"] == 1 and extension["task_id"] == state["task_id"]
+                and extension["base_config_hash"] == state["config_hash"], "第三阶段权限扩展归属或原配置不符")
+        require(extension["allowed_operations"] == sorted(REVIEW_OPERATIONS)
+                and extension["review_policy"] == self.stage3_policy(state["config"]), "第三阶段扩展不能修改原采用条件、冻结授权或额外开放操作")
+        from core.review import validate_policy
+        validate_policy(extension["review_policy"])
+        return extension
+
+    def effective_config(self, state):
+        config = deepcopy(state["config"])
+        extension = self.stage3_extension(state)
+        if extension:
+            config["allowed_operations"] = sorted(set(config["allowed_operations"]) | set(extension["allowed_operations"]))
+            config["review_policy"] = deepcopy(extension["review_policy"])
+        return config
+
+    def enable_stage3(self, task, reason):
+        """Administrator-only, additive grant; never rewrites the base config."""
+        require(workspace.is_goal(task), "只有 A 目标支持第三阶段扩展")
+        require(isinstance(reason, str) and 0 < len(reason.strip()) <= 4000, "开放入口须记录授权依据")
+        with self.lock():
+            state = self.state(task)
+            if self.stage3_extension(state):
+                return self.summary(state)
+            extension = {"format_version": 1, "task_id": task, "base_config_hash": state["config_hash"],
+                         "enabled_at": today_utc(), "reason": reason,
+                         "allowed_operations": sorted(REVIEW_OPERATIONS), "review_policy": self.stage3_policy(state["config"])}
+            from core.review import validate_policy
+            validate_policy(extension["review_policy"])
+            path = workspace.safe_path(self.root, f"research/{task}/platform/stage3.json")
+            if path.exists():
+                # Resume a crash after publishing the extension but before the
+                # atomic task reference, without changing the original grant.
+                extension = read_json(path)
+            proposed = {**state, "stage3_extension_sha256": digest(extension)}
+            if not path.exists():
+                immutable_text(path, dumps(extension)+"\n")
+            self.stage3_extension(proposed)
+            atomic_json(self.path(task), proposed)
+            return self.summary(proposed)
 
     def create_task(self, task, config):
         """Administrator-only host API, deliberately absent from ResearchGateway."""
@@ -133,11 +191,14 @@ class Platform:
         counts = {k: sum(r["kind"] == k for r in state["runs"]) for k in ("backtests", "analyses", "checks")}
         seconds = sum(r.get("charged_seconds", r["reserved_seconds"]) for r in state["runs"])
         seconds += sum(w.get("charged_seconds", w.get("reserved_seconds", 0)) for w in state.get("workflows", {}).values())
-        result = {"task_id": state["task_id"], "config": state["config"], "used": {**counts, "seconds": round(seconds, 6)},
+        result = {"task_id": state["task_id"], "config": self.effective_config(state), "used": {**counts, "seconds": round(seconds, 6)},
                 "quota_policy": {"mode": "unlimited", "legacy_budget_ignored": "budget" in state["config"]},
                 "remaining": dict.fromkeys((*counts, "seconds")),
                 "runs": state["runs"], "rejections": state["rejections"] + [read_json(p) for p in sorted(self.rejection_directory(state["task_id"]).glob("*.json"))], "research_boundary": "第一阶段通过统一入口记录与核验；外部自行计算不能直接作为平台结果，外层工具权限不是本阶段完成条件"}
 
+        extension = self.stage3_extension(state)
+        if extension:
+            result["stage3_extension"] = {"sha256": state["stage3_extension_sha256"], **extension}
         if workspace.is_goal(state["task_id"]):
             result["workspace"] = workspace.describe(self.root, state)
         return result
@@ -154,7 +215,7 @@ class Platform:
     def dispatch(self, task, operation, **request):
         try:
             state = self.snapshot(task)
-            require(operation in state["config"]["allowed_operations"] and operation in OPERATIONS, "任务未允许此操作")
+            require(operation in self.effective_config(state)["allowed_operations"] and operation in OPERATIONS, "任务未允许此操作")
             if operation in REVIEW_OPERATIONS:
                 from core.review import ReviewService
                 if operation in ("read_review", "load_release"):

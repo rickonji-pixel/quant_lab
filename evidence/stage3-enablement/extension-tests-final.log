@@ -1,0 +1,12 @@
+test_additive_grant_preserves_legacy_inputs_idempotency_and_run_queries (test_stage3_extension.StageThreeExtensionTests.test_additive_grant_preserves_legacy_inputs_idempotency_and_run_queries) ... ok
+test_crash_between_extension_and_task_reference_resumes_same_grant (test_stage3_extension.StageThreeExtensionTests.test_crash_between_extension_and_task_reference_resumes_same_grant) ... ok
+test_developer_cli_enables_existing_goal (test_stage3_extension.StageThreeExtensionTests.test_developer_cli_enables_existing_goal) ... ok
+test_existing_policy_partition_and_holdout_use_are_preserved (test_stage3_extension.StageThreeExtensionTests.test_existing_policy_partition_and_holdout_use_are_preserved) ... ok
+test_extension_tampering_and_foreign_base_are_rejected (test_stage3_extension.StageThreeExtensionTests.test_extension_tampering_and_foreign_base_are_rejected) ... ok
+test_public_submission_runs_all_checks_and_walk_forward_without_freezing (test_stage3_extension.StageThreeExtensionTests.test_public_submission_runs_all_checks_and_walk_forward_without_freezing) ... ok
+test_researcher_cannot_grant_permissions_and_menu_matches_actual_access (test_stage3_extension.StageThreeExtensionTests.test_researcher_cannot_grant_permissions_and_menu_matches_actual_access) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 49.243s
+
+OK

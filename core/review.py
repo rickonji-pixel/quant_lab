@@ -39,7 +39,7 @@ class ReviewService:
     def __init__(self, platform, state, lock_fd=None):
         self.p, self.state, self.fd = platform, state, lock_fd
         self.root, self.task = platform.root, state["task_id"]
-        self.cfg = state["config"]
+        self.cfg = platform.effective_config(state)
         self.stats = diagnostics.settings(self.cfg.get("statistics"))
         self.current = None
         self.refs = {}
@@ -55,6 +55,9 @@ class ReviewService:
     def read(self, request_id):
         flow = self.state.get("workflows", {}).get(request_id)
         require(flow is not None, "流程请求编号不存在")
+        if flow.get("stage3_extension_sha256"):
+            require(flow["stage3_extension_sha256"] == self.state.get("stage3_extension_sha256"), "评审权限扩展与流程记录不符")
+            self.p.stage3_extension(self.state)
         if flow.get("platform"):
             records.verify_platform(self.root, flow["platform"])
         path = self.directory(request_id)
@@ -100,6 +103,8 @@ class ReviewService:
         flow = {"sequence": sequence, "operation": operation, "request_id": request_id, "input_sha256": fingerprint,
                 "status": "running", "accepted_at": today_utc(), "review_id": request.get("review_id"),
                 "format_version": 2, "platform": records.save_platform(self.root, records.platform_version())}
+        if self.state.get("stage3_extension_sha256"):
+            flow["stage3_extension_sha256"] = self.state["stage3_extension_sha256"]
         self.state.setdefault("workflows", {})[request_id] = flow
         self.current = request_id
         flow["reserved_seconds"] = reserve

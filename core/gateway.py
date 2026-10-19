@@ -11,9 +11,10 @@ class ResearchGateway:
         self.task = task
 
     def session(self):
+        task = self.platform.dispatch(self.task, "read_run")
         return {"instructions": (Path(__file__).resolve().parents[1] / "RESEARCH.md").read_text(encoding="utf-8"),
-                "tools": sorted(OPERATIONS | {"write_file", "read_file"}),
-                "task": self.platform.dispatch(self.task,"read_run")}
+                "tools": sorted((OPERATIONS & set(task["config"]["allowed_operations"])) | {"write_file", "read_file"}),
+                "task": task}
 
     def workspace_path(self, value):
         require(not self.platform.is_archived(self.task), "历史样例已经归档，请通过 read_run 查看材料，不再使用旧工作目录")

@@ -1,0 +1,46 @@
+{
+  "workspace": "/var/folders/gq/g05_sm312pd4d4tcf1lr89th0000gn/T/quant-stage3-a9007-copy-ay2dyr7z",
+  "formal_research_modified": false,
+  "old_runs_verified": 10,
+  "base_config_unchanged": true,
+  "base_config_hash": "be3abbc275513a8378fe266bd712a6c839749ac2060852770be7800e26a7a87a",
+  "before_used": {
+    "backtests": 6,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 106.437747
+  },
+  "after_used": {
+    "backtests": 14,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 218.530508
+  },
+  "walk_forward_status": "completed",
+  "walk_forward_windows": 1,
+  "review_status": "deferred",
+  "review_blockers": [
+    "historical_availability",
+    "search_history",
+    "未事先配置采用条件"
+  ],
+  "review_checks": {
+    "account_data": "passed",
+    "baseline": "computed",
+    "cost": "computed",
+    "dsr": "incomplete",
+    "future_data": "passed",
+    "historical_availability": "insufficient",
+    "holdout": "not_applicable",
+    "parameters": "not_applicable",
+    "pbo": "incomplete",
+    "periods": "computed",
+    "reproduce": "passed",
+    "search_history": "incomplete",
+    "sharpe": "computed"
+  },
+  "freeze_authorized": false,
+  "adoption_conditions": [],
+  "release_created": false,
+  "platform_source_sha256": "d0058d07dbaf3b041ed468f8b608978820c532c86d12574a5291b652f8832fe3"
+}
