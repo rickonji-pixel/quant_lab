@@ -6,12 +6,6 @@
     "run_analysis",
     "run_backtest"
   ],
-  "budget": {
-    "analyses": 4,
-    "backtests": 6,
-    "checks": 1,
-    "total_seconds": 600
-  },
   "data_version": "f8e6e366513ff8463285489a87f46b7f5270403d3f1a0e0798622f3df1725b70",
   "execution_mode": "process",
   "limits": {
@@ -19,7 +13,7 @@
     "memory_mb": 256,
     "output_bytes": 1048576
   },
-  "purpose": "研究配置示例：创建目标前由人确认目标、数据范围、费用和额度。",
+  "purpose": "研究配置示例：创建目标前明确目标、数据范围和费用；不设累计研究限额，汇报和停止按用户最新指令执行。",
   "rules": {
     "commission": "0.0003",
     "dividend_tax": "0.20",

@@ -35,7 +35,6 @@ def synthetic():
 
 def config(root, bundle):
     return {"scope": fixtures.scope(bundle), "data_version": data.save_version(root, bundle), "rules": fixtures.rules(),
-            "budget": {"analyses": 5, "backtests": 30, "checks": 60, "total_seconds": 1800},
             "limits": {"seconds": 30, "memory_mb": 256, "output_bytes": 1048576}, "allowed_operations": sorted(OPERATIONS),
             "purpose": "第三阶段工程验收：合成或既有历史数据，不搜索Alpha，不修改原研究",
             "statistics": {"pbo_partitions": 2, "pbo_metric": "return"},
@@ -97,7 +96,7 @@ def demo(output, real=False):
         checked = sent["automatic_review"]["inspection"]["result"]
         require(checked["status"] == "deferred" and "historical_availability" in checked["blockers"], "历史可得性未核实必须暂缓")
         summary["real_data_engineering"] = {"baseline_metrics": r["outcome"]["result"]["metrics"], "review": checked,
-                                             "note": "使用已有建行2024数据的独立工程副本；没有继续寻找策略或改变A-9007额度"}
+                                             "note": "使用已有建行2024数据的独立工程副本；没有继续寻找策略或改变A-9007历史记录"}
     summary["tasks"] = {task: p.dispatch(task, "read_run")["used"] for task in ("A-0001", "A-0002", "A-0003") if p.path(task).exists()}
     atomic_json(output/"summary.json", summary)
     print(json.dumps({"summary": str(output/"summary.json"), "synthetic": check["status"], "real": summary.get("real_data_engineering", {}).get("review", {}).get("status"), "account_started": False}, ensure_ascii=False))

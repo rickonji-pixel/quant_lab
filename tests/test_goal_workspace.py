@@ -113,7 +113,7 @@ class GoalWorkspaceTests(unittest.TestCase):
         self.assertFalse((self.root / "research/A-0001/E-001").exists())
         self.assertEqual(len(list((self.root / "research/A-0001/platform/rejections").glob("*.json"))), 5)
 
-    def test_duplicate_requests_conflict_between_experiments_and_budget_is_goal_wide(self):
+    def test_duplicate_requests_conflict_between_experiments_and_usage_is_goal_wide(self):
         a = self.run_code()
         self.assertEqual(self.run_code(), a)
         with self.assertRaisesRegex(LabError, "内容冲突"):
@@ -127,12 +127,10 @@ class GoalWorkspaceTests(unittest.TestCase):
         cfg["budget"]["checks"] = 1
         self.p.create_task("A-0002", cfg)
         for request_id, experiment in (("one", "E-001"), ("two", "E-002")):
-            if request_id == "one":
-                self.p.dispatch("A-0002", "run_backtest", request_id=request_id, experiment_id=experiment, source=HOLD)
-            else:
-                with self.assertRaisesRegex(LabError, "额度已用完"):
-                    self.p.dispatch("A-0002", "run_backtest", request_id=request_id, experiment_id=experiment, source=HOLD)
-        self.assertFalse((self.root / "research/A-0002/E-002").exists())
+            result=self.p.dispatch("A-0002", "run_backtest", request_id=request_id, experiment_id=experiment, source=HOLD)
+            self.assertEqual(result["record"]["status"], "completed")
+        self.assertTrue((self.root / "research/A-0002/E-002").exists())
+        self.assertEqual(self.p.dispatch("A-0002", "read_run")["used"]["checks"], 2)
 
     def test_working_file_mismatch_refused_and_later_edits_do_not_change_snapshot(self):
         path = "research/A-0001/E-001/strategy.py"

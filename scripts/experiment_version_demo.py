@@ -29,7 +29,6 @@ def main():
     require(is_goal(task), '工程示例使用 A 编号')
     p = Platform(output)
     config = {'scope': fixtures.scope(), 'rules': fixtures.rules(), 'data_version': save_version(output, fixtures.bundle()),
-              'budget': {'analyses': 3, 'backtests': 1, 'checks': 1, 'total_seconds': 60},
               'limits': {'seconds': 10, 'memory_mb': 128, 'output_bytes': 1048576},
               'allowed_operations': sorted(OPERATIONS),
               'purpose': 'E 固定平台版本工程演示：手工数据与受控故障注入；E-001 固定故障版，开发修复后 E-002 接正常版，不作策略研究结论。'}
@@ -76,7 +75,7 @@ def main():
     require(fixed['input']['platform']['sha256'] != first['input']['platform']['sha256'], '新 E 未接入修复版')
     for experiment, text in (
         ('E-001', '本例故障由工程脚本受控注入，并非真实策略问题。首次绑定故障版；开发修复和测试属于本次问题处理。同一 E 的再次研究运行仍使用故障版，修复后正式验证交给 E-002。'),
-        ('E-002', '沿用同一 A 和原数据、额度，在新 E 绑定正常版，继续原分析问题并得到六行数据的结果。')):
+        ('E-002', '沿用同一 A 和原数据和历史记录，在新 E 绑定正常版，继续原分析问题并得到六行数据的结果。')):
         write(f'research/{task}/{experiment}/notes.md', '# '+experiment+' 工程记录\n\n'+text+'\n')
     state = call('read_run')
     summary = {'goal': task, 'fault_injection': True,

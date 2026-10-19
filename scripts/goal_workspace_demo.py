@@ -25,7 +25,6 @@ def main():
     require(is_goal(task), "示例必须使用 A 研究目标编号")
     p = Platform(output)
     config = {"scope": fixtures.scope(), "data_version": save_version(output, fixtures.bundle()), "rules": fixtures.rules(),
-              "budget": {"analyses": 1, "backtests": 1, "checks": 3, "total_seconds": 60},
               "limits": {"seconds": 10, "memory_mb": 128, "output_bytes": 1048576},
               "allowed_operations": sorted(OPERATIONS),
               "purpose": "A/E 目录工程示例：手工小数据，E-001 持有与价格概览，E-002 固定均线及同输入复算；不搜索参数，不作为策略研究结论。"}

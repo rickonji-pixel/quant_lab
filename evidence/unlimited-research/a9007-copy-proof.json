@@ -1,0 +1,32 @@
+{
+  "workspace": "/var/folders/gq/g05_sm312pd4d4tcf1lr89th0000gn/T/quant-unlimited-a9007-f3dddf3z",
+  "formal_research_modified": false,
+  "legacy_config_unchanged": true,
+  "old_runs_verified": 10,
+  "before_used": {
+    "backtests": 6,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 106.437747
+  },
+  "after_used": {
+    "backtests": 7,
+    "analyses": 5,
+    "checks": 0,
+    "seconds": 123.003631
+  },
+  "analysis_status": "completed",
+  "backtest_status": "completed",
+  "current_a9007_quota_policy": {
+    "mode": "unlimited",
+    "legacy_budget_ignored": true
+  },
+  "current_a9007_remaining": {
+    "backtests": null,
+    "analyses": null,
+    "checks": null,
+    "seconds": null
+  },
+  "platform_source_sha256": "70c4954bd00ffba8fe687876b136b7c001dfa701c7d220c269617f252054e55d",
+  "protected_files_unchanged": 121
+}

@@ -237,13 +237,18 @@ class StageThreeTests(unittest.TestCase):
         self.call("return_review", request_id="stop", review_id="submission", action="end", reason="示例条件明确不满足", use_opened_period=False)
         self.assertEqual(self.p.dispatch(self.task, "read_review")["workflows"]["inspection"]["status"], "completed")
 
-    def test_budget_exhaustion_is_incomplete_and_recovery_keeps_charge(self):
-        cfg = copy.deepcopy(self.cfg); cfg["budget"]["checks"] = 2
-        self.task = "A-0002"; self.p.create_task(self.task, cfg)
+    def test_compute_failure_is_incomplete_and_recovery_keeps_usage(self):
+        from core.review import ReviewService
+        original = ReviewService.compute
+        def fail_baseline(service, step, *args, **kwargs):
+            if step == "buy_hold":
+                raise LabError("工程模拟：账户计算不可用")
+            return original(service, step, *args, **kwargs)
         r = self.run_code(); self.submit([r])
-        outcome = self.p.dispatch(self.task, "inspect_review", request_id="inspection", review_id="submission", experiment_id="E-010")
+        with patch.object(ReviewService, "compute", fail_baseline):
+            outcome = self.p.dispatch(self.task, "inspect_review", request_id="inspection", review_id="submission", experiment_id="E-010")
         self.assertEqual(outcome["record"]["status"], "failed")
-        self.assertIn("额度", outcome["result"]["error"])
+        self.assertIn("账户计算不可用", outcome["result"]["error"])
         self.assertEqual(self.p.dispatch(self.task, "read_run")["used"]["checks"], 2)
         self.assertEqual(self.p.dispatch(self.task, "inspect_review", request_id="inspection", review_id="submission", experiment_id="E-010"), outcome)
         state = self.p.state(self.task)
@@ -253,7 +258,7 @@ class StageThreeTests(unittest.TestCase):
         self.assertEqual(recovered["record"]["status"], "interrupted")
         self.assertIsNone(recovered["result"])
 
-    def test_walk_forward_order_quota_and_no_concatenation(self):
+    def test_walk_forward_order_usage_and_no_concatenation(self):
         out = self.call("walk_forward", request_id="walk", experiment_id="E-020", source=STRATEGY,
                         params_grid=[{"cycle": 3}, {"cycle": 4}], start="2024-01-01", end="2024-03-29",
                         train_months=1, test_months=1, step_months=1, expanding=True, selection_metric="return", seed=0)
@@ -476,20 +481,44 @@ class AutomaticReviewTests(unittest.TestCase):
                 self.p.dispatch(self.task, operation, request_id="manual")
         self.assertEqual(self.p.dispatch(self.task, "read_run")["used"]["checks"], 1)
 
-    def test_automatic_budget_failure_keeps_all_check_states_and_does_not_freeze(self):
+    def test_automatic_compute_failure_keeps_all_check_states_and_does_not_freeze(self):
         from core.review_plan import CHECKS
-        cfg = copy.deepcopy(self.cfg);cfg["budget"]["checks"] = 2
-        self.task = "A-0002";self.p.create_task(self.task, cfg)
+        from core.review import ReviewService
+        original = ReviewService.compute
+        def fail_baseline(service, step, *args, **kwargs):
+            if step == "buy_hold":
+                raise LabError("工程模拟：账户计算不可用")
+            return original(service, step, *args, **kwargs)
         r = self.run_code()
-        sent = self.submit([r])
+        with patch.object(ReviewService, "compute", fail_baseline):
+            sent = self.submit([r])
         auto = sent["automatic_review"]
         self.assertEqual(auto["status"], "incomplete")
         self.assertEqual(set(auto["inspection"]["result"]["checks"]), set(CHECKS))
-        self.assertIn("额度", auto["inspection"]["result"]["error"])
+        self.assertIn("账户计算不可用", auto["inspection"]["result"]["error"])
         self.assertFalse(self.p.state(self.task).get("releases"))
         used = self.p.dispatch(self.task, "read_run")["used"]
         self.assertEqual(self.submit([r]), sent)
         self.assertEqual(self.p.dispatch(self.task, "read_run")["used"], used)
+
+    def test_legacy_budget_does_not_block_automatic_review_or_walk_forward(self):
+        state=self.p.state(self.task)
+        state["config"]["budget"]={"checks":1,"analyses":1,"backtests":1,"total_seconds":1}
+        state["config_hash"]=digest(state["config"])
+        atomic_json(self.p.path(self.task),state)
+        cfg=copy.deepcopy(state["config"])
+        r=self.run_code()
+        auto=self.submit([r])["automatic_review"]
+        self.assertEqual(auto["status"],"frozen",auto)
+        walk=self.p.dispatch(self.task,"walk_forward",request_id="walk-unlimited",experiment_id="E-020",
+            source=STRATEGY,params_grid=[{"cycle":3},{"cycle":4}],start="2024-01-01",end="2024-03-29",
+            train_months=1,test_months=1,step_months=1,expanding=True,selection_metric="return",seed=0)
+        self.assertEqual(walk["result"]["status"],"completed",walk)
+        self.assertEqual(self.p.state(self.task)["config"],cfg)
+        used=self.p.dispatch(self.task,"read_run")["used"]
+        self.assertGreater(used["checks"],1)
+        self.assertGreater(used["seconds"],1)
+        self.assertEqual(self.p.dispatch(self.task,"read_run")["quota_policy"]["mode"],"unlimited")
 
     def test_opaque_parameter_domain_defers_without_ai_exemption(self):
         r = self.run_code(params={"mode": "trend"})

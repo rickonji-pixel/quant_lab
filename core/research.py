@@ -1,4 +1,4 @@
-"""Five research capabilities, durable quotas and immutable attempts."""
+"""Research capabilities, cumulative usage records and immutable attempts."""
 import fcntl
 import os
 import shutil
@@ -65,8 +65,8 @@ class Platform:
         with self.lock():
             config = deepcopy(config)
             require(not self.path(task).exists(), "任务已存在，不能覆盖或清零")
-            required = {"scope", "data_version", "rules", "budget", "limits", "allowed_operations", "purpose"}
-            require(required <= set(config) <= required | {"execution_mode", "prior_data_use", "review_policy", "statistics"}, "任务配置字段不完整或有未知项")
+            required = {"scope", "data_version", "rules", "limits", "allowed_operations", "purpose"}
+            require(required <= set(config) <= required | {"execution_mode", "prior_data_use", "review_policy", "statistics", "budget"}, "任务配置字段不完整或有未知项")
             require(config.get("execution_mode", "process") in ("process", "seatbelt"), "执行方式只能是 process 或 seatbelt")
             bundle = data.load_version(self.root, config["data_version"])
             self.validate_scope(config["scope"], bundle)
@@ -79,9 +79,9 @@ class Platform:
             if "statistics" in config:
                 settings(config["statistics"])
             validate_rules(config["rules"])
-            require(set(config["budget"]) == {"backtests", "analyses", "checks", "total_seconds"}, "预算字段错误")
-            for k, v in config["budget"].items():
-                require(type(v) is int and 0 < v <= 100000, "额度必须是正整数且不超过 100000")
+            # Accept old configuration templates, but new tasks have no cumulative
+            # budget. Existing task files and their historical hashes stay intact.
+            config.pop("budget", None)
             limits = config["limits"]
             require(set(limits) == {"seconds", "memory_mb", "output_bytes"}, "资源限制字段错误")
             require(type(limits["seconds"]) in (int, float) and 0 < limits["seconds"] <= 300, "单次最长 300 秒")
@@ -124,7 +124,7 @@ class Platform:
                 changed = True
         for flow in state.get("workflows", {}).values():
             if flow["status"] == "running":
-                flow.update(status="interrupted", charged_seconds=flow.get("reserved_seconds", 0), error="上次流程未完成；已有计算和额度保留。用新请求编号重新检查。")
+                flow.update(status="interrupted", charged_seconds=flow.get("reserved_seconds", 0), error="上次流程未完成；已有计算和耗时记录保留。用新请求编号重新检查。")
                 changed = True
         if changed:
             atomic_json(self.path(state["task_id"]), state)
@@ -133,9 +133,9 @@ class Platform:
         counts = {k: sum(r["kind"] == k for r in state["runs"]) for k in ("backtests", "analyses", "checks")}
         seconds = sum(r.get("charged_seconds", r["reserved_seconds"]) for r in state["runs"])
         seconds += sum(w.get("charged_seconds", w.get("reserved_seconds", 0)) for w in state.get("workflows", {}).values())
-        budget = state["config"]["budget"]
         result = {"task_id": state["task_id"], "config": state["config"], "used": {**counts, "seconds": round(seconds, 6)},
-                "remaining": {**{k: budget[k]-v for k,v in counts.items()}, "seconds": round(max(0,budget["total_seconds"]-seconds), 6)},
+                "quota_policy": {"mode": "unlimited", "legacy_budget_ignored": "budget" in state["config"]},
+                "remaining": dict.fromkeys((*counts, "seconds")),
                 "runs": state["runs"], "rejections": state["rejections"] + [read_json(p) for p in sorted(self.rejection_directory(state["task_id"]).glob("*.json"))], "research_boundary": "第一阶段通过统一入口记录与核验；外部自行计算不能直接作为平台结果，外层工具权限不是本阶段完成条件"}
 
         if workspace.is_goal(state["task_id"]):
@@ -167,7 +167,7 @@ class Platform:
                 request_id, fingerprint = self.request_identity(state, operation, request)
                 existing = next((r for r in state["runs"] if r["request_id"] == request_id), None)
                 if existing:
-                    require(existing["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未多扣额度")
+                    require(existing["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未新增运行")
                     return self.read_run(state, existing["run_id"], research_only=True)
                 with self.lock() as lock_fd:
                     state = self.state(task)
@@ -207,7 +207,7 @@ class Platform:
 
     def request_identity(self, state, operation, request, context=None):
         extra = {"experiment_id", "source_path"} if workspace.is_goal(state["task_id"]) else set()
-        require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"} | extra, "计算请求包含未授权配置；额度、数据、费用只能由人用入口设置")
+        require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"} | extra, "计算请求包含未授权配置；数据、费用和单次资源保护只能由人用入口设置")
         request_id = identifier(request["request_id"])
         source = request["source"]
         require(isinstance(source, str) and 0 < len(source.encode()) <= 65536, "源码必须是 1 至 65536 字节")
@@ -265,7 +265,7 @@ class Platform:
         question = request.get("question", "接口与工程样例检查")
         for r in state["runs"]:
             if r["request_id"] == request_id:
-                require(r["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未多扣额度")
+                require(r["request_hash"] == fingerprint, "同请求编号内容冲突；未执行、未新增运行")
                 return self.read_run(state, r["run_id"])
         require(request_id not in state.get("workflows", {}), "请求编号已经用于评审或滚动流程")
         require(not self.is_archived(state["task_id"]), "历史样例已经归档，仅支持查询和比较；新研究请使用 A 编号目标")
@@ -280,9 +280,6 @@ class Platform:
                     cfg[key] = context[key]
         bundle = data.load_version(self.root, cfg["data_version"])
         kind = "analyses" if operation == "run_analysis" else ("checks" if bundle["metadata"]["kind"] == "synthetic" else "backtests")
-        remaining = self.summary(state)["remaining"]
-        require(remaining[kind] > 0, "本轮次数额度已用完；研究员不能续开任务")
-        require(remaining["seconds"] >= cfg["limits"]["seconds"], "剩余总时间不足以预留下一次计算上限")
         experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
         if experiment and not context:
             working_source = workspace.workspace_path(self.root, state["task_id"], source_path)
@@ -314,7 +311,7 @@ class Platform:
         if experiment:
             rec["experiment_id"] = experiment
         state["runs"].append(rec)
-        atomic_json(self.path(state["task_id"]), state)  # durable charge BEFORE launch
+        atomic_json(self.path(state["task_id"]), state)  # durable usage record BEFORE launch
         started = time.monotonic()
         proc = None
         try:
@@ -371,7 +368,8 @@ class Platform:
                 rows = outcome["result"].get(name, [])
                 outcome["result"][name] = [x for x in rows if (not date or date in (x.get("date"),x.get("decision_date"),x.get("execution_date"))) and (not trade_id or x.get("id") == trade_id)]
         cfg["platform"] = {k:v for k,v in cfg["platform"].items() if k != "sources"}
-        return {"record": rec, "input": cfg, "outcome": outcome, "remaining": self.summary(state)["remaining"]}
+        usage = self.summary(state)
+        return {"record": rec, "input": cfg, "outcome": outcome, "remaining": usage["remaining"], "quota_policy": usage["quota_policy"]}
 
     def compare_runs(self, state, run_ids):
         require(isinstance(run_ids, list) and 2 <= len(run_ids) <= 20, "比较需要 2 至 20 个运行编号")

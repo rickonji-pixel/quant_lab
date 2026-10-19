@@ -26,7 +26,7 @@ def main():
     create = devsub.add_parser("create-task")
     create.add_argument("task")
     create.add_argument("--config",required=True)
-    serve = sub.add_parser("research",help="绑定单任务的研究接入；启动即提供说明与剩余额度")
+    serve = sub.add_parser("research",help="绑定单任务的研究接入；启动即提供说明、历史用量和不限累计次数的执行规则")
     serve.add_argument("task")
     for name in sorted(OPERATIONS):
         p = sub.add_parser(name,help="直接命令方式（宿主权限仍由启动者负责）")

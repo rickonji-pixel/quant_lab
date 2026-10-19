@@ -51,19 +51,44 @@ class ExecutionTests(unittest.TestCase):
         self.assertTrue(compared['comparable'])
         self.assertEqual(compared['rows'][1]['net_profit_difference_from_first'],'0.00')
 
-    def test_budget_survives_restart_and_no_new_task(self):
-        self.config['budget']['checks']=1
+    def test_legacy_budget_is_ignored_across_restart_without_rewriting_history(self):
         self.p.create_task('one',self.config)
-        self.p.dispatch('one','run_backtest',request_id='a',source=HOLD)
+        # Emulate a persisted pre-upgrade task before recording its first run.
+        path=self.p.path('one');state=read_json(path)
+        state['config']['budget']={'checks':1,'backtests':1,'analyses':1,'total_seconds':1}
+        state['config_hash']=digest(state['config']);atomic_json(path,state)
+        original_config=copy.deepcopy(state['config'])
+        a=self.p.dispatch('one','run_backtest',request_id='a',source=HOLD)
+        first_input=(self.root/'runs'/a['record']['run_id']/'input.json').read_bytes()
         restarted=Platform(self.root)
-        with self.assertRaises(LabError):restarted.dispatch('one','run_backtest',request_id='b',source=HOLD)
+        b=restarted.dispatch('one','run_backtest',request_id='b',source=HOLD)
+        self.assertEqual(b['record']['status'],'completed',b['outcome'])
+        analyze='def analyze(data, params, output_dir):\n return {"ok": True}\n'
+        for request_id in ('analysis-1','analysis-2'):
+            out=restarted.dispatch('one','run_analysis',request_id=request_id,source=analyze)
+            self.assertEqual(out['record']['status'],'completed',out['outcome'])
+        summary=restarted.dispatch('one','read_run')
+        self.assertEqual(summary['quota_policy'],{'mode':'unlimited','legacy_budget_ignored':True})
+        self.assertTrue(all(x is None for x in summary['remaining'].values()))
+        self.assertGreater(summary['used']['seconds'],1)
+        self.assertEqual(summary['config'],original_config)
+        self.assertEqual(restarted.dispatch('one','run_backtest',request_id='a',source=HOLD),a)
+        self.assertEqual((self.root/'runs'/a['record']['run_id']/'input.json').read_bytes(),first_input)
         with self.assertRaises(LabError):restarted.create_task('one',self.config)
         g=ResearchGateway(self.root,'one')
         with self.assertRaises(LabError):g.call({'operation':'create_task','arguments':{}})
         with self.assertRaises(LabError):g.call({'operation':'run_backtest','arguments':{'request_id':'b','source':HOLD,'limits':{'seconds':999}}})
-        self.assertEqual(restarted.dispatch('one','read_run')['used']['checks'],1)
+        self.assertEqual(restarted.dispatch('one','read_run')['used']['checks'],2)
+        self.assertEqual(restarted.dispatch('one','read_run')['used']['analyses'],2)
 
-    def test_failure_retained_and_consumes_budget(self):
+    def test_new_task_needs_no_budget_and_old_templates_do_not_create_a_limit(self):
+        cfg=copy.deepcopy(self.config);cfg.pop('budget')
+        self.p.create_task('unlimited',cfg)
+        self.assertNotIn('budget',self.p.state('unlimited')['config'])
+        self.assertNotIn('budget',self.p.state('test')['config'])
+        self.assertEqual(self.p.summary(self.p.state('unlimited'))['quota_policy']['mode'],'unlimited')
+
+    def test_failure_retained_and_counted(self):
         result=self.run_code(source='raise RuntimeError("intentional")')
         self.assertEqual(result['record']['status'],'failed')
         self.assertIn('intentional',result['outcome']['error'])
@@ -210,7 +235,7 @@ class ExecutionTests(unittest.TestCase):
         result=self.run_code('symlink',symlink,'run_analysis')
         self.assertEqual(result['record']['status'],'failed')
 
-    def test_crash_recovery_keeps_reserved_budget(self):
+    def test_crash_recovery_keeps_interrupted_usage(self):
         result=self.run_code()
         path=self.root/'tasks/test.json';state=read_json(path)
         state['runs'][0]['status']='running';state['runs'][0].pop('charged_seconds')
@@ -230,14 +255,15 @@ class ExecutionTests(unittest.TestCase):
         atomic_json(r/'outcome.json',outcome)
         with self.assertRaises(LabError):self.p.dispatch('test','read_run',run_id=result['record']['run_id'])
 
-    def test_global_single_writer_and_time_reservation(self):
+    def test_global_single_writer_without_cumulative_time_limit(self):
         with self.p.lock():
             self.assertEqual(Platform(self.root).dispatch('test','read_run')['used']['checks'],0)
             with self.assertRaises(LabError):self.run_code()
         self.config['budget']['total_seconds']=1
         self.p.create_task('notime',self.config)
-        with self.assertRaises(LabError):self.p.dispatch('notime','run_backtest',request_id='x',source=HOLD)
-        self.assertEqual(self.p.dispatch('notime','read_run')['used']['checks'],0)
+        out=self.p.dispatch('notime','run_backtest',request_id='x',source=HOLD)
+        self.assertEqual(out['record']['status'],'completed',out['outcome'])
+        self.assertEqual(self.p.dispatch('notime','read_run')['used']['checks'],1)
 
     def test_caller_killed_supervisor_keeps_lock_and_times_out(self):
         self.config['limits']['seconds']=1.5

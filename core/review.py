@@ -1,7 +1,7 @@
 """Submission, explicit selection, recorded checks and immutable releases.
 
 All account calculations go through Platform.execute with the same writer lock,
-quota ledger, supervisor and backtest. Workflow IDs are request IDs within A.
+usage ledger, supervisor and backtest. Workflow IDs are request IDs within A.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -94,7 +94,6 @@ class ReviewService:
         # Validate before publishing; accepted workflows keep their failures.
         require(operation in ("submit_review", "select_candidate", "inspect_review", "return_review", "freeze_release", "walk_forward"), "未知评审操作")
         reserve = self.cfg["limits"]["seconds"] if operation in ("inspect_review", "walk_forward", "submit_review") else 0
-        require(self.p.summary(self.state)["remaining"]["seconds"] >= reserve, "剩余总时间不足以安排评审或滚动流程")
         path = self.directory(request_id)
         immutable_text(path / "input.json", dumps(input_value)+"\n")
         sequence = max((w.get("sequence", 0) for w in self.state.get("workflows", {}).values()), default=0) + 1
@@ -170,8 +169,8 @@ class ReviewService:
         except LabError as exc:
             self.state["workflows"][request_id]["automatic_blocker"] = str(exc)
             self.save()
-            # Resource admission can fail before a child is accepted. Keep the
-            # original intent visible; a new request does not grant more quota.
+            # Validation can fail before a child is accepted. Keep the original
+            # intent visible rather than claiming an inspection completed.
             return
         check = inspected["result"]
         if (inspected["record"]["status"] == "completed" and check["status"] == "ready"
@@ -229,7 +228,7 @@ class ReviewService:
         return (workspace.run_directory(self.root, self.state, run["record"]) / "source.py").read_text(encoding="utf-8")
 
     def compute(self, step, source, params, experiment, scope, rules, phase="review", version=None, seed=0):
-        # Each actual calculation has its own persistent request and quota charge.
+        # Each actual calculation has its own persistent request and usage record.
         token = digest({"workflow": self.current, "step": step})[:24]
         source_path = f"research/{self.task}/{experiment}/check_{token}.py"
         path = workspace.workspace_path(self.root, self.task, source_path)
