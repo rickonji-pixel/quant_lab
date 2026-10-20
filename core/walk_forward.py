@@ -1,19 +1,23 @@
 """Finite, chronological parameter selection with independent test accounts."""
 from datetime import date as Day, timedelta
 
-from core import data, diagnostics, periods, workspace
+from core import data, diagnostics, periods, workspace, parameters
 from core.common import date, digest, require
 
 
 def execute(service, req):
     required = {"request_id", "experiment_id", "source", "params_grid", "start", "end", "train_months",
                 "test_months", "step_months", "expanding", "selection_metric", "seed"}
-    require(set(req) == required, "滚动请求字段不完整或含未知项")
+    require(required <= set(req) <= required | {"parameter_spec"}, "滚动请求字段不完整或含未知项")
     experiment = workspace.experiment_id(req["experiment_id"])
     require(isinstance(req["source"], str) and 0 < len(req["source"].encode()) <= 65536, "滚动源码过大或为空")
     grid = req["params_grid"]
     require(isinstance(grid, list) and 1 <= len(grid) <= 50 and all(isinstance(p, dict) for p in grid), "首版滚动支持 1 至 50 个明确参数组合")
     require(len({digest(p) for p in grid}) == len(grid), "参数组合重复")
+    if "parameter_spec" in req:
+        for params in grid:
+            parameters.validate(params, req["parameter_spec"])
+        service.p.validate_parameter_binding(service.state, req["source"], req["parameter_spec"])
     require(req["selection_metric"] in ("sharpe", "return"), "选参指标只支持 sharpe 或 return")
     require(type(req["expanding"]) is bool and type(req["seed"]) is int and 0 <= req["seed"] < 2**32, "滚动配置类型错误")
     for key in ("train_months", "test_months", "step_months"):
@@ -40,7 +44,7 @@ def execute(service, req):
         runs, scores = [], []
         for i, params in enumerate(grid):
             run = service.compute(f"window_{number}_train_{i}", req["source"], params, experiment, training,
-                                  service.cfg["rules"], phase="walk_forward_train", seed=req["seed"])
+                                  service.cfg["rules"], phase="walk_forward_train", seed=req["seed"], parameter_spec=req.get("parameter_spec"))
             runs.append(run)
             value = diagnostics.score([r["return"] for r in diagnostics.returns(run["outcome"]["result"])], req["selection_metric"], service.stats)
             require(value is not None, "选参指标无法计算，停止该流程；不跳过不利组合")
@@ -53,7 +57,7 @@ def execute(service, req):
         service.state["workflows"][service.current].setdefault("choices", []).append(choice)
         service.save()
         tested = service.compute(f"window_{number}_test", req["source"], grid[winner], experiment, testing,
-                                 service.cfg["rules"], phase="walk_forward_test", seed=req["seed"])
+                                 service.cfg["rules"], phase="walk_forward_test", seed=req["seed"], parameter_spec=req.get("parameter_spec"))
         rows.append({**choice, "test_run_id": tested["record"]["run_id"], "metrics": tested["outcome"]["result"]["metrics"]})
         number += 1
         require(number <= 120, "滚动段数超过首版 120 段上限")

@@ -22,7 +22,8 @@ quant_lab/
     records.py            保存材料、读取文件、自动核验
     research.py           研究和评审入口、任务范围、用量记录及执行安排
     periods.py / diagnostics.py 日期划分、搜索统计
-    review_plan.py        平台固定的检测清单与参数扰动规则
+    review_plan.py        平台固定的检测清单
+    parameters.py         参数声明、合法扰动与敏感性报告
     review.py / walk_forward.py 送审、检查、冻结及滚动检验
     runner.py             执行一次分析或回测，处理超时和日志
     runner_entry.py        启动已保存的平台副本
@@ -266,3 +267,5 @@ def decide(history, holding, params):
 本阶段结果只证明已测工程链路。历史数据事后下载，无法证明每个历史时点可取得同样数据；真实样例的费率、滑点和统一 20% 分红税是固定测试情景，不代表个人账户实际税费。A-9007 已开展限定次数的开发研究；尚未采用候选、连接账户或部署交易。
 
 验证结果和本轮复核见 [ACCEPTANCE.md](ACCEPTANCE.md)。均线接口样例保留[分析代码](examples/analyses/ma5_forward.py)和[策略代码](examples/strategies/ma5.py)。旧工程运行、归档副本及无引用的平台快照已清理；A-9007 的研究文件、原始响应、数据版本和所引用的平台快照完整保留。
+
+策略准备送审时应在回测前提交 `parameter_spec`，说明参数的类型、合法范围及约束；平台自动生成敏感性检查点并报告实际交易变化。空参数不再默认免检。旧运行保留，补充说明后在新 E 复算。完整格式见 [参数说明与敏感性检查](docs/参数说明与敏感性检查.md)。

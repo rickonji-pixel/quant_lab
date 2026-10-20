@@ -1,0 +1,15 @@
+test_binding_distinguishes_boolean_and_integer_enum_values (test_parameters.ParameterWorkflowTests.test_binding_distinguishes_boolean_and_integer_enum_values) ... FAIL
+
+======================================================================
+FAIL: test_binding_distinguishes_boolean_and_integer_enum_values (test_parameters.ParameterWorkflowTests.test_binding_distinguishes_boolean_and_integer_enum_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/gq/g05_sm312pd4d4tcf1lr89th0000gn/T/quant-parameter-work-p12qzft1/tests/test_parameters.py", line 197, in test_binding_distinguishes_boolean_and_integer_enum_values
+    with self.assertRaisesRegex(LabError, "已固定"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: LabError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 5.543s
+
+FAILED (failures=1)

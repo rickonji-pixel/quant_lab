@@ -1,0 +1,171 @@
+{
+  "final_platform_sha256": "4a4df4cae2ec049bb12962fbea4a050c4d7227c060ff31ff7fa5d238bdb7de63",
+  "synthetic_freeze_and_load_completed": true,
+  "synthetic_parameters": {
+    "coverage": {
+      "boundary": "只核对显式参数及研究员声明，不能证明源码没有未声明的可调常量",
+      "checked_paths": [
+        [
+          "cycle"
+        ]
+      ],
+      "declared_complete": true,
+      "declared_paths": [
+        [
+          "cycle"
+        ]
+      ],
+      "note": "本策略没有可调整参数",
+      "status": "complete_declared",
+      "uncovered_paths": [],
+      "untestable_paths": []
+    },
+    "excluded": [],
+    "original": {
+      "decisions_sha256": "63fa2be9758314c89546d365e59c1f499eb6bc84391ef350234fd3674ebd664a",
+      "holding_days": 43,
+      "mean_stock_exposure": 0.30159476045529304,
+      "positions_sha256": "d90f29badebdfb893e18ea0218fa1d79040022dbbbc9316f50f2595958233acc",
+      "trade_count": 43,
+      "trades_sha256": "dd75df110c92c1bd18b48d32827ade9234333db1a867eefb5464a3ff9d3d0c7a",
+      "trading_days": 65
+    },
+    "original_params_unchanged": true,
+    "owner": "platform",
+    "reason": "平台逐个参数扰动约10%，按声明步长向上取整；布尔取反，枚举遍历其他值。越界或不满足关系的点全部留档。",
+    "rows": [
+      {
+        "from": 3,
+        "metrics": {
+          "ending_cash": "9661.33",
+          "ending_quantity": 0,
+          "ending_receivable": "0",
+          "final_equity": "9661.33",
+          "initial_equity": "10000.00",
+          "max_drawdown": "0.03653725",
+          "net_profit": "-338.67",
+          "return": "-0.03386700",
+          "total_fees": "280.67",
+          "trade_count": 64
+        },
+        "observation": {
+          "decisions_sha256": "b724d48a35e3761153fb01e0d4ddbb4a28d9ed6ee5a6d1931c672c56d54f3554",
+          "excess_return": -0.043437,
+          "holding_days": 32,
+          "holding_days_change": -11,
+          "mean_stock_exposure": 0.2198478683416373,
+          "positions_sha256": "d6d8deed02490e437aac67857476b2c3a62af5c709cf4272adca27d94d463d1b",
+          "same_decisions": false,
+          "same_positions": false,
+          "same_trades": false,
+          "trade_count": 64,
+          "trade_count_change": 21,
+          "trades_sha256": "9a953a301050b718420d0526aa620d901c569ff58839c7a6b32d27dcf1dbaae9",
+          "trading_days": 65
+        },
+        "params": {
+          "cycle": 2
+        },
+        "path": [
+          "cycle"
+        ],
+        "run_id": "run-5561ad047c9a4036ba1ec336a9701a58",
+        "to": 2
+      },
+      {
+        "from": 3,
+        "metrics": {
+          "ending_cash": "9891.59",
+          "ending_quantity": 0,
+          "ending_receivable": "0",
+          "final_equity": "9891.59",
+          "initial_equity": "10000.00",
+          "max_drawdown": "0.01843554",
+          "net_profit": "-108.41",
+          "return": "-0.01084100",
+          "total_fees": "147.41",
+          "trade_count": 32
+        },
+        "observation": {
+          "decisions_sha256": "9e658720e2f1a18afbda406b840e3ed4d73d9ac251384120f87722930be8824c",
+          "excess_return": -0.020411,
+          "holding_days": 48,
+          "holding_days_change": 5,
+          "mean_stock_exposure": 0.3431440809972074,
+          "positions_sha256": "507ab77b6e76792b1021037c181517f695c45252ecbdf9532d73b3d5a0b665cf",
+          "same_decisions": false,
+          "same_positions": false,
+          "same_trades": false,
+          "trade_count": 32,
+          "trade_count_change": -11,
+          "trades_sha256": "f876b7965a68328a37ea1424ffff067a2e9eb6b2477bb4d6ad9acf1cdf3c238b",
+          "trading_days": 65
+        },
+        "params": {
+          "cycle": 4
+        },
+        "path": [
+          "cycle"
+        ],
+        "run_id": "run-7c5694052a114592ab2c8c7d828f7730",
+        "to": 4
+      }
+    ],
+    "status": "computed",
+    "summary": {
+      "all_trading_unchanged": false,
+      "distinct_trading_paths": 2,
+      "identical_trading_cases": 0,
+      "meaning": "仅描述这组事先确定的局部检查；不代表参数已优化或策略普遍稳健",
+      "median_excess_return": -0.031924,
+      "minimum_excess_return": -0.043437,
+      "negative_excess_cases": 2,
+      "positive_excess_cases": 0,
+      "tested_cases": 2,
+      "warning": null,
+      "zero_excess_cases": 0
+    }
+  },
+  "walk_forward_windows": 1,
+  "hand_final_cash": "10489.50",
+  "account_started": false,
+  "real_data_demo_before_final_binding_fix": {
+    "platform_sha256": "dc4dee97e6fe8cd8e14274812289c6039aebaf1aaacec94c9656a8c22141efb7",
+    "status": "deferred",
+    "blockers": [
+      "historical_availability"
+    ],
+    "parameters": {
+      "coverage": {
+        "boundary": "只核对显式参数及研究员声明，不能证明源码没有未声明的可调常量",
+        "checked_paths": [],
+        "declared_complete": true,
+        "declared_paths": [],
+        "note": "本策略没有可调整参数",
+        "status": "declared_no_parameters",
+        "uncovered_paths": [],
+        "untestable_paths": []
+      },
+      "excluded": [],
+      "original": {
+        "decisions_sha256": "62bc4ccea6160da553d2abc8faa600156f1ec29eebcfda3019992a8a98a6c6ad",
+        "holding_days": 241,
+        "mean_stock_exposure": 0.9300113822364922,
+        "positions_sha256": "a7f40bdbc4132ecca0379cab20def104371f3de8aab9ba764f0156460d6e6b3e",
+        "trade_count": 1,
+        "trades_sha256": "64a95fd3693e94ea5f063e2f9f45c20f95be9465ae67ea809a49ed0967531bce",
+        "trading_days": 242
+      },
+      "original_params_unchanged": true,
+      "owner": "platform",
+      "reason": "运行前已明确声明没有可调整参数；未自动证明源码常量的用途",
+      "rows": [],
+      "status": "not_applicable",
+      "summary": {
+        "meaning": "没有完成参数扰动，不输出稳健结论",
+        "tested_cases": 0
+      }
+    },
+    "note": "真实建行数据副本在额外声明指纹修复前验证；最后修复只收紧同源码声明一致性，最终合成演练及17项定向测试另行通过。"
+  }
+}

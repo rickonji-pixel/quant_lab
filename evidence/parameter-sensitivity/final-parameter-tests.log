@@ -1,0 +1,22 @@
+test_behavior_report_distinguishes_decisions_and_actual_trades (test_parameters.ParameterDomainTests.test_behavior_report_distinguishes_decisions_and_actual_trades) ... ok
+test_cap_and_overflow_never_select_favorable_subset (test_parameters.ParameterDomainTests.test_cap_and_overflow_never_select_favorable_subset) ... ok
+test_enum_boolean_and_nested_paths (test_parameters.ParameterDomainTests.test_enum_boolean_and_nested_paths) ... ok
+test_integer_grid_anchor_and_negative_value (test_parameters.ParameterDomainTests.test_integer_grid_anchor_and_negative_value) ... ok
+test_invalid_contracts_rejected (test_parameters.ParameterDomainTests.test_invalid_contracts_rejected) ... ok
+test_large_finite_numbers_with_small_steps_do_not_crash (test_parameters.ParameterDomainTests.test_large_finite_numbers_with_small_steps_do_not_crash) ... ok
+test_missing_incomplete_and_nonadjustable_coverage (test_parameters.ParameterDomainTests.test_missing_incomplete_and_nonadjustable_coverage) ... ok
+test_numeric_bounds_step_and_zero (test_parameters.ParameterDomainTests.test_numeric_bounds_step_and_zero) ... ok
+test_relationships_exclude_invalid_cases_with_reasons (test_parameters.ParameterDomainTests.test_relationships_exclude_invalid_cases_with_reasons) ... ok
+test_binding_distinguishes_boolean_and_integer_enum_values (test_parameters.ParameterWorkflowTests.test_binding_distinguishes_boolean_and_integer_enum_values) ... ok
+test_ignored_parameter_reports_unchanged_trading_without_claiming_robustness (test_parameters.ParameterWorkflowTests.test_ignored_parameter_reports_unchanged_trading_without_claiming_robustness) ... ok
+test_invalid_domain_rejected_before_backtest_and_analysis_cannot_set_spec (test_parameters.ParameterWorkflowTests.test_invalid_domain_rejected_before_backtest_and_analysis_cannot_set_spec) ... ok
+test_legacy_result_preserved_and_new_declaration_cannot_relabel_it (test_parameters.ParameterWorkflowTests.test_legacy_result_preserved_and_new_declaration_cannot_relabel_it) ... ok
+test_missing_declaration_runs_but_cannot_freeze_even_with_empty_params (test_parameters.ParameterWorkflowTests.test_missing_declaration_runs_but_cannot_freeze_even_with_empty_params) ... ok
+test_public_review_reports_coverage_and_actual_trading_changes (test_parameters.ParameterWorkflowTests.test_public_review_reports_coverage_and_actual_trading_changes) ... ok
+test_spec_persisted_idempotent_and_locked_across_experiments (test_parameters.ParameterWorkflowTests.test_spec_persisted_idempotent_and_locked_across_experiments) ... ok
+test_walk_forward_validates_whole_grid_before_runs_and_carries_spec (test_parameters.ParameterWorkflowTests.test_walk_forward_validates_whole_grid_before_runs_and_carries_spec) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 123.069s
+
+OK

@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from core.common import LabError, atomic_json, date, digest, dumps, identifier, immutable_text, read_json, require, today_utc
 from core.account import validate_rules
-from core import data, records, report, workspace, periods
+from core import data, records, report, workspace, periods, parameters
 from copy import deepcopy
 from core.records import platform_version
 
@@ -268,6 +268,8 @@ class Platform:
 
     def request_identity(self, state, operation, request, context=None):
         extra = {"experiment_id", "source_path"} if workspace.is_goal(state["task_id"]) else set()
+        if operation == "run_backtest":
+            extra.add("parameter_spec")
         require(set(request) <= {"request_id", "source", "params", "seed", "question", "retry_of"} | extra, "计算请求包含未授权配置；数据、费用和单次资源保护只能由人用入口设置")
         request_id = identifier(request["request_id"])
         source = request["source"]
@@ -279,6 +281,9 @@ class Platform:
         require(isinstance(question, str) and 0 < len(question) <= 4000, "研究问题必须是简短文字")
         identity = {"operation": operation, "source": source, "params": params, "seed": seed, "question": question,
                     "retry_of": request.get("retry_of"), "config_hash": state["config_hash"]}
+        if "parameter_spec" in request:
+            parameters.validate(params, request["parameter_spec"])
+            identity["parameter_spec"] = request["parameter_spec"]
         experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
         if experiment:
             identity.update(experiment_id=experiment, source_path=source_path)
@@ -320,6 +325,18 @@ class Platform:
         records.verify_platform(self.root, reference)
         return reference, digest(binding)
 
+    def validate_parameter_binding(self, state, source, spec):
+        # A source version gets one declared domain within an A, including
+        # failed runs. Old runs without a declaration remain unchanged.
+        if spec is None:
+            return
+        source_hash = digest(source.encode())
+        for rec in state["runs"]:
+            saved = read_json(workspace.run_directory(self.root, state, rec) / "input.json")
+            require(digest(saved) == rec["input_sha256"], "参数说明关联的历史输入被修改")
+            if saved["operation"] == "run_backtest" and saved["source_sha256"] == source_hash and "parameter_spec" in saved:
+                require(digest(saved["parameter_spec"]) == digest(spec), "同一 A 内同一源码的参数说明已固定；不能缩小范围或修改声明后重审")
+
     def execute(self, state, operation, request, lock_fd, context=None):
         request_id, fingerprint = self.request_identity(state, operation, request, context)
         source, params, seed = request["source"], request.get("params", {}), request.get("seed", 0)
@@ -339,6 +356,7 @@ class Platform:
             for key in ("scope", "rules", "data_version"):
                 if key in context:
                     cfg[key] = context[key]
+        self.validate_parameter_binding(state, source, request.get("parameter_spec"))
         bundle = data.load_version(self.root, cfg["data_version"])
         kind = "analyses" if operation == "run_analysis" else ("checks" if bundle["metadata"]["kind"] == "synthetic" else "backtests")
         experiment, source_path = workspace.submission_location(self.root, state["task_id"], operation, request)
@@ -355,6 +373,9 @@ class Platform:
             platform_reference, binding_hash = self.experiment_platform(state, experiment)
         else:
             platform_reference = records.save_platform(self.root, platform_version())
+        if "parameter_spec" in request:
+            directory = records.verify_platform(self.root, platform_reference)
+            require((directory / "core/parameters.py").is_file(), "旧 E 的平台不支持参数说明，请在新 E 使用当前平台")
         run_dir.mkdir(parents=True)
         snapshot = {"operation": operation, "params": params, "seed": seed, "question": question, "scope": cfg["scope"], "rules": cfg["rules"],
                     "data_version": cfg["data_version"], "source_sha256": digest(source.encode()), "limits": cfg["limits"], "retry_of": retry_of,
@@ -364,6 +385,8 @@ class Platform:
                     "random_policy": "seed_and_load_once_per_worker; preflight_and_backtest_use_separate_workers"}
         if experiment:
             snapshot.update(experiment_id=experiment, source_path=source_path, experiment_binding_sha256=binding_hash)
+        if "parameter_spec" in request:
+            snapshot["parameter_spec"] = deepcopy(request["parameter_spec"])
         if context:
             snapshot["context"] = context
         records.save_inputs(run_dir, snapshot, source, bundle)

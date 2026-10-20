@@ -13,6 +13,9 @@ from core.account import Account
 from core.common import atomic_json, read_json, require
 from core.research import OPERATIONS, Platform
 from core.review import HOLD
+from core.parameters import NO_PARAMETERS
+
+CYCLE_SPEC = {**NO_PARAMETERS, "fields": [{"path": ["cycle"], "type": "integer", "min": 1, "description": "工程周期天数"}]}
 
 STRATEGY = 'def decide(h,s,p):\n return {"target":int(len(h)%p["cycle"]!=0),"reason":"工程周期样例，不代表投资假设"}\n'
 
@@ -60,9 +63,9 @@ def demo(output, real=False):
         return invoke(task, "submit_review", request_id="submission", candidates=[{
             "run_id": r["record"]["run_id"], "reason": "工程样例，只验证平台流程"} for r in runs], history={"complete": True, "analysis": [], "external": []})
     b = synthetic(); p.create_task("A-0001", config(p.root, b))
-    a = invoke("A-0001", "run_backtest", request_id="a", experiment_id="E-001", source=STRATEGY, params={"cycle": 3})
-    second = invoke("A-0001", "run_backtest", request_id="b", experiment_id="E-002", source=STRATEGY, params={"cycle": 4})
-    invoke("A-0001", "run_backtest", request_id="repeat", experiment_id="E-003", source=STRATEGY, params={"cycle": 3})
+    a = invoke("A-0001", "run_backtest", request_id="a", experiment_id="E-001", source=STRATEGY, params={"cycle": 3}, parameter_spec=CYCLE_SPEC)
+    second = invoke("A-0001", "run_backtest", request_id="b", experiment_id="E-002", source=STRATEGY, params={"cycle": 4}, parameter_spec=CYCLE_SPEC)
+    invoke("A-0001", "run_backtest", request_id="repeat", experiment_id="E-003", source=STRATEGY, params={"cycle": 3}, parameter_spec=CYCLE_SPEC)
     submit("A-0001", [a, second])
     selected = invoke("A-0001", "select_candidate", request_id="choice", review_id="submission", run_id=a["record"]["run_id"],
            reason="验收脚本明确选择第一个样例，不代表投资选择", previous_failure="")
@@ -74,7 +77,7 @@ def demo(output, real=False):
     p.create_task("A-0002", config(p.root, b))
     walk = invoke("A-0002", "walk_forward", request_id="walk", experiment_id="E-001", source=STRATEGY,
                   params_grid=[{"cycle": 3}, {"cycle": 4}], start="2024-01-01", end="2024-03-29", train_months=1,
-                  test_months=1, step_months=1, expanding=True, selection_metric="return", seed=0)["result"]
+                  test_months=1, step_months=1, expanding=True, selection_metric="return", seed=0, parameter_spec=CYCLE_SPEC)["result"]
     hand = Account(fixtures.rules())
     hand.fill("buy", "2024-01-02", "buy", 500, "10")
     mark = hand.mark("2024-01-02", "10.50")
@@ -91,7 +94,7 @@ def demo(output, real=False):
         cfg = config(p.root, real_bundle)
         cfg["scope"], cfg["rules"] = original["scope"], original["rules"]
         p.create_task("A-0003", cfg)
-        r = invoke("A-0003", "run_backtest", request_id="real_hold", experiment_id="E-001", source=HOLD)
+        r = invoke("A-0003", "run_backtest", request_id="real_hold", experiment_id="E-001", source=HOLD, parameter_spec=NO_PARAMETERS)
         sent = submit("A-0003", [r])
         checked = sent["automatic_review"]["inspection"]["result"]
         require(checked["status"] == "deferred" and "historical_availability" in checked["blockers"], "历史可得性未核实必须暂缓")

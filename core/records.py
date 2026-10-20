@@ -8,7 +8,7 @@ import tempfile
 import sys
 from pathlib import Path, PurePosixPath
 
-from core import backtest, data, workspace
+from core import backtest, data, workspace, parameters
 from core.common import LabError, atomic_json, digest, dumps, immutable_text, read_json, require, sync_dir
 
 
@@ -174,6 +174,9 @@ def verify_run(directory, record, expected_snapshot=None, committed=True, *, roo
             _, source_path = workspace.submission_location(directory, snapshot["task_id"], snapshot["operation"], snapshot)
             require(snapshot["source_path"] == source_path, "运行缺少对应实验源码路径")
         require(digest((directory / "source.py").read_bytes()) == snapshot["source_sha256"], "历史源码副本被修改")
+        if "parameter_spec" in snapshot:
+            require(snapshot["operation"] == "run_backtest", "参数说明仅用于账户策略")
+            parameters.validate(snapshot["params"], snapshot["parameter_spec"])
         bundle = read_json(directory / "data.json")
         require(digest(bundle) == snapshot["data_version"], "历史数据副本被修改")
         data.validate(bundle)

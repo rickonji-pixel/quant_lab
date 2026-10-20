@@ -12,8 +12,19 @@ from core import backtest, data, diagnostics, fixtures, periods
 from core.common import LabError, atomic_json, digest, read_json
 from core.research import Platform, OPERATIONS
 from core.review import HOLD
+from core.parameters import NO_PARAMETERS
 
 STRATEGY = 'def decide(h,s,p):\n return {"target": int(len(h)%p.get("cycle",3)!=0), "reason":"工程周期样例"}\n'
+
+
+def parameter_spec(params):
+    # Explicit declarations for these known engineering fixtures only.
+    fields = []
+    for key, value in params.items():
+        if type(value) in (int, float, bool):
+            fields.append({"path": [key], "type": {int: "integer", float: "number", bool: "boolean"}[type(value)],
+                           "description": "工程样例参数 "+key})
+    return {**copy.deepcopy(NO_PARAMETERS), "fields": fields}
 
 
 def synthetic(start="2024-01-01", end="2024-03-29"):
@@ -78,7 +89,7 @@ class StatisticsTests(unittest.TestCase):
         from core.review_plan import parameter_plan
         params = {"window": 20, "threshold": 0.5, "enabled": True}
         before = copy.deepcopy(params)
-        plan = parameter_plan(params)
+        plan = parameter_plan(params, parameter_spec(params))
         self.assertEqual(plan["status"], "planned")
         self.assertEqual(len(plan["cases"]), 5)
         self.assertEqual([x["params"]["window"] for x in plan["cases"] if x["path"] == ["window"]], [18, 22])
@@ -86,9 +97,10 @@ class StatisticsTests(unittest.TestCase):
         for case in plan["cases"]:
             self.assertEqual(sum(params[k] != case["params"][k] for k in params), 1)
         self.assertEqual(parameter_plan({"choice": "text"})["status"], "insufficient")
-        self.assertEqual(parameter_plan({str(i): i for i in range(11)})["cases"], [])
-        self.assertEqual(parameter_plan({"overflow": 1.79e308})["status"], "insufficient")
-        self.assertEqual(parameter_plan({})["status"], "not_applicable")
+        self.assertEqual(parameter_plan({str(i): i for i in range(11)}, parameter_spec({str(i): i for i in range(11)}))["cases"], [])
+        self.assertEqual(parameter_plan({"overflow": 1.79e308}, parameter_spec({"overflow": 1.79e308}))["status"], "insufficient")
+        self.assertEqual(parameter_plan({})["status"], "insufficient")
+        self.assertEqual(parameter_plan({}, NO_PARAMETERS)["status"], "not_applicable")
 
     def test_sharpe_hand_and_degenerate(self):
         s = diagnostics.sharpe([-.01, 0, .01])
@@ -133,7 +145,7 @@ class StageThreeTests(unittest.TestCase):
 
     def run_code(self, name="original", source=HOLD, params=None, experiment="E-001"):
         return self.p.dispatch(self.task, "run_backtest", request_id=name, experiment_id=experiment,
-                               source=source, params=params or {})
+                               source=source, params=params or {}, parameter_spec=parameter_spec(params or {}))
 
     def call(self, op, **args):
         result = self.p.dispatch(self.task, op, **args)

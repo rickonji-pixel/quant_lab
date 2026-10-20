@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import time
 
-from core import data, diagnostics, periods, records, report, review_plan, workspace
+from core import data, diagnostics, periods, records, report, review_plan, workspace, parameters
 from core.account import validate_rules
 from core.common import (LabError, atomic_json, date, digest, dumps, identifier,
                          immutable_text, number, read_json, require, sync_dir, today_utc)
@@ -232,7 +232,7 @@ class ReviewService:
     def source(self, run):
         return (workspace.run_directory(self.root, self.state, run["record"]) / "source.py").read_text(encoding="utf-8")
 
-    def compute(self, step, source, params, experiment, scope, rules, phase="review", version=None, seed=0):
+    def compute(self, step, source, params, experiment, scope, rules, phase="review", version=None, seed=0, parameter_spec=None):
         # Each actual calculation has its own persistent request and usage record.
         token = digest({"workflow": self.current, "step": step})[:24]
         source_path = f"research/{self.task}/{experiment}/check_{token}.py"
@@ -242,6 +242,8 @@ class ReviewService:
         require(path.read_text(encoding="utf-8") == source, "检查源码工作副本改变；使用新检查请求，原材料保留")
         request = {"request_id": "step-"+token, "experiment_id": experiment, "source_path": source_path,
                    "source": source, "params": params, "seed": seed, "question": f"平台 {self.current}: {step}"}
+        if parameter_spec is not None:
+            request["parameter_spec"] = parameter_spec
         context = {"workflow_id": self.current, "step": step, "phase": phase, "scope": scope, "rules": rules,
                    "account_start": "empty_initial_cash", "data_version": version or self.cfg["data_version"]}
         value = self.p.execute(self.state, "run_backtest", request, self.fd, context=context)
@@ -258,19 +260,19 @@ class ReviewService:
                     and original["record"]["outcome_sha256"] == candidate["outcome_sha256"]
                     and digest(candidate["source"].encode()) == original["input"]["source_sha256"], "送审源码或来源运行不符")
         saved_ids = set(submission["all_run_ids_at_submission"])
-        comparison_keys = ("operation", "source_sha256", "params", "seed", "scope", "rules", "data_version", "platform")
+        comparison_keys = ("operation", "source_sha256", "params", "seed", "scope", "rules", "data_version", "platform", "parameter_spec")
         historical_identities = set()
         for rec in self.state["runs"]:
             if rec["run_id"] in saved_ids:
                 saved, _ = records.verify_run(workspace.run_directory(self.root, self.state, rec), rec, root=self.root)
-                historical_identities.add(digest({k: saved[k] for k in comparison_keys}))
+                historical_identities.add(digest({k: saved.get(k) for k in comparison_keys}))
         for rec in self.state["runs"]:
             if rec["run_id"] in saved_ids:
                 continue
             directory = workspace.run_directory(self.root, self.state, rec)
             inp, _ = records.verify_run(directory, rec, root=self.root)
             require(inp.get("context", {}).get("phase", "research") in ("review", "holdout")
-                    or digest({k: inp[k] for k in comparison_keys}) in historical_identities,
+                    or digest({k: inp.get(k) for k in comparison_keys}) in historical_identities,
                     "送审后新增了研究尝试，原搜索统计已不完整；请保留原记录并重新送审")
         return submission
 
@@ -467,7 +469,7 @@ class ReviewService:
         values.update(max_drawdown=float(result["metrics"]["max_drawdown"]), sharpe=checks["sharpe"].get("annualized"),
                       pbo=checks["pbo"].get("value"), dsr=checks["dsr"].get("value"))
         scope, rules = inp["scope"], inp["rules"]
-        replay = self.compute("reproduce", source, inp["params"], experiment, scope, rules, seed=inp["seed"])
+        replay = self.compute("reproduce", source, inp["params"], experiment, scope, rules, seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))
         checks["reproduce"] = {"status": "passed" if replay["outcome"]["result"] == result else "failed", "run_id": replay["record"]["run_id"]}
         baseline = self.compute("buy_hold", HOLD, {}, experiment, scope, rules)
         comparison = report.compare([baseline, original], self.stats)
@@ -499,26 +501,32 @@ class ReviewService:
                             bar[key] = str(number(bar[key])*number("1.1"))
             modified["metadata"]["source"] += "; engineering future perturbation, not market data"
             altered = data.save_version(self.root, modified)
-            changed = self.compute("future_perturbation", source, inp["params"], experiment, scope, rules, version=altered, seed=inp["seed"])
+            changed = self.compute("future_perturbation", source, inp["params"], experiment, scope, rules, version=altered, seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))
             same = all([r for r in result[key] if r["date"] <= cut] == [r for r in changed["outcome"]["result"][key] if r["date"] <= cut]
                        for key in ("decisions", "daily"))
             checks["future_data"] = {"status": "passed" if same else "failed", "cutoff": cut,
                                      "perturbed_dates": changed_days, "preserved_dividend_anchors": sorted(anchors.intersection(days)),
                                      "run_id": changed["record"]["run_id"], "limit": "输入隔离与未来扰动检查不能识别源码里硬编码的历史答案，仍需源码审阅"}
         neighbours = []
-        parameters = plan["parameters"]
-        for i, case in enumerate(parameters["cases"]):
-            run = self.compute("neighbour_"+str(i), source, case["params"], experiment, scope, rules, seed=inp["seed"])
-            neighbours.append({**case, "run_id": run["record"]["run_id"], "metrics": run["outcome"]["result"]["metrics"]})
-        checks["parameters"] = {"status": "computed" if neighbours else parameters["status"],
-                                "rows": neighbours, "reason": parameters["reason"], "owner": "platform", "original_params_unchanged": True}
+        parameter_plan = plan["parameters"]
+        for i, case in enumerate(parameter_plan["cases"]):
+            run = self.compute("neighbour_"+str(i), source, case["params"], experiment, scope, rules, seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))
+            neighbours.append({**case, "run_id": run["record"]["run_id"], "metrics": run["outcome"]["result"]["metrics"],
+                               "observation": parameters.observation(result, run["outcome"]["result"], baseline_return)})
+        coverage = deepcopy(parameter_plan["coverage"])
+        if neighbours:
+            coverage.update(status="complete_declared", checked_paths=deepcopy(coverage["declared_paths"]))
+        checks["parameters"] = {"status": "computed" if neighbours else parameter_plan["status"],
+                                "rows": neighbours, "reason": parameter_plan["reason"], "owner": "platform", "original_params_unchanged": True,
+                                "coverage": coverage, "excluded": parameter_plan["excluded"],
+                                "original": parameters.behaviour(result), "summary": parameters.summarize(neighbours)}
         values["neighbour_excess_min"] = min([float(r["metrics"]["return"])-baseline_return for r in neighbours], default=None)
         cost_rules = deepcopy(rules)
         cost_rules["commission"] = str(number(rules["commission"])*number(policy["cost_stress"]["commission_multiplier"]))
         cost_rules["slippage"] = str(number(rules["slippage"])+number(policy["cost_stress"]["slippage_add"]))
         validate_rules(cost_rules)
         require(any(number(cost_rules[k]) > number(rules[k]) for k in ("commission", "slippage")), "成本压力没有实际提高费用或滑点，须在任务中事先明确有效条件")
-        stressed = self.compute("higher_cost", source, inp["params"], experiment, scope, cost_rules, seed=inp["seed"])
+        stressed = self.compute("higher_cost", source, inp["params"], experiment, scope, cost_rules, seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))
         stressed_base = self.compute("higher_cost_buy_hold", HOLD, {}, experiment, scope, cost_rules)
         checks["cost"] = {"status": "computed", **report.compare([stressed_base, stressed], self.stats)}
         values["cost_excess"] = float(stressed["outcome"]["result"]["metrics"]["return"])-float(stressed_base["outcome"]["result"]["metrics"]["return"])
@@ -544,7 +552,7 @@ class ReviewService:
                    "run_id": selected, "scope": holdout, "independent_at_open": independent, "opened_at": today_utc()}
             self.state.setdefault("holdout_use", []).append(use)
             self.save()
-            tested = self.compute("holdout_selected", source, inp["params"], experiment, holdout, rules, phase="holdout", seed=inp["seed"])
+            tested = self.compute("holdout_selected", source, inp["params"], experiment, holdout, rules, phase="holdout", seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))
             held = self.compute("holdout_buy_hold", HOLD, {}, experiment, holdout, rules, phase="holdout")
             checks["holdout"] = {"status": "computed", "independent": independent,
                                  "prior_use": self.cfg["partition"]["prior_use"], **report.compare([held, tested], self.stats),
