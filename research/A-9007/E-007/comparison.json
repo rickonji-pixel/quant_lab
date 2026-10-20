@@ -1,0 +1,158 @@
+{
+  "comparable": true,
+  "differences": [],
+  "rows": [
+    {
+      "run_id": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "ending_cash": "10114.72",
+      "ending_quantity": 14400,
+      "ending_receivable": "0",
+      "final_equity": "136690.72",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.14013931",
+      "net_profit": "36690.72",
+      "return": "0.36690720",
+      "total_fees": "29.28",
+      "trade_count": 1,
+      "sharpe": {
+        "status": "computed",
+        "daily": 0.11316232588379765,
+        "annualized": 1.7963962324210567,
+        "n": 242,
+        "skewness": -0.16276762355768118,
+        "kurtosis": 5.258612168980268,
+        "settings": {
+          "annual_periods": 252,
+          "risk_free_annual": 0.0,
+          "pbo_partitions": 8,
+          "pbo_metric": "sharpe"
+        },
+        "algorithm": "cscv-dsr-v1",
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+      },
+      "net_profit_difference_from_first": "0.00"
+    },
+    {
+      "run_id": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+      "ending_cash": "5549.80",
+      "ending_quantity": 12100,
+      "ending_receivable": "0",
+      "final_equity": "111908.80",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.12346470",
+      "net_profit": "11908.80",
+      "return": "0.11908800",
+      "total_fees": "1529.20",
+      "trade_count": 29,
+      "sharpe": {
+        "status": "computed",
+        "daily": 0.04763833929947684,
+        "annualized": 0.756235191951184,
+        "n": 242,
+        "skewness": -0.2218798931590592,
+        "kurtosis": 7.136194731065597,
+        "settings": {
+          "annual_periods": 252,
+          "risk_free_annual": 0.0,
+          "pbo_partitions": 8,
+          "pbo_metric": "sharpe"
+        },
+        "algorithm": "cscv-dsr-v1",
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+      },
+      "net_profit_difference_from_first": "-24781.92"
+    },
+    {
+      "run_id": "run-d22d4da254dc4159a5473c988146945d",
+      "ending_cash": "6112.93",
+      "ending_quantity": 12900,
+      "ending_receivable": "0",
+      "final_equity": "119503.93",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.12021021",
+      "net_profit": "19503.93",
+      "return": "0.19503930",
+      "total_fees": "579.07",
+      "trade_count": 11,
+      "sharpe": {
+        "status": "computed",
+        "daily": 0.0725862239508209,
+        "annualized": 1.1522705830986744,
+        "n": 242,
+        "skewness": -0.23810796799072995,
+        "kurtosis": 6.999953876219819,
+        "settings": {
+          "annual_periods": 252,
+          "risk_free_annual": 0.0,
+          "pbo_partitions": 8,
+          "pbo_metric": "sharpe"
+        },
+        "algorithm": "cscv-dsr-v1",
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+      },
+      "net_profit_difference_from_first": "-17186.79"
+    },
+    {
+      "run_id": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "ending_cash": "7429.93",
+      "ending_quantity": 15100,
+      "ending_receivable": "0",
+      "final_equity": "140158.93",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.09247441",
+      "net_profit": "40158.93",
+      "return": "0.40158930",
+      "total_fees": "527.07",
+      "trade_count": 9,
+      "sharpe": {
+        "status": "computed",
+        "daily": 0.1382107236072531,
+        "annualized": 2.1940272191224537,
+        "n": 242,
+        "skewness": -0.14475778422442756,
+        "kurtosis": 5.400320859465297,
+        "settings": {
+          "annual_periods": 252,
+          "risk_free_annual": 0.0,
+          "pbo_partitions": 8,
+          "pbo_metric": "sharpe"
+        },
+        "algorithm": "cscv-dsr-v1",
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+      },
+      "net_profit_difference_from_first": "3468.21"
+    },
+    {
+      "run_id": "run-6304bd3e719c40a4843014b842542160",
+      "ending_cash": "103261.22",
+      "ending_quantity": 0,
+      "ending_receivable": "0",
+      "final_equity": "103261.22",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.10545416",
+      "net_profit": "3261.22",
+      "return": "0.03261220",
+      "total_fees": "998.78",
+      "trade_count": 18,
+      "sharpe": {
+        "status": "computed",
+        "daily": 0.022934685038115233,
+        "annualized": 0.364076838050681,
+        "n": 242,
+        "skewness": 0.7910982153932338,
+        "kurtosis": 20.392945973652452,
+        "settings": {
+          "annual_periods": 252,
+          "risk_free_annual": 0.0,
+          "pbo_partitions": 8,
+          "pbo_metric": "sharpe"
+        },
+        "algorithm": "cscv-dsr-v1",
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度"
+      },
+      "net_profit_difference_from_first": "-33429.50"
+    }
+  ],
+  "trade_count_definition": "成交笔数，不是完整买卖往返次数",
+  "meaning": "首行为比较基准；只有明确选择买入持有运行时，差额才表示相对买入持有的差额"
+}

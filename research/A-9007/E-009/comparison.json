@@ -1,0 +1,74 @@
+{
+  "workflows": {
+    "pressure": "E-009-pressure-walk-v1",
+    "baseline": "E-009-baseline-walk-v1"
+  },
+  "candidate_full_run": "run-888cef3c9cfa420ab0fd683934143560",
+  "baseline_full_run": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+  "rows": [
+    {
+      "window": 0,
+      "start": "2024-04-01",
+      "end": "2024-06-28",
+      "baseline_run": "run-20e87a537ee847b48bf42457edca8f67",
+      "candidate_run": "run-072019ed57124cdebbeeb183f906a4ef",
+      "baseline_return": "0.06546610",
+      "candidate_return": "0.06407040",
+      "excess": "-0.00139570",
+      "baseline_max_drawdown": "0.04141256",
+      "candidate_max_drawdown": "0.04238146",
+      "baseline_fees": "29.39",
+      "candidate_fees": "137.96"
+    },
+    {
+      "window": 1,
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "baseline_run": "run-273de89b1b3548c8b14ef99ae94ff184",
+      "candidate_run": "run-5c443912a621450fb283da77e71acda7",
+      "baseline_return": "0.08595700",
+      "candidate_return": "0.14337720",
+      "excess": "0.05742020",
+      "baseline_max_drawdown": "0.13929019",
+      "candidate_max_drawdown": "0.06453510",
+      "baseline_fees": "29.30",
+      "candidate_fees": "228.28"
+    },
+    {
+      "window": 2,
+      "start": "2024-10-08",
+      "end": "2024-12-31",
+      "baseline_run": "run-42fe697028b740b391a602b5dc03e743",
+      "candidate_run": "run-8d60d826e8cd4103a30a688445f92864",
+      "baseline_return": "0.10237030",
+      "candidate_return": "0.05168820",
+      "excess": "-0.05068210",
+      "baseline_max_drawdown": "0.07800380",
+      "candidate_max_drawdown": "0.05566180",
+      "baseline_fees": "28.97",
+      "candidate_fees": "29.18"
+    }
+  ],
+  "positive_excess_windows": 1,
+  "replacements_for_aligned_search_statistics": {
+    "run-2abdab0b67504e12a76979a76c127bb7": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-d9e6ed5512824b65ad8f3201dbd73b86": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+    "run-d15c646e773141d3a45059a88ff29df2": "run-d22d4da254dc4159a5473c988146945d",
+    "run-826a96fea08b427aa0e33474ed31af9e": "run-d22d4da254dc4159a5473c988146945d",
+    "run-27063d516e864f3f80c031f898b0711d": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+    "run-346edb43f12842688f2d0f7d8a1d9146": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+    "run-417a076e572d4696ab9d0e45df1b1eef": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-072019ed57124cdebbeeb183f906a4ef": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-e9743d5021f94bf693c3a5c9e6a3c1be": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-20e87a537ee847b48bf42457edca8f67": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-d2cab10328ed4f1c849e4e361e075e8e": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-5c443912a621450fb283da77e71acda7": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-3b799279411a4261866ae8c655910652": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-273de89b1b3548c8b14ef99ae94ff184": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-4083e6d72a4141e7a1f9aba2e80e8198": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-8d60d826e8cd4103a30a688445f92864": "run-888cef3c9cfa420ab0fd683934143560",
+    "run-3ba1f977078c48829a987b078e314bd5": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-42fe697028b740b391a602b5dc03e743": "run-6c00050868ff4ce9b974f86a59c8a2d7"
+  },
+  "boundary": "季度账户均从空仓和相同现金重新开始；只逐段比较，不串联收益。固定参数只有一个，不声称执行了有选择性的调参；2024年仍是已见开发历史。统计映射保留原滚动记录，引用同源码同参同种子的全区间账户以统一收益日期。"
+}

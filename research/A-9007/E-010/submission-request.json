@@ -1,0 +1,367 @@
+{
+  "request_id": "E-010-pressure-submit-v1",
+  "candidates": [
+    {
+      "run_id": "run-888cef3c9cfa420ab0fd683934143560",
+      "reason": "固定量价避让候选在完整2024开发区间扣费后领先买入持有3.46821个百分点，最大回撤由14.013931%降到9.247441%；旧版、当前平台及数值参数适配的整个账户一致，值得平台正式检查。反证完整披露：只有4段实际避让；季度滚动仅1/3领先，二季度差-0.13957、三季度+5.74202、四季度-5.06821个百分点；数据已见且事后下载，没有独立预留期，不声称未来alpha。"
+    }
+  ],
+  "history": {
+    "complete": true,
+    "analysis": [
+      {
+        "run_id": "run-78fe7517bbac4402845a77045f6fd739",
+        "kind": "screening",
+        "note": "单一20日均线分组用于淘汰趋势规则并启发缓冲区；没有内部网格搜索。通过映射保留同源码同参数新版账户。",
+        "trials": [
+          {
+            "rule": {
+              "name": "ma20_trend",
+              "params": {
+                "horizon": 5,
+                "signal_start": "2024-01-01",
+                "window": 20
+              }
+            },
+            "result": {
+              "above_days": 159,
+              "groups": {
+                "above": {
+                  "mean": 0.005441471160864394,
+                  "median": 0.008760951188986343,
+                  "n": 153,
+                  "positive_fraction": 0.6274509803921569
+                },
+                "not_above": {
+                  "mean": 0.01172720673649404,
+                  "median": 0.008894536213468918,
+                  "n": 83,
+                  "positive_fraction": 0.6746987951807228
+                }
+              },
+              "meaning": "单一20日窗口与5日观察期，未搜索参数。信号收盘后，观察下一开盘至5个交易日后开盘的后复权价格变化；无账户、无费用及分红税，不是策略收益。每日窗口重叠，样本不独立；季度只作开发历史诊断。",
+              "params": {
+                "horizon": 5,
+                "signal_start": "2024-01-01",
+                "window": 20
+              },
+              "quarter_groups": {
+                "1": {
+                  "above": {
+                    "mean": -0.0003311810680243627,
+                    "median": 0.0028901734104045396,
+                    "n": 41,
+                    "positive_fraction": 0.5121951219512195
+                  },
+                  "not_above": {
+                    "mean": 0.017031456076172114,
+                    "median": 0.01477104874446078,
+                    "n": 17,
+                    "positive_fraction": 0.7647058823529411
+                  }
+                },
+                "2": {
+                  "above": {
+                    "mean": 0.010242893426810687,
+                    "median": 0.011363636363636465,
+                    "n": 35,
+                    "positive_fraction": 0.6571428571428571
+                  },
+                  "not_above": {
+                    "mean": 0.00416151928756144,
+                    "median": 0.005654711960300096,
+                    "n": 24,
+                    "positive_fraction": 0.5833333333333334
+                  }
+                },
+                "3": {
+                  "above": {
+                    "mean": 0.002849069810736389,
+                    "median": 0.01350289495450785,
+                    "n": 44,
+                    "positive_fraction": 0.6590909090909091
+                  },
+                  "not_above": {
+                    "mean": 0.026755352722508514,
+                    "median": 0.021902426481431703,
+                    "n": 20,
+                    "positive_fraction": 0.7
+                  }
+                },
+                "4": {
+                  "above": {
+                    "mean": 0.010977671811832602,
+                    "median": 0.016847172081829065,
+                    "n": 33,
+                    "positive_fraction": 0.696969696969697
+                  },
+                  "not_above": {
+                    "mean": 0.0022199949310197542,
+                    "median": 0.0068986146095717515,
+                    "n": 22,
+                    "positive_fraction": 0.6818181818181818
+                  }
+                }
+              },
+              "signal_days": 242,
+              "state_changes": 28
+            },
+            "account_run_id": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3"
+          }
+        ]
+      },
+      {
+        "run_id": "run-6f710fc9e78a481ca4f207c6f2750b06",
+        "kind": "descriptive",
+        "note": "仅解释两个已有候选实际成交的空仓区间，不筛选新规则。",
+        "trials": []
+      },
+      {
+        "run_id": "run-b3a07ffe545b44d5847ec1738e7ab25d",
+        "kind": "screening",
+        "note": "固定3日跌2%后的五日反弹，事前门槛淘汰；原先无账户，E-007现已补齐原源码原参数账户，不删除该尝试。",
+        "trials": [
+          {
+            "rule": {
+              "name": "three_day_drop_rebound",
+              "params": {
+                "drop_days": 3,
+                "drop_threshold": "0.02",
+                "hold_days": 5,
+                "signal_start": "2024-01-01"
+              }
+            },
+            "result": {
+              "advance_to_account_backtest": false,
+              "all_trigger_events": {
+                "count": 25,
+                "mean": -0.0013616020454278565,
+                "mean_without_largest": -0.005333716483155189,
+                "median": 0.0012531328320801727,
+                "positive_count": 13
+              },
+              "gate_criteria": {
+                "at_least_8_nonoverlap_events": true,
+                "mean_above_unconditional_5day_mean": false,
+                "mean_excluding_best_positive": false,
+                "median_positive": true
+              },
+              "meaning": "只分析一组预先固定参数，无网格搜索。观察触发后次日开盘至5个交易日后开盘的后复权价格变化，不含费用和分红税，不是账户收益。主样本按时间顺序贪心保留相距至少5个交易日的触发，价格观察区间不重叠但仍可能相关；无条件均值来自重叠窗口，仅作描述比较。过滤条件只是是否值得花一次账户回测的门槛，不是显著性检验或alpha证据。实际策略遇重复触发会延长持仓，事件均值不能替代它的回测。",
+              "params": {
+                "drop_days": 3,
+                "drop_threshold": "0.02",
+                "hold_days": 5,
+                "signal_start": "2024-01-01"
+              },
+              "primary_events": [
+                {
+                  "drop_change": -0.024024024024024024,
+                  "entry_date": "2024-01-12",
+                  "exit_date": "2024-01-19",
+                  "forward_open_change": 0.0,
+                  "minimum_close_change": 0.003076923076922977,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-01-11",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.032716927453769556,
+                  "entry_date": "2024-02-19",
+                  "exit_date": "2024-02-26",
+                  "forward_open_change": 0.06370370370370382,
+                  "minimum_close_change": 0.04296296296296287,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-02-08",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.027932960893854747,
+                  "entry_date": "2024-02-27",
+                  "exit_date": "2024-03-05",
+                  "forward_open_change": 0.0057636887608070175,
+                  "minimum_close_change": 0.0014409221902016434,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-02-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.0323943661971831,
+                  "entry_date": "2024-03-13",
+                  "exit_date": "2024-03-20",
+                  "forward_open_change": -0.024745269286754024,
+                  "minimum_close_change": -0.02183406113537123,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-03-12",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.02040816326530612,
+                  "entry_date": "2024-03-20",
+                  "exit_date": "2024-03-27",
+                  "forward_open_change": 0.0343283582089553,
+                  "minimum_close_change": 0.005970149253731405,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-03-19",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.025991792065663474,
+                  "entry_date": "2024-04-29",
+                  "exit_date": "2024-05-09",
+                  "forward_open_change": 0.005633802816901401,
+                  "minimum_close_change": -0.004225352112676051,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-04-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.021108179419525065,
+                  "entry_date": "2024-07-29",
+                  "exit_date": "2024-08-05",
+                  "forward_open_change": 0.006720430107526987,
+                  "minimum_close_change": 0.0,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-07-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.04004854368932039,
+                  "entry_date": "2024-08-30",
+                  "exit_date": "2024-09-06",
+                  "forward_open_change": -0.08640406607369766,
+                  "minimum_close_change": -0.08513341804320207,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-08-29",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.0374331550802139,
+                  "entry_date": "2024-09-06",
+                  "exit_date": "2024-09-13",
+                  "forward_open_change": -0.018080667593880384,
+                  "minimum_close_change": -0.013908205841446364,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-09-05",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.024657534246575342,
+                  "entry_date": "2024-09-18",
+                  "exit_date": "2024-09-25",
+                  "forward_open_change": 0.09396914446002813,
+                  "minimum_close_change": 0.007012622720897754,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-09-13",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.031578947368421054,
+                  "entry_date": "2024-10-18",
+                  "exit_date": "2024-10-25",
+                  "forward_open_change": -0.014527845036319542,
+                  "minimum_close_change": -0.014527845036319542,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-10-17",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.02342786683107275,
+                  "entry_date": "2024-10-31",
+                  "exit_date": "2024-11-07",
+                  "forward_open_change": 0.0012531328320801727,
+                  "minimum_close_change": -0.006265664160401085,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-10-30",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.028465346534653466,
+                  "entry_date": "2024-11-13",
+                  "exit_date": "2024-11-20",
+                  "forward_open_change": 0.012755102040816535,
+                  "minimum_close_change": 0.003826530612244916,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-11-12",
+                  "trigger": true
+                }
+              ],
+              "primary_nonoverlap_events": {
+                "count": 13,
+                "mean": 0.006182270380012904,
+                "mean_without_largest": -0.001133302459988365,
+                "median": 0.005633802816901401,
+                "positive_count": 8
+              },
+              "quarter_primary": {
+                "1": {
+                  "count": 5,
+                  "mean": 0.015810096277342423,
+                  "mean_without_largest": 0.0038366944207520737,
+                  "median": 0.0057636887608070175,
+                  "positive_count": 3
+                },
+                "2": {
+                  "count": 1,
+                  "mean": 0.005633802816901401,
+                  "mean_without_largest": null,
+                  "median": 0.005633802816901401,
+                  "positive_count": 1
+                },
+                "3": {
+                  "count": 4,
+                  "mean": -0.0009487897750057317,
+                  "mean_without_largest": -0.032588101186683684,
+                  "median": -0.005680118743176699,
+                  "positive_count": 2
+                },
+                "4": {
+                  "count": 3,
+                  "mean": -0.0001732033878076115,
+                  "mean_without_largest": -0.006637356102119685,
+                  "median": 0.0012531328320801727,
+                  "positive_count": 2
+                }
+              },
+              "unconditional": {
+                "count": 236,
+                "mean": 0.0076521324014460065,
+                "mean_without_largest": 0.007118858470789035,
+                "median": 0.00882774370122763,
+                "positive_count": 152
+              },
+              "year_end_triggers_without_full_horizon": 0
+            },
+            "account_run_id": "run-6304bd3e719c40a4843014b842542160"
+          }
+        ]
+      },
+      {
+        "run_id": "run-5e8056458c3049eda5b92d29f1e4a1d5",
+        "kind": "descriptive",
+        "note": "同一固定量价候选的解释性分析，分析和回测事先同时确定，没有按分析结果调整或挑选规则。",
+        "trials": []
+      }
+    ],
+    "external": [],
+    "replacements": {
+      "run-2abdab0b67504e12a76979a76c127bb7": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-d9e6ed5512824b65ad8f3201dbd73b86": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+      "run-d15c646e773141d3a45059a88ff29df2": "run-d22d4da254dc4159a5473c988146945d",
+      "run-826a96fea08b427aa0e33474ed31af9e": "run-d22d4da254dc4159a5473c988146945d",
+      "run-27063d516e864f3f80c031f898b0711d": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "run-346edb43f12842688f2d0f7d8a1d9146": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "run-417a076e572d4696ab9d0e45df1b1eef": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-072019ed57124cdebbeeb183f906a4ef": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-e9743d5021f94bf693c3a5c9e6a3c1be": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-20e87a537ee847b48bf42457edca8f67": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-d2cab10328ed4f1c849e4e361e075e8e": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-5c443912a621450fb283da77e71acda7": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-3b799279411a4261866ae8c655910652": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-273de89b1b3548c8b14ef99ae94ff184": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-4083e6d72a4141e7a1f9aba2e80e8198": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-8d60d826e8cd4103a30a688445f92864": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-3ba1f977078c48829a987b078e314bd5": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-42fe697028b740b391a602b5dc03e743": "run-6c00050868ff4ce9b974f86a59c8a2d7"
+    }
+  }
+}

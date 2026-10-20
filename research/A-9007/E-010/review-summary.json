@@ -1,0 +1,86 @@
+{
+  "submission_request": "E-010-pressure-submit-v1",
+  "submission_record_status": "completed",
+  "automatic_review_status": "deferred",
+  "inspection_request": {
+    "experiment_id": "E-011",
+    "request_id": "auto-check-b68b3ac52336910db54628f45413e2a1",
+    "review_id": "E-010-pressure-submit-v1"
+  },
+  "inspection_record_status": "completed",
+  "values": {
+    "cost_excess": 0.024063900000000027,
+    "development_excess": 0.034682099999999993,
+    "dsr": 0.9423093552173656,
+    "independent_holdout": 0,
+    "max_drawdown": 0.09247441,
+    "neighbour_excess_min": 0.001788600000000029,
+    "pbo": 0.05714285714285714,
+    "sharpe": 2.1940272191224537
+  },
+  "blockers": [
+    "historical_availability",
+    "未事先配置采用条件"
+  ],
+  "conditions": [],
+  "checks": {
+    "account_data": {
+      "status": "passed"
+    },
+    "baseline": {
+      "status": "computed"
+    },
+    "cost": {
+      "status": "computed"
+    },
+    "dsr": {
+      "status": "computed",
+      "value": 0.9423093552173656
+    },
+    "future_data": {
+      "run_id": "run-06e3155a5ccd436888f8d50f83249a76",
+      "status": "passed"
+    },
+    "historical_availability": {
+      "reason": "事后下载假设不能替代逐时点可得性核查",
+      "status": "insufficient"
+    },
+    "holdout": {
+      "reason": "不足三年或旧任务未按新规则预留；不虚构独立证据",
+      "status": "not_applicable"
+    },
+    "parameters": {
+      "reason": "平台逐个扰动参数：整数上下10%并向上取整、至少1；浮点数上下10%、零值上下0.01；布尔开关取反。其他参数不变。非法组合会明确阻断，不由AI删掉",
+      "status": "computed"
+    },
+    "pbo": {
+      "status": "computed",
+      "value": 0.05714285714285714
+    },
+    "periods": {
+      "status": "computed"
+    },
+    "reproduce": {
+      "run_id": "run-8868ed50ad6b41d1991737556b6191bb",
+      "status": "passed"
+    },
+    "search_history": {
+      "account_executions": 24,
+      "distinct_trials": 6,
+      "issues": [],
+      "status": "complete"
+    },
+    "sharpe": {
+      "annualized": 2.1940272191224537,
+      "status": "computed"
+    }
+  },
+  "platform_report_path": "research/A-9007/platform/reviews/auto-check-b68b3ac52336910db54628f45413e2a1/outcome.json",
+  "freeze": null,
+  "usage": {
+    "backtests": 37,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 492.49463
+  }
+}

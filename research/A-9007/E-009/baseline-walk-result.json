@@ -1,0 +1,290 @@
+{
+  "record": {
+    "sequence": 2,
+    "operation": "walk_forward",
+    "request_id": "E-009-baseline-walk-v1",
+    "input_sha256": "f2a92c07ebacf48bd1c50791ccb20705528877a16ad09d5dc6e33eadfbc0d938",
+    "status": "completed",
+    "accepted_at": "2026-10-19T15:02:25.442983+00:00",
+    "review_id": null,
+    "format_version": 2,
+    "platform": {
+      "sha256": "d0058d07dbaf3b041ed468f8b608978820c532c86d12574a5291b652f8832fe3",
+      "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "os": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "dependencies": "Python standard library only"
+    },
+    "stage3_extension_sha256": "5667e070e3ae21c3136fdc1c843a35c048119928545df0f1e2cb8d3bc467dfb5",
+    "reserved_seconds": 60,
+    "choices": [
+      {
+        "window": 0,
+        "train": {
+          "end": "2024-03-29",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-01-02",
+          "symbol": "601939.SH"
+        },
+        "test": {
+          "end": "2024-06-28",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-04-01",
+          "symbol": "601939.SH"
+        },
+        "information_cutoff": "2024-03-29",
+        "selected_index": 0,
+        "params": {},
+        "scores": [
+          0.04434719999999981
+        ],
+        "train_run_ids": [
+          "run-e9743d5021f94bf693c3a5c9e6a3c1be"
+        ]
+      },
+      {
+        "window": 1,
+        "train": {
+          "end": "2024-06-28",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-04-01",
+          "symbol": "601939.SH"
+        },
+        "test": {
+          "end": "2024-09-30",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-07-01",
+          "symbol": "601939.SH"
+        },
+        "information_cutoff": "2024-06-28",
+        "selected_index": 0,
+        "params": {},
+        "scores": [
+          0.06546610000000008
+        ],
+        "train_run_ids": [
+          "run-3b799279411a4261866ae8c655910652"
+        ]
+      },
+      {
+        "window": 2,
+        "train": {
+          "end": "2024-09-30",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-07-01",
+          "symbol": "601939.SH"
+        },
+        "test": {
+          "end": "2024-12-31",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-10-08",
+          "symbol": "601939.SH"
+        },
+        "information_cutoff": "2024-09-30",
+        "selected_index": 0,
+        "params": {},
+        "scores": [
+          0.08595700000000028
+        ],
+        "train_run_ids": [
+          "run-3ba1f977078c48829a987b078e314bd5"
+        ]
+      }
+    ],
+    "outcome_sha256": "662de7fe961c4ecb5bb38ecbe6a3179b134c19a6f388ef301a0dc9cc18b2fe0d",
+    "completed_at": "2026-10-19T15:02:54.753823+00:00",
+    "charged_seconds": 0.9663789584301412
+  },
+  "input": {
+    "config_hash": "be3abbc275513a8378fe266bd712a6c839749ac2060852770be7800e26a7a87a",
+    "operation": "walk_forward",
+    "request": {
+      "end": "2024-12-31",
+      "expanding": false,
+      "experiment_id": "E-009",
+      "params_grid": [
+        {}
+      ],
+      "request_id": "E-009-baseline-walk-v1",
+      "seed": 0,
+      "selection_metric": "return",
+      "source": "def decide(history, holding, params):\n    return {\"target\": 1, \"reason\": \"同规则买入持有基准：首次可交易日收盘决定买入，此后持续持有\"}\n",
+      "start": "2024-01-01",
+      "step_months": 3,
+      "test_months": 3,
+      "train_months": 3
+    }
+  },
+  "result": {
+    "account": "每个训练及检验段均空仓重新起步；仅报告分段结果，不拼接连续账户曲线",
+    "incomplete_tail_from": null,
+    "meaning": "研究期开发证据；它检验定期选参流程，不证明某一固定参数策略有效",
+    "run_refs": {
+      "run-20e87a537ee847b48bf42457edca8f67": {
+        "input": "9644da0c562f76f4c9f7d995a562e5710c311c4fc1eee4c3e0460f91908260d8",
+        "outcome": "31f5595ad335d45afe664971ada4ff81345380b2f63b3ed4633d11718081919a"
+      },
+      "run-273de89b1b3548c8b14ef99ae94ff184": {
+        "input": "d9cae3f56b759802e470950403508db311c1c3ee5f34f039abb829a652fdafea",
+        "outcome": "13e6af5629a7172730c3ffa94f0384d77a63fdf9b6b7907d5318b43996d346b7"
+      },
+      "run-3b799279411a4261866ae8c655910652": {
+        "input": "935fe15bee21374e49243e2861097f02a3797c0cc6e7a0f7675c43a586351dff",
+        "outcome": "31f5595ad335d45afe664971ada4ff81345380b2f63b3ed4633d11718081919a"
+      },
+      "run-3ba1f977078c48829a987b078e314bd5": {
+        "input": "3cd8d4d523ff5dfbe37d645c057a5ca96ddbbd41273034c30f951f9d40643e6b",
+        "outcome": "13e6af5629a7172730c3ffa94f0384d77a63fdf9b6b7907d5318b43996d346b7"
+      },
+      "run-42fe697028b740b391a602b5dc03e743": {
+        "input": "274c55383c6a10fa1e2a25eaec488189498a00ab9e343fc01de06dfcb4b8f448",
+        "outcome": "28799561d1b473a0a940a759839ea0324dc7babfe9b9d0341c2cd8977bda7c08"
+      },
+      "run-e9743d5021f94bf693c3a5c9e6a3c1be": {
+        "input": "e616cf53d27eb76b052ebcb888e1457c54d13a9818307dae76f691e6975969c4",
+        "outcome": "91f497f5f432d99b37e4565f8e438dd74e5d1ec42cf129d50c26549ad9849a40"
+      }
+    },
+    "selection": {
+      "metric": "return",
+      "tie": "exact ties choose first listed parameter"
+    },
+    "status": "completed",
+    "windows": [
+      {
+        "information_cutoff": "2024-03-29",
+        "metrics": {
+          "ending_cash": "5166.61",
+          "ending_quantity": 13700,
+          "ending_receivable": "0",
+          "final_equity": "106546.61",
+          "initial_equity": "100000.00",
+          "max_drawdown": "0.04141256",
+          "net_profit": "6546.61",
+          "return": "0.06546610",
+          "total_fees": "29.39",
+          "trade_count": 1
+        },
+        "params": {},
+        "scores": [
+          0.04434719999999981
+        ],
+        "selected_index": 0,
+        "test": {
+          "end": "2024-06-28",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-04-01",
+          "symbol": "601939.SH"
+        },
+        "test_run_id": "run-20e87a537ee847b48bf42457edca8f67",
+        "train": {
+          "end": "2024-03-29",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-01-02",
+          "symbol": "601939.SH"
+        },
+        "train_run_ids": [
+          "run-e9743d5021f94bf693c3a5c9e6a3c1be"
+        ],
+        "window": 0
+      },
+      {
+        "information_cutoff": "2024-06-28",
+        "metrics": {
+          "ending_cash": "9470.70",
+          "ending_quantity": 12500,
+          "ending_receivable": "0",
+          "final_equity": "108595.70",
+          "initial_equity": "100000.00",
+          "max_drawdown": "0.13929019",
+          "net_profit": "8595.70",
+          "return": "0.08595700",
+          "total_fees": "29.30",
+          "trade_count": 1
+        },
+        "params": {},
+        "scores": [
+          0.06546610000000008
+        ],
+        "selected_index": 0,
+        "test": {
+          "end": "2024-09-30",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-07-01",
+          "symbol": "601939.SH"
+        },
+        "test_run_id": "run-273de89b1b3548c8b14ef99ae94ff184",
+        "train": {
+          "end": "2024-06-28",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-04-01",
+          "symbol": "601939.SH"
+        },
+        "train_run_ids": [
+          "run-3b799279411a4261866ae8c655910652"
+        ],
+        "window": 1
+      },
+      {
+        "information_cutoff": "2024-09-30",
+        "metrics": {
+          "ending_cash": "6515.03",
+          "ending_quantity": 11800,
+          "ending_receivable": "0",
+          "final_equity": "110237.03",
+          "initial_equity": "100000.00",
+          "max_drawdown": "0.07800380",
+          "net_profit": "10237.03",
+          "return": "0.10237030",
+          "total_fees": "28.97",
+          "trade_count": 1
+        },
+        "params": {},
+        "scores": [
+          0.08595700000000028
+        ],
+        "selected_index": 0,
+        "test": {
+          "end": "2024-12-31",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-10-08",
+          "symbol": "601939.SH"
+        },
+        "test_run_id": "run-42fe697028b740b391a602b5dc03e743",
+        "train": {
+          "end": "2024-09-30",
+          "frequency": "1d",
+          "history_start": "2023-12-01",
+          "price_type": "hfq",
+          "start": "2024-07-01",
+          "symbol": "601939.SH"
+        },
+        "train_run_ids": [
+          "run-3ba1f977078c48829a987b078e314bd5"
+        ],
+        "window": 2
+      }
+    ]
+  }
+}

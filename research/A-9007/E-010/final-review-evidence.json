@@ -1,0 +1,1808 @@
+{
+  "submission_request": "E-010-pressure-submit-v1",
+  "candidate_run_id": "run-888cef3c9cfa420ab0fd683934143560",
+  "inspection_id": "auto-check-b68b3ac52336910db54628f45413e2a1",
+  "inspection_experiment": "E-011",
+  "inspection_status": "deferred",
+  "check_statuses": {
+    "account_data": "passed",
+    "baseline": "computed",
+    "cost": "computed",
+    "dsr": "computed",
+    "future_data": "passed",
+    "historical_availability": "insufficient",
+    "holdout": "not_applicable",
+    "parameters": "computed",
+    "pbo": "computed",
+    "periods": "computed",
+    "reproduce": "passed",
+    "search_history": "complete",
+    "sharpe": "computed"
+  },
+  "values": {
+    "cost_excess": 0.024063900000000027,
+    "development_excess": 0.034682099999999993,
+    "dsr": 0.9423093552173656,
+    "independent_holdout": 0,
+    "max_drawdown": 0.09247441,
+    "neighbour_excess_min": 0.001788600000000029,
+    "pbo": 0.05714285714285714,
+    "sharpe": 2.1940272191224537
+  },
+  "blockers": [
+    "historical_availability",
+    "未事先配置采用条件"
+  ],
+  "neighbour_cases": [
+    {
+      "path": [
+        "avoid_days"
+      ],
+      "from": 5,
+      "to": 4,
+      "run_id": "run-beb826f411e044249d4272dbee9d1daa",
+      "return": "0.40776310",
+      "max_drawdown": "0.07558794",
+      "excess": "0.04085590"
+    },
+    {
+      "path": [
+        "avoid_days"
+      ],
+      "from": 5,
+      "to": 6,
+      "run_id": "run-552eb71a11ff4e4cbdee66725a8454d0",
+      "return": "0.41530730",
+      "max_drawdown": "0.08655019",
+      "excess": "0.04840010"
+    },
+    {
+      "path": [
+        "close_fraction"
+      ],
+      "from": 0.25,
+      "to": 0.225,
+      "run_id": "run-bc570759894d42af982fc1082048f00b",
+      "return": "0.41374490",
+      "max_drawdown": "0.08576206",
+      "excess": "0.04683770"
+    },
+    {
+      "path": [
+        "close_fraction"
+      ],
+      "from": 0.25,
+      "to": 0.275,
+      "run_id": "run-856555daeaec4b36855aaad98183cd03",
+      "return": "0.41656250",
+      "max_drawdown": "0.09229056",
+      "excess": "0.04965530"
+    },
+    {
+      "path": [
+        "volume_multiple"
+      ],
+      "from": 1.5,
+      "to": 1.35,
+      "run_id": "run-a5da9ce5a1bd4add87c419516ea067c9",
+      "return": "0.43132760",
+      "max_drawdown": "0.07376450",
+      "excess": "0.06442040"
+    },
+    {
+      "path": [
+        "volume_multiple"
+      ],
+      "from": 1.5,
+      "to": 1.65,
+      "run_id": "run-050edda0791d4756948bf0564c15685a",
+      "return": "0.36869580",
+      "max_drawdown": "0.09226626",
+      "excess": "0.00178860"
+    },
+    {
+      "path": [
+        "volume_window"
+      ],
+      "from": 20,
+      "to": 18,
+      "run_id": "run-665419c5b2d246399cf0ac314dda28ff",
+      "return": "0.38166250",
+      "max_drawdown": "0.09260687",
+      "excess": "0.01475530"
+    },
+    {
+      "path": [
+        "volume_window"
+      ],
+      "from": 20,
+      "to": 22,
+      "run_id": "run-26ea62c9891447368fa75601f6f9d69b",
+      "return": "0.42628370",
+      "max_drawdown": "0.07377357",
+      "excess": "0.05937650"
+    }
+  ],
+  "cost_comparison": [
+    {
+      "ending_cash": "9942.29",
+      "ending_quantity": 14400,
+      "ending_receivable": "0",
+      "final_equity": "136518.29",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.14032472",
+      "net_profit": "36518.29",
+      "net_profit_difference_from_first": "0.00",
+      "return": "0.36518290",
+      "run_id": "run-37cac70936cd468593a4245c412bbc57",
+      "sharpe": {
+        "algorithm": "cscv-dsr-v1",
+        "annualized": 1.78766050972572,
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度",
+        "daily": 0.11261202707964806,
+        "kurtosis": 5.263490809995944,
+        "n": 242,
+        "settings": {
+          "annual_periods": 252,
+          "pbo_metric": "sharpe",
+          "pbo_partitions": 8,
+          "risk_free_annual": 0.0
+        },
+        "skewness": -0.1614798289059304,
+        "status": "computed"
+      },
+      "total_fees": "57.71",
+      "trade_count": 1
+    },
+    {
+      "ending_cash": "7953.68",
+      "ending_quantity": 14900,
+      "ending_receivable": "0",
+      "final_equity": "138924.68",
+      "initial_equity": "100000.00",
+      "max_drawdown": "0.09486430",
+      "net_profit": "38924.68",
+      "net_profit_difference_from_first": "2406.39",
+      "return": "0.38924680",
+      "run_id": "run-06cf93298d8d4fbf8a85c07f80ee36a7",
+      "sharpe": {
+        "algorithm": "cscv-dsr-v1",
+        "annualized": 2.136377612595337,
+        "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度",
+        "daily": 0.13457913974888458,
+        "kurtosis": 5.389987036870454,
+        "n": 242,
+        "settings": {
+          "annual_periods": 252,
+          "pbo_metric": "sharpe",
+          "pbo_partitions": 8,
+          "risk_free_annual": 0.0
+        },
+        "skewness": -0.13847410354946255,
+        "status": "computed"
+      },
+      "total_fees": "818.32",
+      "trade_count": 9
+    }
+  ],
+  "search_history": {
+    "account_executions": 24,
+    "analysis_declarations": [
+      {
+        "kind": "screening",
+        "note": "单一20日均线分组用于淘汰趋势规则并启发缓冲区；没有内部网格搜索。通过映射保留同源码同参数新版账户。",
+        "run_id": "run-78fe7517bbac4402845a77045f6fd739",
+        "trials": [
+          {
+            "account_run_id": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+            "result": {
+              "above_days": 159,
+              "groups": {
+                "above": {
+                  "mean": 0.005441471160864394,
+                  "median": 0.008760951188986343,
+                  "n": 153,
+                  "positive_fraction": 0.6274509803921569
+                },
+                "not_above": {
+                  "mean": 0.01172720673649404,
+                  "median": 0.008894536213468918,
+                  "n": 83,
+                  "positive_fraction": 0.6746987951807228
+                }
+              },
+              "meaning": "单一20日窗口与5日观察期，未搜索参数。信号收盘后，观察下一开盘至5个交易日后开盘的后复权价格变化；无账户、无费用及分红税，不是策略收益。每日窗口重叠，样本不独立；季度只作开发历史诊断。",
+              "params": {
+                "horizon": 5,
+                "signal_start": "2024-01-01",
+                "window": 20
+              },
+              "quarter_groups": {
+                "1": {
+                  "above": {
+                    "mean": -0.0003311810680243627,
+                    "median": 0.0028901734104045396,
+                    "n": 41,
+                    "positive_fraction": 0.5121951219512195
+                  },
+                  "not_above": {
+                    "mean": 0.017031456076172114,
+                    "median": 0.01477104874446078,
+                    "n": 17,
+                    "positive_fraction": 0.7647058823529411
+                  }
+                },
+                "2": {
+                  "above": {
+                    "mean": 0.010242893426810687,
+                    "median": 0.011363636363636465,
+                    "n": 35,
+                    "positive_fraction": 0.6571428571428571
+                  },
+                  "not_above": {
+                    "mean": 0.00416151928756144,
+                    "median": 0.005654711960300096,
+                    "n": 24,
+                    "positive_fraction": 0.5833333333333334
+                  }
+                },
+                "3": {
+                  "above": {
+                    "mean": 0.002849069810736389,
+                    "median": 0.01350289495450785,
+                    "n": 44,
+                    "positive_fraction": 0.6590909090909091
+                  },
+                  "not_above": {
+                    "mean": 0.026755352722508514,
+                    "median": 0.021902426481431703,
+                    "n": 20,
+                    "positive_fraction": 0.7
+                  }
+                },
+                "4": {
+                  "above": {
+                    "mean": 0.010977671811832602,
+                    "median": 0.016847172081829065,
+                    "n": 33,
+                    "positive_fraction": 0.696969696969697
+                  },
+                  "not_above": {
+                    "mean": 0.0022199949310197542,
+                    "median": 0.0068986146095717515,
+                    "n": 22,
+                    "positive_fraction": 0.6818181818181818
+                  }
+                }
+              },
+              "signal_days": 242,
+              "state_changes": 28
+            },
+            "rule": {
+              "name": "ma20_trend",
+              "params": {
+                "horizon": 5,
+                "signal_start": "2024-01-01",
+                "window": 20
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "descriptive",
+        "note": "仅解释两个已有候选实际成交的空仓区间，不筛选新规则。",
+        "run_id": "run-6f710fc9e78a481ca4f207c6f2750b06",
+        "trials": []
+      },
+      {
+        "kind": "screening",
+        "note": "固定3日跌2%后的五日反弹，事前门槛淘汰；原先无账户，E-007现已补齐原源码原参数账户，不删除该尝试。",
+        "run_id": "run-b3a07ffe545b44d5847ec1738e7ab25d",
+        "trials": [
+          {
+            "account_run_id": "run-6304bd3e719c40a4843014b842542160",
+            "result": {
+              "advance_to_account_backtest": false,
+              "all_trigger_events": {
+                "count": 25,
+                "mean": -0.0013616020454278565,
+                "mean_without_largest": -0.005333716483155189,
+                "median": 0.0012531328320801727,
+                "positive_count": 13
+              },
+              "gate_criteria": {
+                "at_least_8_nonoverlap_events": true,
+                "mean_above_unconditional_5day_mean": false,
+                "mean_excluding_best_positive": false,
+                "median_positive": true
+              },
+              "meaning": "只分析一组预先固定参数，无网格搜索。观察触发后次日开盘至5个交易日后开盘的后复权价格变化，不含费用和分红税，不是账户收益。主样本按时间顺序贪心保留相距至少5个交易日的触发，价格观察区间不重叠但仍可能相关；无条件均值来自重叠窗口，仅作描述比较。过滤条件只是是否值得花一次账户回测的门槛，不是显著性检验或alpha证据。实际策略遇重复触发会延长持仓，事件均值不能替代它的回测。",
+              "params": {
+                "drop_days": 3,
+                "drop_threshold": "0.02",
+                "hold_days": 5,
+                "signal_start": "2024-01-01"
+              },
+              "primary_events": [
+                {
+                  "drop_change": -0.024024024024024024,
+                  "entry_date": "2024-01-12",
+                  "exit_date": "2024-01-19",
+                  "forward_open_change": 0.0,
+                  "minimum_close_change": 0.003076923076922977,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-01-11",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.032716927453769556,
+                  "entry_date": "2024-02-19",
+                  "exit_date": "2024-02-26",
+                  "forward_open_change": 0.06370370370370382,
+                  "minimum_close_change": 0.04296296296296287,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-02-08",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.027932960893854747,
+                  "entry_date": "2024-02-27",
+                  "exit_date": "2024-03-05",
+                  "forward_open_change": 0.0057636887608070175,
+                  "minimum_close_change": 0.0014409221902016434,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-02-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.0323943661971831,
+                  "entry_date": "2024-03-13",
+                  "exit_date": "2024-03-20",
+                  "forward_open_change": -0.024745269286754024,
+                  "minimum_close_change": -0.02183406113537123,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-03-12",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.02040816326530612,
+                  "entry_date": "2024-03-20",
+                  "exit_date": "2024-03-27",
+                  "forward_open_change": 0.0343283582089553,
+                  "minimum_close_change": 0.005970149253731405,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-03-19",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.025991792065663474,
+                  "entry_date": "2024-04-29",
+                  "exit_date": "2024-05-09",
+                  "forward_open_change": 0.005633802816901401,
+                  "minimum_close_change": -0.004225352112676051,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-04-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.021108179419525065,
+                  "entry_date": "2024-07-29",
+                  "exit_date": "2024-08-05",
+                  "forward_open_change": 0.006720430107526987,
+                  "minimum_close_change": 0.0,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-07-26",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.04004854368932039,
+                  "entry_date": "2024-08-30",
+                  "exit_date": "2024-09-06",
+                  "forward_open_change": -0.08640406607369766,
+                  "minimum_close_change": -0.08513341804320207,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-08-29",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.0374331550802139,
+                  "entry_date": "2024-09-06",
+                  "exit_date": "2024-09-13",
+                  "forward_open_change": -0.018080667593880384,
+                  "minimum_close_change": -0.013908205841446364,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-09-05",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.024657534246575342,
+                  "entry_date": "2024-09-18",
+                  "exit_date": "2024-09-25",
+                  "forward_open_change": 0.09396914446002813,
+                  "minimum_close_change": 0.007012622720897754,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-09-13",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.031578947368421054,
+                  "entry_date": "2024-10-18",
+                  "exit_date": "2024-10-25",
+                  "forward_open_change": -0.014527845036319542,
+                  "minimum_close_change": -0.014527845036319542,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-10-17",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.02342786683107275,
+                  "entry_date": "2024-10-31",
+                  "exit_date": "2024-11-07",
+                  "forward_open_change": 0.0012531328320801727,
+                  "minimum_close_change": -0.006265664160401085,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-10-30",
+                  "trigger": true
+                },
+                {
+                  "drop_change": -0.028465346534653466,
+                  "entry_date": "2024-11-13",
+                  "exit_date": "2024-11-20",
+                  "forward_open_change": 0.012755102040816535,
+                  "minimum_close_change": 0.003826530612244916,
+                  "primary_nonoverlap": true,
+                  "signal_date": "2024-11-12",
+                  "trigger": true
+                }
+              ],
+              "primary_nonoverlap_events": {
+                "count": 13,
+                "mean": 0.006182270380012904,
+                "mean_without_largest": -0.001133302459988365,
+                "median": 0.005633802816901401,
+                "positive_count": 8
+              },
+              "quarter_primary": {
+                "1": {
+                  "count": 5,
+                  "mean": 0.015810096277342423,
+                  "mean_without_largest": 0.0038366944207520737,
+                  "median": 0.0057636887608070175,
+                  "positive_count": 3
+                },
+                "2": {
+                  "count": 1,
+                  "mean": 0.005633802816901401,
+                  "mean_without_largest": null,
+                  "median": 0.005633802816901401,
+                  "positive_count": 1
+                },
+                "3": {
+                  "count": 4,
+                  "mean": -0.0009487897750057317,
+                  "mean_without_largest": -0.032588101186683684,
+                  "median": -0.005680118743176699,
+                  "positive_count": 2
+                },
+                "4": {
+                  "count": 3,
+                  "mean": -0.0001732033878076115,
+                  "mean_without_largest": -0.006637356102119685,
+                  "median": 0.0012531328320801727,
+                  "positive_count": 2
+                }
+              },
+              "unconditional": {
+                "count": 236,
+                "mean": 0.0076521324014460065,
+                "mean_without_largest": 0.007118858470789035,
+                "median": 0.00882774370122763,
+                "positive_count": 152
+              },
+              "year_end_triggers_without_full_horizon": 0
+            },
+            "rule": {
+              "name": "three_day_drop_rebound",
+              "params": {
+                "drop_days": 3,
+                "drop_threshold": "0.02",
+                "hold_days": 5,
+                "signal_start": "2024-01-01"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "descriptive",
+        "note": "同一固定量价候选的解释性分析，分析和回测事先同时确定，没有按分析结果调整或挑选规则。",
+        "run_id": "run-5e8056458c3049eda5b92d29f1e4a1d5",
+        "trials": []
+      }
+    ],
+    "boundary": "自动汇总本A全部研究回测；外部搜索及分析内部筛选依赖明确披露，不能自动证明完整",
+    "declared_analysis_rules": 2,
+    "distinct_trials": 6,
+    "external": [],
+    "external_refs": [],
+    "failed_attempts": [],
+    "issues": [],
+    "replacements": {
+      "run-072019ed57124cdebbeeb183f906a4ef": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-20e87a537ee847b48bf42457edca8f67": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-27063d516e864f3f80c031f898b0711d": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "run-273de89b1b3548c8b14ef99ae94ff184": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-2abdab0b67504e12a76979a76c127bb7": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-346edb43f12842688f2d0f7d8a1d9146": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "run-3b799279411a4261866ae8c655910652": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-3ba1f977078c48829a987b078e314bd5": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-4083e6d72a4141e7a1f9aba2e80e8198": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-417a076e572d4696ab9d0e45df1b1eef": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-42fe697028b740b391a602b5dc03e743": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "run-5c443912a621450fb283da77e71acda7": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-826a96fea08b427aa0e33474ed31af9e": "run-d22d4da254dc4159a5473c988146945d",
+      "run-8d60d826e8cd4103a30a688445f92864": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-d15c646e773141d3a45059a88ff29df2": "run-d22d4da254dc4159a5473c988146945d",
+      "run-d2cab10328ed4f1c849e4e361e075e8e": "run-888cef3c9cfa420ab0fd683934143560",
+      "run-d9e6ed5512824b65ad8f3201dbd73b86": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+      "run-e9743d5021f94bf693c3a5c9e6a3c1be": "run-6c00050868ff4ce9b974f86a59c8a2d7"
+    },
+    "selected_index": 5,
+    "status": "complete",
+    "trials": [
+      {
+        "representative_run_id": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+        "run_ids": [
+          "run-6c00050868ff4ce9b974f86a59c8a2d7"
+        ]
+      },
+      {
+        "representative_run_id": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+        "run_ids": [
+          "run-3419c5bfb5434ba2a9f14e9cf17cd8c3"
+        ]
+      },
+      {
+        "representative_run_id": "run-d22d4da254dc4159a5473c988146945d",
+        "run_ids": [
+          "run-d22d4da254dc4159a5473c988146945d"
+        ]
+      },
+      {
+        "representative_run_id": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+        "run_ids": [
+          "run-2cc9f0c3f4c04a21bcb0280c8ca5c309"
+        ]
+      },
+      {
+        "representative_run_id": "run-6304bd3e719c40a4843014b842542160",
+        "run_ids": [
+          "run-6304bd3e719c40a4843014b842542160"
+        ]
+      },
+      {
+        "representative_run_id": "run-888cef3c9cfa420ab0fd683934143560",
+        "run_ids": [
+          "run-888cef3c9cfa420ab0fd683934143560"
+        ]
+      }
+    ]
+  },
+  "pbo": {
+    "algorithm": "cscv-dsr-v1",
+    "meaning": "此批开发方案的选择风险估计，不是最终策略未来亏损概率",
+    "observations": 242,
+    "settings": {
+      "annual_periods": 252,
+      "pbo_metric": "sharpe",
+      "pbo_partitions": 8,
+      "risk_free_annual": 0.0
+    },
+    "splits": [
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.14285714285714285
+        ],
+        "train_blocks": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "underperform_fraction": 1.0,
+        "winners": [
+          4
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          2,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.14285714285714285
+        ],
+        "train_blocks": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "underperform_fraction": 1.0,
+        "winners": [
+          4
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          1,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          1,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          2,
+          3,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          2,
+          3,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          2,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          3,
+          4,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          0,
+          4,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          0,
+          4,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          2,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          2,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          3,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          3,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          1,
+          4,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5,
+          0.5
+        ],
+        "train_blocks": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "underperform_fraction": 1.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "train_blocks": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5,
+          0.5
+        ],
+        "train_blocks": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "underperform_fraction": 1.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.5714285714285714
+        ],
+        "train_blocks": [
+          3,
+          4,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          0
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      },
+      {
+        "oos_relative_ranks": [
+          0.7857142857142857,
+          0.7857142857142857
+        ],
+        "train_blocks": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "underperform_fraction": 0.0,
+        "winners": [
+          3,
+          5
+        ]
+      }
+    ],
+    "status": "computed",
+    "tie_policy": "训练并列者均分权重，验证并列取平均秩；相对秩不大于 0.5 计入原论文 λ≤0",
+    "value": 0.05714285714285714
+  },
+  "dsr": {
+    "algorithm": "cscv-dsr-v1",
+    "benchmark_daily_sharpe": 0.03473161316379119,
+    "effective_trials": 2.510391769047281,
+    "limitations": "独立有效次数是近似；小N极值近似偏差、时间相关和未记录尝试不被消除；不是盈利概率",
+    "mean_correlation": 0.6979216461905439,
+    "method": "附录3平均相关近似 N=ρ+(1-ρ)M，ρ限制在[0,1]；单期夏普方差及原始峰度",
+    "raw_trials": 6,
+    "selected_sharpe": {
+      "algorithm": "cscv-dsr-v1",
+      "annualized": 2.1940272191224537,
+      "assumption": "日净收益，样本标准差；年化假设无序列相关；峰度非超额峰度",
+      "daily": 0.1382107236072531,
+      "kurtosis": 5.400320859465297,
+      "n": 242,
+      "settings": {
+        "annual_periods": 252,
+        "pbo_metric": "sharpe",
+        "pbo_partitions": 8,
+        "risk_free_annual": 0.0
+      },
+      "skewness": -0.14475778422442756,
+      "status": "computed"
+    },
+    "settings": {
+      "annual_periods": 252,
+      "pbo_metric": "sharpe",
+      "pbo_partitions": 8,
+      "risk_free_annual": 0.0
+    },
+    "status": "computed",
+    "trial_sharpe_variance": 0.0023543540313171103,
+    "value": 0.9423093552173656
+  },
+  "return_request": "E-010-pressure-defer-v1",
+  "return_result": {
+    "action": "defer",
+    "holdout_independence_restored": false,
+    "reason": "完整检查报告已生成。当前保留为值得后续验证的开发候选，暂缓采用：历史可得性仍为事后假设、未事先配置采用条件，且无独立预留期、季度滚动只1/3领先。不按检查结果临时设合格线或更改已见数据标签，不根据附近参数择优修改规则。后续需核定更长历史范围及数据可得性证据，再确定后续研究与采用要求。",
+    "request_id": "E-010-pressure-defer-v1",
+    "review_id": "E-010-pressure-submit-v1",
+    "status": "returned",
+    "use_opened_period": false
+  },
+  "formal_adoption_conditions": [],
+  "freeze_authorized": false,
+  "frozen": false,
+  "policy_boundary": "没有事前条件不宣布策略通过；所有无阈值统计保持computed。历史可得性不足不改成零或verified。"
+}

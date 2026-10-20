@@ -1,0 +1,98 @@
+{
+  "platform_sha256": "d0058d07dbaf3b041ed468f8b608978820c532c86d12574a5291b652f8832fe3",
+  "old_to_new": {
+    "run-2abdab0b67504e12a76979a76c127bb7": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+    "run-d9e6ed5512824b65ad8f3201dbd73b86": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+    "run-d15c646e773141d3a45059a88ff29df2": "run-d22d4da254dc4159a5473c988146945d",
+    "run-826a96fea08b427aa0e33474ed31af9e": "run-d22d4da254dc4159a5473c988146945d",
+    "run-27063d516e864f3f80c031f898b0711d": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+    "run-346edb43f12842688f2d0f7d8a1d9146": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309"
+  },
+  "runs": {
+    "baseline": {
+      "run_id": "run-6c00050868ff4ce9b974f86a59c8a2d7",
+      "old_run_id": "run-2abdab0b67504e12a76979a76c127bb7",
+      "metrics": {
+        "ending_cash": "10114.72",
+        "ending_quantity": 14400,
+        "ending_receivable": "0",
+        "final_equity": "136690.72",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.14013931",
+        "net_profit": "36690.72",
+        "return": "0.36690720",
+        "total_fees": "29.28",
+        "trade_count": 1
+      },
+      "same_account_result_as_old": true
+    },
+    "ma20": {
+      "run_id": "run-3419c5bfb5434ba2a9f14e9cf17cd8c3",
+      "old_run_id": "run-d9e6ed5512824b65ad8f3201dbd73b86",
+      "metrics": {
+        "ending_cash": "5549.80",
+        "ending_quantity": 12100,
+        "ending_receivable": "0",
+        "final_equity": "111908.80",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12346470",
+        "net_profit": "11908.80",
+        "return": "0.11908800",
+        "total_fees": "1529.20",
+        "trade_count": 29
+      },
+      "same_account_result_as_old": true
+    },
+    "band": {
+      "run_id": "run-d22d4da254dc4159a5473c988146945d",
+      "old_run_id": "run-d15c646e773141d3a45059a88ff29df2",
+      "metrics": {
+        "ending_cash": "6112.93",
+        "ending_quantity": 12900,
+        "ending_receivable": "0",
+        "final_equity": "119503.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.12021021",
+        "net_profit": "19503.93",
+        "return": "0.19503930",
+        "total_fees": "579.07",
+        "trade_count": 11
+      },
+      "same_account_result_as_old": true
+    },
+    "pressure_string": {
+      "run_id": "run-2cc9f0c3f4c04a21bcb0280c8ca5c309",
+      "old_run_id": "run-27063d516e864f3f80c031f898b0711d",
+      "metrics": {
+        "ending_cash": "7429.93",
+        "ending_quantity": 15100,
+        "ending_receivable": "0",
+        "final_equity": "140158.93",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.09247441",
+        "net_profit": "40158.93",
+        "return": "0.40158930",
+        "total_fees": "527.07",
+        "trade_count": 9
+      },
+      "same_account_result_as_old": true
+    },
+    "rebound": {
+      "run_id": "run-6304bd3e719c40a4843014b842542160",
+      "metrics": {
+        "ending_cash": "103261.22",
+        "ending_quantity": 0,
+        "ending_receivable": "0",
+        "final_equity": "103261.22",
+        "initial_equity": "100000.00",
+        "max_drawdown": "0.10545416",
+        "net_profit": "3261.22",
+        "return": "0.03261220",
+        "total_fees": "998.78",
+        "trade_count": 18
+      },
+      "origin_analysis": "run-b3a07ffe545b44d5847ec1738e7ab25d"
+    }
+  },
+  "reason": "同A同策略参数种子在当前平台统一口径，不改旧记录"
+}

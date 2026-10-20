@@ -1,0 +1,172 @@
+{
+  "status": "proposal_only_not_executed",
+  "task_id": "A-9008",
+  "scope_pending_user_confirmation": {
+    "symbol": "601939.SH",
+    "frequency": "1d",
+    "price_type": "hfq",
+    "history_start": "2021-01-01",
+    "start": "2021-02-01",
+    "end": "2025-12-31"
+  },
+  "requests": [
+    {
+      "api_name": "daily",
+      "params": {
+        "ts_code": "601939.SH",
+        "start_date": "20210101",
+        "end_date": "20251231"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol",
+        "amount"
+      ]
+    },
+    {
+      "api_name": "adj_factor",
+      "params": {
+        "ts_code": "601939.SH",
+        "start_date": "20210101",
+        "end_date": "20251231"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "adj_factor"
+      ]
+    },
+    {
+      "api_name": "trade_cal",
+      "params": {
+        "exchange": "SSE",
+        "start_date": "20210101",
+        "end_date": "20251231"
+      },
+      "fields": [
+        "exchange",
+        "cal_date",
+        "is_open"
+      ]
+    },
+    {
+      "api_name": "dividend",
+      "params": {
+        "ts_code": "601939.SH"
+      },
+      "fields": [
+        "ts_code",
+        "end_date",
+        "div_proc",
+        "stk_div",
+        "stk_bo_rate",
+        "stk_co_rate",
+        "cash_div_tax",
+        "record_date",
+        "ex_date",
+        "pay_date",
+        "imp_ann_date"
+      ]
+    },
+    {
+      "api_name": "stk_limit",
+      "params": {
+        "ts_code": "601939.SH",
+        "start_date": "20210101",
+        "end_date": "20251231"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "up_limit",
+        "down_limit"
+      ]
+    },
+    {
+      "api_name": "suspend_d",
+      "params": {
+        "ts_code": "601939.SH",
+        "start_date": "20210101",
+        "end_date": "20251231"
+      },
+      "fields": [
+        "ts_code",
+        "trade_date",
+        "suspend_timing",
+        "suspend_type"
+      ]
+    }
+  ],
+  "walk_forward_request_template": {
+    "request_id": "A-9008-walk-pressure-v1",
+    "experiment_id": "E-002",
+    "source": "from decimal import Decimal\nfrom statistics import median\n\ndef sell_pressure(history, i, params):\n    window = params[\"volume_window\"]\n    if i < max(window, 1):\n        return False\n    today = history[i]\n    previous = history[i-1]\n    close = Decimal(today[\"close\"])\n    high = Decimal(today[\"high\"])\n    low = Decimal(today[\"low\"])\n    spread = high-low\n    typical_volume = median(Decimal(r[\"volume\"]) for r in history[i-window:i])\n    if spread <= 0 or typical_volume <= 0:\n        return False\n    return (close < Decimal(previous[\"close\"])\n            and Decimal(today[\"volume\"]) >= Decimal(str(params[\"volume_multiple\"]))*typical_volume\n            and (close-low)/spread <= Decimal(str(params[\"close_fraction\"])))\n\ndef decide(history, holding, params):\n    start = max(params[\"volume_window\"], len(history)-params[\"avoid_days\"])\n    for i in range(start, len(history)):\n        if sell_pressure(history, i, params):\n            return {\"target\": 0, \"reason\": \"近5个信号日出现下跌、放量且收在当日底部四分之一，暂时避让卖压；再次触发重新计时\"}\n    return {\"target\": 1, \"reason\": \"近期无放量低收的下跌信号，维持默认持有；避让窗口结束则恢复买入\"}\n",
+    "params_grid": [
+      {
+        "volume_window": 20,
+        "volume_multiple": 1.5,
+        "close_fraction": 0.25,
+        "avoid_days": 3
+      },
+      {
+        "volume_window": 20,
+        "volume_multiple": 1.5,
+        "close_fraction": 0.25,
+        "avoid_days": 5
+      },
+      {
+        "volume_window": 20,
+        "volume_multiple": 1.5,
+        "close_fraction": 0.25,
+        "avoid_days": 10
+      }
+    ],
+    "start": "2021-02-01",
+    "end": "2025-03-31",
+    "train_months": 24,
+    "test_months": 6,
+    "step_months": 6,
+    "expanding": false,
+    "selection_metric": "return",
+    "seed": 0
+  },
+  "date_windows_before_actual_calendar_mapping": [
+    {
+      "training_start": "2021-02-01",
+      "training_end_exclusive": "2023-02-01",
+      "test_start": "2023-02-01",
+      "test_end_exclusive": "2023-08-01"
+    },
+    {
+      "training_start": "2021-08-01",
+      "training_end_exclusive": "2023-08-01",
+      "test_start": "2023-08-01",
+      "test_end_exclusive": "2024-02-01"
+    },
+    {
+      "training_start": "2022-02-01",
+      "training_end_exclusive": "2024-02-01",
+      "test_start": "2024-02-01",
+      "test_end_exclusive": "2024-08-01"
+    },
+    {
+      "training_start": "2022-08-01",
+      "training_end_exclusive": "2024-08-01",
+      "test_start": "2024-08-01",
+      "test_end_exclusive": "2025-02-01"
+    }
+  ],
+  "expected_internal_backtests": {
+    "candidate_grid": 16,
+    "same_window_buy_hold": 8,
+    "total_walk_forward": 24
+  },
+  "platform_owned_parameter_plan_status": "planned",
+  "platform_owned_parameter_case_count": 8,
+  "boundary": "只有查询纯日期/请求规划，不取行情、不建任务、不提交滚动；实际检查清单仍由平台生成，此处只确认数值参数可被平台识别。"
+}

@@ -1,0 +1,91 @@
+{
+  "scope": {
+    "symbol": "601939.SH",
+    "frequency": "1d",
+    "price_type": "hfq",
+    "history_start": "2021-01-01",
+    "start": "2021-02-01",
+    "end": "2025-12-31"
+  },
+  "data_version": "PENDING_APPROVED_DATA_PREPARATION",
+  "rules": {
+    "commission": "0.0003",
+    "dividend_tax": "0.20",
+    "initial_cash": "100000",
+    "invest_fraction": "0.95",
+    "lot_size": 100,
+    "minimum_fee": "5",
+    "model": "next_open_v1",
+    "price_tick": "0.01",
+    "sell_tax": "0.0005",
+    "slippage": "0.001",
+    "transfer_fee": "0.00001"
+  },
+  "budget": {
+    "analyses": 8,
+    "backtests": 80,
+    "checks": 1,
+    "total_seconds": 12000
+  },
+  "limits": {
+    "seconds": 180,
+    "memory_mb": 256,
+    "output_bytes": 2097152
+  },
+  "allowed_operations": [
+    "inspect_data",
+    "run_analysis",
+    "run_backtest",
+    "compare_runs",
+    "read_run",
+    "walk_forward",
+    "submit_review",
+    "select_candidate",
+    "read_review",
+    "return_review",
+    "load_release"
+  ],
+  "execution_mode": "process",
+  "prior_data_use": "unknown",
+  "statistics": {
+    "annual_periods": 252,
+    "risk_free_annual": 0,
+    "pbo_partitions": 8,
+    "pbo_metric": "sharpe"
+  },
+  "review_policy": {
+    "freeze_authorized": false,
+    "conditions": [
+      {
+        "metric": "development_excess",
+        "op": ">=",
+        "value": 0.02
+      },
+      {
+        "metric": "max_drawdown",
+        "op": "<=",
+        "value": 0.2
+      },
+      {
+        "metric": "cost_excess",
+        "op": ">=",
+        "value": 0.0
+      },
+      {
+        "metric": "neighbour_excess_min",
+        "op": ">=",
+        "value": 0.0
+      },
+      {
+        "metric": "holdout_excess",
+        "op": ">=",
+        "value": 0.0
+      }
+    ],
+    "cost_stress": {
+      "commission_multiplier": 2,
+      "slippage_add": 0.001
+    }
+  },
+  "purpose": "建设银行策略第三阶段研究建议稿：以A-9007放量低收避让规则为起点，在平台研究范围内验证跨年份证据，完整披露旧尝试，使用滚动前推及平台送审流程。达到值得送审的证据后送审；未获授权不冻结或交易。所有范围、预算和采用条件待用户确认后才建立新A，不降低条件迎合结果。"
+}

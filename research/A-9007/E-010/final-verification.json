@@ -1,0 +1,36 @@
+{
+  "all_41_runs_verified": true,
+  "all_workflows_completed": true,
+  "used": {
+    "backtests": 37,
+    "analyses": 4,
+    "checks": 0,
+    "seconds": 493.070223
+  },
+  "quota_policy": {
+    "mode": "unlimited",
+    "legacy_budget_ignored": true
+  },
+  "remaining": {
+    "backtests": null,
+    "analyses": null,
+    "checks": null,
+    "seconds": null
+  },
+  "stage3_extension_sha256": "5667e070e3ae21c3136fdc1c843a35c048119928545df0f1e2cb8d3bc467dfb5",
+  "original_config_hash_preserved": true,
+  "data_version": "f8e6e366513ff8463285489a87f46b7f5270403d3f1a0e0798622f3df1725b70",
+  "scope": {
+    "end": "2024-12-31",
+    "frequency": "1d",
+    "history_start": "2023-12-01",
+    "price_type": "hfq",
+    "start": "2024-01-01",
+    "symbol": "601939.SH"
+  },
+  "release_count": 0,
+  "holdout_open_count": 0,
+  "candidate_submitted_and_automatic_review_completed": true,
+  "decision": "defer",
+  "reason": "待补历史可得性及明确后续采用要求；2024分段表现不稳定，需要更长历史范围才能继续提高证据质量"
+}
