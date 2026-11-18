@@ -10,8 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    parser = argparse.ArgumentParser(description="量化研究平台：研究、评审与冻结（不接交易账户）")
+    parser = argparse.ArgumentParser(description="量化研究、评审与模拟执行")
     sub = parser.add_subparsers(dest="command",required=True)
+    paper = sub.add_parser("paper-plan", help="冻结策略读取 C++ 模拟账户，为开盘执行服务生成交易意图")
+    paper.add_argument("task")
+    paper.add_argument("--calendar-receipt", help="可选的独立 trade_cal 回执，默认向 Tushare 查询")
+    for key in ("release", "data-version", "input", "socket", "broker-config", "output"):
+        paper.add_argument("--"+key, required=True)
     dev = sub.add_parser("developer",help="人用开发入口：导入数据、创建任务、运行工程测试")
     devsub = dev.add_subparsers(dest="action",required=True)
     devsub.add_parser("import-example")
@@ -43,7 +48,10 @@ def main():
     args = parser.parse_args()
     try:
         p = Platform(ROOT)
-        if args.command == "developer":
+        if args.command == "paper-plan":
+            from core.paper import plan
+            value = plan(ROOT, args)
+        elif args.command == "developer":
             if args.action == "import-example":
                 from core.import_tushare import import_fixed
                 value = {"data_version":import_fixed(ROOT)}

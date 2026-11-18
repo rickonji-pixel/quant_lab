@@ -494,11 +494,14 @@ class ReviewService:
             checks["future_data"] = diagnostics.unavailable("研究区间内没有足够的非分红登记日行情做未来扰动检查")
         else:
             modified = deepcopy(bundle)
-            for bar in modified["bars"]:
+            price_rows = list(modified["bars"])
+            for key in ("execution_minutes", "execution_window_minutes"):
+                price_rows.extend(modified.get(key, {}).get("bars", []))
+            for bar in price_rows:
                 if bar["date"] in changed_days:
                     for key in ("open", "high", "low", "close", "up_limit", "down_limit"):
                         if key in bar:
-                            bar[key] = str(number(bar[key])*number("1.1"))
+                            bar[key] = str(number(bar[key])+number(rules["price_tick"])) if number(bar[key]) else bar[key]
             modified["metadata"]["source"] += "; engineering future perturbation, not market data"
             altered = data.save_version(self.root, modified)
             changed = self.compute("future_perturbation", source, inp["params"], experiment, scope, rules, version=altered, seed=inp["seed"], parameter_spec=inp.get("parameter_spec"))

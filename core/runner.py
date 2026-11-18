@@ -8,7 +8,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from core.common import atomic_json, digest, immutable_text, read_json, require
 from core.sandbox import Worker
-from core import backtest
+from core.daily_policy import DailyStrategy
+from core import cpp_backtest
 from core import data
 from core import fixtures
 from core.records import save_outcome
@@ -25,6 +26,13 @@ def compute(run_dir, deadline=None):
 
     @contextmanager
     def logged_worker(mode):
+        if mode == "strategy" and cfg["rules"]["model"] == "opening_window_v4":
+            worker = DailyStrategy(source, limits, scratch, cfg["seed"], cfg["execution_mode"])
+            try:
+                yield worker
+            finally:
+                logs.append(worker.stderr.decode(errors="replace"))
+            return
         with Worker(source, mode, limits, scratch, cfg["seed"], cfg["execution_mode"]) as worker:
             try:
                 yield worker
@@ -67,10 +75,10 @@ def compute(run_dir, deadline=None):
             # Platform fixture is mandatory before any real-data account run.
             if bundle["metadata"]["kind"] == "real":
                 with logged_worker("strategy") as w:
-                    check = backtest.run(fixtures.bundle(), fixtures.scope(), fixtures.rules(), w.decide, cfg["params"])
+                    check = cpp_backtest.run(fixtures.bundle(), fixtures.scope(), fixtures.rules(), w, cfg["params"], run_dir, int(limits["seconds"])+1)
                     require(check["daily"], "手工数据接口检查失败")
             with logged_worker("strategy") as w:
-                result = backtest.run(bundle, cfg["scope"], cfg["rules"], w.decide, cfg["params"])
+                result = cpp_backtest.run(bundle, cfg["scope"], cfg["rules"], w, cfg["params"], run_dir, int(limits["seconds"])+1)
                 result["preflight"] = "platform_fixture_completed" if bundle["metadata"]["kind"] == "real" else "synthetic_account_check"
         save_outcome(run_dir, cfg, bundle, {"status": "completed", "result": result, "logs": logs})
     except BaseException:

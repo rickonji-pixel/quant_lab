@@ -279,6 +279,10 @@ class StageThreeTests(unittest.TestCase):
         w = out["windows"][0]
         self.assertLess(w["information_cutoff"], w["test"]["start"])
         self.assertEqual(len(w["train_run_ids"]), 2)
+        state = self.p.state(self.task)
+        legs = [self.p.read_run(state, key) for key in [*w["train_run_ids"], w["test_run_id"]]]
+        self.assertTrue(all(run["outcome"]["result"]["backtest_engine"]["name"] == "cpp_backtest" for run in legs))
+        self.assertEqual(len({run["input"]["backtest_engine"]["sha256"] for run in legs}), 1)
         self.assertEqual(self.p.dispatch(self.task, "read_run")["used"]["checks"], 3)
         self.assertIn("不拼接", out["account"])
         self.assertNotIn("total_return", out)
@@ -359,6 +363,11 @@ class StageThreeTests(unittest.TestCase):
         held = [self.p.read_run(state, r["run_id"]) for r in state["runs"]
                 if self.p.read_run(state, r["run_id"])["input"].get("context", {}).get("phase") == "holdout"]
         self.assertEqual(len(held), 2)
+        native = a["input"]["backtest_engine"]
+        self.assertEqual(native["name"], "cpp_backtest")
+        for run in held:
+            self.assertEqual(run["input"]["backtest_engine"], native)
+            self.assertEqual(run["outcome"]["result"]["backtest_engine"], native)
         self.assertTrue(all(x["input"]["source_sha256"] == a["input"]["source_sha256"] for x in held))
         with self.assertRaisesRegex(LabError, "read_review"):
             self.p.dispatch(self.task, "read_run", run_id=held[0]["record"]["run_id"])

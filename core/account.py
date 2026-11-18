@@ -4,8 +4,28 @@ from core.common import LabError, money, number, require
 
 
 def validate_rules(r):
-    require(set(r) == {"initial_cash", "lot_size", "commission", "minimum_fee", "sell_tax", "transfer_fee", "slippage", "invest_fraction", "dividend_tax", "price_tick", "model"}, "交易假设字段不完整或有未支持字段")
-    require(r["model"] == "next_open_v1", "不支持的成交模型")
+    fields = {"initial_cash", "lot_size", "commission", "minimum_fee", "sell_tax", "transfer_fee", "slippage", "invest_fraction", "dividend_tax", "price_tick", "model"}
+    require(r.get("model") in ("next_open_v1", "opening_limit_v2", "opening_book_v3", "opening_window_v4"), "不支持的成交模型")
+    if r["model"] == "opening_limit_v2":
+        fields.add("opening_offset_ticks")
+        offset = r.get("opening_offset_ticks")
+        require(type(offset) is int and 0 <= offset < (1 << 63), "开盘限价档数必须为非负整数")
+    if r["model"] == "opening_book_v3":
+        fields.update({"max_chase", "minute_participation", "retry_seconds", "execution_seconds"})
+        require(0 <= number(r.get("max_chase")) < 1, "追价上限必须在[0,1)内")
+        require(0 < number(r.get("minute_participation")) <= 1, "分钟成交量参与率必须在(0,1]内")
+        require(type(r.get("retry_seconds")) is int and 0 < r["retry_seconds"] <= 60, "重报间隔错误")
+        require(r.get("execution_seconds") == 60, "分钟回测只支持首分钟执行窗口")
+    if r["model"] == "opening_window_v4":
+        fields.update({"max_chase", "minute_participation", "execution_seconds",
+                       "crossing_volume_fraction", "submission_delay_minutes"})
+        require(0 <= number(r.get("max_chase")) < 1, "价格上限比例非法")
+        require(0 < number(r.get("minute_participation")) <= 1, "分钟参与率非法")
+        require(0 <= number(r.get("crossing_volume_fraction")) <= 1, "跨限价分钟容量折扣非法")
+        require(type(r.get("submission_delay_minutes")) is int and 1 <= r["submission_delay_minutes"] < 30,
+                "分钟估算至少跳过下单所在的首分钟")
+        require(r.get("execution_seconds") == 1800, "半小时模型固定9:30—10:00")
+    require(set(r) == fields, "交易假设字段不完整或有未支持字段")
     require(number(r["initial_cash"]) > 0, "初始现金必须为正")
     require(type(r["lot_size"]) is int and r["lot_size"] > 0, "交易单位必须为正整数")
     for k in ("commission", "sell_tax", "transfer_fee", "slippage", "dividend_tax"):
@@ -49,14 +69,19 @@ class Account:
         require(self.initial + sum(number(x["cash_delta"]) for x in self.ledger) == self.cash, "资金流水不平")
         require(sum(x["quantity_delta"] for x in self.ledger) == self.quantity, "持仓流水不平")
 
-    def fill(self, fill_id, day, side, quantity, price):
+    def fill(self, fill_id, day, side, quantity, price, *, amount=None):
         require(type(quantity) is int and quantity > 0, "成交数量必须为正整数")
         require(side in ("buy", "sell") and number(price) > 0, "成交方向或价格错误")
         item = {"id": fill_id, "date": day, "side": side, "quantity": quantity, "price": str(number(price))}
+        if amount is not None:
+            amount = money(amount)
+            require(amount > 0 and 0 <= amount - quantity * number(price) < quantity * Decimal("0.0001"),
+                    "累计金额与舍入后的成交均价不符")
+            item["amount_override"] = str(amount)
         if fill_id in self._ids:
             require(self._ids[fill_id] == item, "同成交编号内容冲突")
             return False
-        notional = money(quantity * number(price))
+        notional = money(quantity * number(price)) if amount is None else amount
         fee = fees(notional, side, self.rules)
         if side == "buy":
             require(quantity % self.rules["lot_size"] == 0, "买入数量不满足交易单位")
@@ -76,12 +101,30 @@ class Account:
 
     def order_quantity(self, raw_close):
         price = quote_price("buy", raw_close, self.rules)
+        if self.rules["model"] == "opening_limit_v2":
+            # 昨日估量也留出报价余量；仍不能预知明日跳空，执行日不足则明确拒单。
+            from core.opening_limit import get_opening_limit
+            price = max(price, get_opening_limit("buy", raw_close, self.rules))
         budget = self.cash * number(self.rules["invest_fraction"])
         lot = self.rules["lot_size"]
         q = int(budget / (price * lot)) * lot
         while q > 0 and money(q*price) + fees(money(q*price), "buy", self.rules) > budget:
             q -= lot
         return q
+
+    def quantity_at_limit(self, limit):
+        """按最坏成交价格和一次委托费用预算；二分求最大可支付整手数。"""
+        price, budget, lot = number(limit), self.cash * number(self.rules["invest_fraction"]), self.rules["lot_size"]
+        require(price > 0, "委托限价必须为正")
+        left, right = 0, int(budget / price / lot)
+        while left < right:
+            mid = (left + right + 1) // 2
+            amount = money(mid * lot * price)
+            if amount + fees(amount, "buy", self.rules) <= budget:
+                left = mid
+            else:
+                right = mid - 1
+        return left * lot
 
     def record_eligibility(self, event):
         key = event["id"]
@@ -138,6 +181,11 @@ def reconcile(rules, daily, ledger, fills):
                 q, side = fill["quantity"], fill["side"]
                 require(type(q) is int and q > 0 and side in ("buy", "sell"), "成交内容错误")
                 notional = money(q * number(fill["price"]))
+                if "amount_override" in fill:
+                    notional = number(fill["amount_override"])
+                    require(notional == money(notional) and notional > 0
+                            and 0 <= notional - q * number(fill["price"]) < q * Decimal("0.0001"),
+                            "累计金额与成交均价不一致")
                 fee = fees(notional, side, rules)
                 require(number(fill["notional"]) == notional and number(fill["fee"]) == fee, "成交金额或费用不符")
                 require(delta == (-notional-fee if side == "buy" else notional-fee)

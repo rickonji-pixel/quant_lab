@@ -1,8 +1,8 @@
-# 量化研究平台：研究、评审与冻结
+# 量化研究、回测与模拟交易平台
 
-独立仓库：[quant_lab](https://e.coding.net/xverse-git/rickon-self/quant_lab.git)。本地目录为 `/Users/rickon/src/learn/quant_lab`；源码、配置、设计、示例数据与运行材料都在本项目内，不依赖老仓库启动。历史运行和验收材料里的旧绝对路径保留原样，它们表示当时的来源位置。
+quant_lab 管理行情、Python 策略、实验和评审。配套的 quant_trade 提供 C++ 回测程序和常驻交易服务。两个仓库放在同一父目录下。[quant_lab 仓库](https://e.coding.net/xverse-git/rickon-self/quant_lab.git)
 
-按 [更新后的设计文档](docs/从零重做量化系统设计.md) 实现，核心代码统一放在 `core/`。当前提供数据、账户、唯一的历史回测、基础研究入口，以及第三阶段的日期划分、送审、选择、检查、退回、冻结加载和滚动检验。送审后的检测完全由平台决定：一个候选直接自动检查，多个候选由 AI 根据比较结果选一个后自动检查，满足条件且已有授权时自动冻结。完整请求格式和工程示例见 [第三阶段使用说明](docs/第三阶段使用说明.md)。本地模拟盘和券商模拟接口仍留到后续阶段。
+从 quant_lab 提交策略。研究回测与独立测验都由 C++ 推进交易日、模拟成交和记账。模拟盘复用冻结的 Python 策略，常驻 C++ 服务接收委托并按券商回报更新账户。第一次写策略先读[研究员指南](RESEARCH.md#从策略研究到模拟盘)，送审和冻结见[第三阶段使用说明](docs/第三阶段使用说明.md)。平台的设计背景见[系统设计](docs/从零重做量化系统设计.md)。
 
 第一阶段采用明确约定、统一入口、自动记录和结果核验。默认用普通独立进程执行，macOS 系统沙箱改为可选。外层 AI 是否仍有文件、终端工具，不再作为本阶段完成的前提。外部自行计算的收益不能直接进入平台比较。
 
@@ -15,8 +15,10 @@ quant_lab/
     data.py               行情检查、复权、单位和数据版本
     import_tushare.py      导入已保存的 Tushare 原始响应
     prepare_data.py        按标的、日期取数或导入响应，统一检查并保存版本
-    account.py            数量、费用、已确认成交、分红及账户核对
-    backtest.py           唯一的逐日回测；判断历史订单能否成交
+    cpp_backtest.py       调用 C++ 引擎，把成交和账户结果读回平台
+    native.py             绑定和核验实验使用的 C++ 程序
+    account.py / backtest.py  核验结果，保留历史 Python 模型供对照
+    paper.py              用冻结策略和服务账户生成模拟盘意图
     strategy.py           公共策略加载和返回值检查
     report.py             公共收益、回撤、费用统计与比较
     records.py            保存材料、读取文件、自动核验
@@ -32,7 +34,8 @@ quant_lab/
     gateway.py / cli.py    研究接入和命令行
     common.py / fixtures.py 公共函数和手工测试数据
   research/A-xxxx/         一个研究目标的整个周期，详见下节
-  artifacts/platform/     按源码指纹保存的公共平台快照，同一版本只存一份
+  artifacts/platform/     按指纹保存的平台源码快照
+  artifacts/engines/      按指纹保存的 C++ 回测程序
   examples/               固定的分析和策略源码样例
   config/                 人设置的任务配置
   data/                   原始响应和固定数据版本
@@ -41,7 +44,7 @@ quant_lab/
   evidence/               当前改动的验证输出
 ```
 
-`research.py` 安排计算，`runner.py` 管理一次执行；它们都调用 `backtest.run`，没有第二套逐日回测。账户接收已确定的成交再记账，不判断历史成交。查询时的账本核对和统计复算不调用策略，也不重新撮合，因此不扣回测次数。
+`run_backtest` 是正式回测入口。`research.py` 选择实验绑定的平台，`runner.py` 通过 `cpp_backtest.py` 调用对应的 C++ 可执行文件。Python 策略只返回买卖或持有的理由和动作。查询历史运行时，平台读取留档明细并核对账本。
 
 ## 研究不限累计次数与时间
 
@@ -95,7 +98,7 @@ artifacts/platform/
 
 公共快照写完临时目录后一次性发布；复用、执行前和查询时核验文件清单与指纹。实验绑定也参与运行输入指纹核验，缺失、被改动或与运行不符时拒绝，不用当前代码替代或自动修补。
 
-已有旧记录的源码副本和输入保持原样，按原格式继续核验，只查询不补写绑定。旧 E 若只用过一个平台版本，继续提交时绑定其原版；若已经混用多个版本，保留查询并要求换新 E 继续。复制或备份一个研究目标时，除 A 目录外，还要带上其引用的 `artifacts/platform/<指纹>/`；这些是共用的平台材料，研究代码、笔记和结果仍在 A/E 内。
+旧运行继续按原格式查询。绑定历史 Python 回测的实验要迁到 C++，在同一 A 下新开 E，重新回测和送审。备份一个研究目标时，应一并保存它引用的数据版本、`artifacts/platform/<平台指纹>/` 和 `artifacts/engines/<引擎指纹>/cpp_backtest`。
 
 A 是研究目标，E 是该目标下的实验，`run-编号` 是一次实际分析或回测。一次实验可以先分析再回测，也可以包含修正和复算，因此一个 E 下可能有多个运行。E 编号只在各自 A 内唯一；目标下各实验共用任务的范围，累计次数与耗时不设上限。改变想法或参数进行下一次实验时使用新 E 编号，不重置历史用量。
 
@@ -152,10 +155,14 @@ python3 -B scripts/experiment_version_demo.py --goal A-0001 --output /tmp/quant-
 
 ## 运行方法
 
-使用 Python 3.11 以上版本和标准库，无第三方依赖。默认方式不调用 `sandbox-exec`，进程控制按 macOS/Linux 编写；本次实际验证环境是 macOS，Linux 尚未实测，Windows 暂不支持。运行命令前进入本目录：
+研究平台使用 Python 3.11 及以上版本和标准库，回测使用 C++20 和 CMake。从 quant_lab 根目录执行以下命令构建相邻仓库里的引擎。更新 C++ 后可重新构建，新实验会绑定新版本。
 
 ```bash
 cd /Users/rickon/src/learn/quant_lab
+cmake -S ../quant_trade/backtest -B ../quant_trade/build/backtest -DCMAKE_BUILD_TYPE=Release
+cmake --build ../quant_trade/build/backtest --target cpp_backtest
+cmake -S ../quant_trade -B ../quant_trade/build/debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build ../quant_trade/build/debug --target cpp_trader
 python3 -B main.py --help
 python3 -B scripts/hand_account.py
 python3 -B -m unittest discover -s tests -v
@@ -243,7 +250,7 @@ def decide(history, holding, params):
 
 `decide` 必须是接收三个位置参数的普通同步函数。`history` 按时间升序，只含前置历史及截至当前收盘的数据：后复权 `open/high/low/close`、原始 `raw_open/raw_high/raw_low/raw_close`、因子 `factor`、原始成交量 `volume` 和成交额 `amount`。价格使用十进制文本；成交量和成交额的单位看数据元信息，不做复权。
 
-`holding` 是实际持仓，如 `{"quantity":100,"has_position":true}`，不是上次希望达到的目标，也不是可修改的账户。策略只返回两个字段：`target` 必须是整数 0 或 1，不能是布尔值；`reason` 必须有实际文字，且不超过 1000 字。缺函数、参数数量错误、额外返回字段、空理由或运行错误均明确失败并留记录。
+`holding` 是当时的账户快照，含持股数 `quantity`、是否持仓 `has_position`、可用现金 `available_cash` 和可卖股数 `available_quantity`。新策略可返回 `{"action":"buy","reason":"满足加仓条件"}`，也可选择 `sell` 或 `hold`。兼容写法 `target=1` 表示希望持有，已有仓位时会保持。一次返回选用一种形式，并附上理由。
 
 真实回测先用平台小数据执行完整链路。每次独立运行只初始化一次随机种子、加载一次策略，然后逐日调用同一个函数；随机序列正常向前走。小数据检查和正式回测分别使用新的独立进程，状态不混用。策略应按入参作决定，不把进程内全局变量当作跨重启需要保存的交易状态，也不要依赖电脑当前时间。同种子复算能检查已测代码的复现性，不能证明任意脚本都没有隐藏依赖。
 
@@ -251,11 +258,11 @@ def decide(history, holding, params):
 
 ## 账户、时序与记录
 
-- 当日收盘决定，下一交易日开盘尝试成交。数量按决定时已知价格、现金和费用确定；跳空后钱不够，整单拒绝，不按未来价格缩量。
+- 当日收盘决定买卖。默认半小时模型在次日按正式开盘价确定限价，买单按执行时的可用资金、投资比例、费用和整手数量报单。回测逐分钟估算成交，到期处理剩余数量。
 - 成交和资产估值使用原始价格；后复权分析价为当日原始价乘当日因子。缺数据、未来才可用的字段、未支持事件会阻断。
 - 股权登记日保存资格，除息日形成应收分红，到账日才转现金。到账前不能使用这笔应收；本模型保守地在到账日开盘执行之后入账。公司事件日取消昨日未执行订单，等待收盘重新决定。
 - 已支持核定范围内的现金分红及整数拆股。停牌、配股等未支持情形明确拒绝；不自行删年份绕开问题。日线涨跌停和成交量无法证明真实可成交，采用保守成交假设。
-- 金额用十进制计算、分项费用取到分。回测截止时不虚构卖出，保留现金、持仓和应收款。
+- C++ 用整数记录金额，单位为万分之一元，分项费用取到分。回测截止时不虚构卖出，保留现金、持仓和应收款。
 - 运行先保存或核验公共平台快照，保存研究源码、配置和数据，再持久记录运行尝试，之后执行指纹对应的平台快照。单写入者文件锁避免重复启动；错误、超时和中断保留，相同请求不会再次计算。
 - 完成后自动核对文件内容、版本、决策日期、订单关联、账本及统计。保存成功状态失败，就不返回成功。中断记录即使留下计算结果，也不能进入比较。
 - 查询及比较再次检查原始材料，包括保存的平台代码。指纹有助于发现差异，但不能阻止同权限者一起修改文件和指纹。AI 解释写入对应 A/E 的 README 或 notes.md。

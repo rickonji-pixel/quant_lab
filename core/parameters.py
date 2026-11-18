@@ -210,7 +210,7 @@ def behaviour(result):
     return {"trade_count": len(result["fills"]), "holding_days": sum(r["quantity"] > 0 for r in daily),
             "trading_days": len(daily),
             "mean_stock_exposure": float(sum(number(r["market_value"])/number(r["equity"]) for r in daily)/len(daily)),
-            "decisions_sha256": digest([(r["date"], r["target"]) for r in result["decisions"]]),
+            "decisions_sha256": digest([(r["date"], r["action"] if "action" in r else r["target"]) for r in result["decisions"]]),
             "trades_sha256": digest(result["fills"]),
             "positions_sha256": digest([(r["date"], r["quantity"]) for r in daily])}
 

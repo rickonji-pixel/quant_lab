@@ -31,6 +31,8 @@ def compare(runs, statistics=None):
     for key, legacy in (("execution_mode", "seatbelt"), ("random_policy", "legacy")):
         if any(r["input"].get(key, legacy) != runs[0]["input"].get(key, legacy) for r in runs[1:]):
             differences.append(key)
+    if any(r["input"].get("backtest_engine") != runs[0]["input"].get("backtest_engine") for r in runs[1:]):
+        differences.append("backtest_engine")
     if any(r["input"]["platform"] != runs[0]["input"]["platform"] for r in runs[1:]):
         differences.append("platform_version")
     rows = [{"run_id": r["record"]["run_id"], **r["outcome"]["result"]["metrics"]} for r in runs]

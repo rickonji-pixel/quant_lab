@@ -79,6 +79,10 @@ def validate(bundle):
             require(number(e["cash_per_share"]) < prev_close, "分红金额异常")
             expected = prev_close / (prev_close - number(e["cash_per_share"]))
             require(abs(new / old - expected) < number("0.0002"), "现金分红与复权因子不一致")
+    from core.opening_minute import validate_minutes
+    validate_minutes(bundle)
+    from core.opening_window import validate_windows
+    validate_windows(bundle)
     return bundle
 
 

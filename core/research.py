@@ -137,6 +137,8 @@ class Platform:
             if "statistics" in config:
                 settings(config["statistics"])
             validate_rules(config["rules"])
+            from core.opening_window import require_window_coverage
+            require_window_coverage(bundle, config["scope"], config["rules"])
             # Accept old configuration templates, but new tasks have no cumulative
             # budget. Existing task files and their historical hashes stay intact.
             config.pop("budget", None)
@@ -383,12 +385,23 @@ class Platform:
                     "run_id": run_id, "request_id": request_id, "config_hash": state["config_hash"],
                     "execution_mode": cfg.get("execution_mode", "process"),
                     "random_policy": "seed_and_load_once_per_worker; preflight_and_backtest_use_separate_workers"}
+        if operation == "run_backtest" and cfg["rules"]["model"] == "opening_window_v4":
+            # The old E keeps its own worker and policy unless its snapshot implements the new contract.
+            bound = records.platform_directory(self.root, platform_reference["sha256"])
+            if (bound / "core/daily_policy.py").is_file():
+                from core.daily_policy import DAILY_POLICY
+                snapshot["random_policy"] = DAILY_POLICY
         if experiment:
             snapshot.update(experiment_id=experiment, source_path=source_path, experiment_binding_sha256=binding_hash)
         if "parameter_spec" in request:
             snapshot["parameter_spec"] = deepcopy(request["parameter_spec"])
         if context:
             snapshot["context"] = context
+        if operation == "run_backtest":
+            engine_manifest = records.platform_directory(self.root, platform_reference["sha256"]) / "core" / "_cpp_engine.py"
+            require(engine_manifest.is_file(), "此实验绑定的是历史 Python 引擎。请新建实验以 C++ 重跑候选策略和独立检验")
+            from core.native import binary_hash
+            snapshot["backtest_engine"] = {"name": "cpp_backtest", "sha256": binary_hash(engine_manifest.read_text())}
         records.save_inputs(run_dir, snapshot, source, bundle)
         rec = {"run_id": run_id, "request_id": request_id, "request_hash": fingerprint, "input_sha256": digest(snapshot), "kind": kind, "status": "running",
                "reserved_seconds": cfg["limits"]["seconds"], "accepted_at": today_utc()}

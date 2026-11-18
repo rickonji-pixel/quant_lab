@@ -6,7 +6,7 @@
     "run_analysis",
     "run_backtest"
   ],
-  "data_version": "f8e6e366513ff8463285489a87f46b7f5270403d3f1a0e0798622f3df1725b70",
+  "data_version": "01a7d26812ef209838f9a82225f7af366063d4d58bc312164b020b023dd9eb1f",
   "execution_mode": "process",
   "limits": {
     "seconds": 60,
@@ -21,11 +21,16 @@
     "invest_fraction": "0.95",
     "lot_size": 100,
     "minimum_fee": "5",
-    "model": "next_open_v1",
+    "model": "opening_window_v4",
     "price_tick": "0.01",
     "sell_tax": "0.0005",
     "slippage": "0.001",
-    "transfer_fee": "0.00001"
+    "transfer_fee": "0.00001",
+    "max_chase": "0.005",
+    "minute_participation": "0.01",
+    "execution_seconds": 1800,
+    "crossing_volume_fraction": "0",
+    "submission_delay_minutes": 1
   },
   "scope": {
     "end": "2024-12-31",

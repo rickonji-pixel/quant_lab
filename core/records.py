@@ -8,13 +8,14 @@ import tempfile
 import sys
 from pathlib import Path, PurePosixPath
 
-from core import backtest, data, workspace, parameters
+from core import backtest, data, workspace, parameters, native
 from core.common import LabError, atomic_json, digest, dumps, immutable_text, read_json, require, sync_dir
 
 
 def platform_version():
     directory = Path(__file__).resolve().parent
     sources = {"core/"+p.name: p.read_text(encoding="utf-8") for p in sorted(directory.glob("*.py"))}
+    native.include_native_sources(sources)
     return {"sha256": digest(sources), **runtime_environment(), "sources": sources}
 
 
@@ -74,6 +75,8 @@ def save_platform(root, version):
     sources = version["sources"]
     validate_platform_sources(sources)
     require(digest(sources) == version["sha256"], "平台代码版本与快照不符")
+    if "core/_cpp_engine.py" in sources:
+        native.bind_binary(root, sources["core/_cpp_engine.py"])
     reference = {key: value for key, value in version.items() if key != "sources"}
     directory = platform_directory(root, version["sha256"])
     if directory.exists():
@@ -131,6 +134,8 @@ def validate_outcome(directory, snapshot, bundle, outcome):
     require(isinstance(outcome.get("logs"), list) and all(isinstance(x, str) for x in outcome["logs"]), "运行日志不完整")
     result = outcome.get("result")
     if snapshot["operation"] == "run_backtest":
+        if "backtest_engine" in snapshot:
+            require(result.get("backtest_engine") == snapshot["backtest_engine"], "结果和实验绑定的 C++ 引擎不符")
         backtest.validate_result(result, bundle, snapshot["scope"], snapshot["rules"])
         expected = "platform_fixture_completed" if bundle["metadata"]["kind"] == "real" else "synthetic_account_check"
         require(result.get("preflight") == expected, "缺少小数据接口检查结果")
