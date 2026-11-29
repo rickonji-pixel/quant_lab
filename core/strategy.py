@@ -1,25 +1,57 @@
 """Shared loading and contract checks for strategies and analysis scripts."""
+import ast
 import inspect
 import types
 
-from core.common import require
+from core.common import digest, require
 
 
-def load_function(source, name, filename="source.py"):
+def load_function(source, name, filename="source.py", arity=3):
     namespace = {"__name__": "candidate", "__file__": filename}
     exec(compile(source, filename, "exec"), namespace)
-    function = namespace.get(name)
+    return checked_function(namespace.get(name), name, arity)
+
+
+def checked_function(function, name, arity=3):
     require(isinstance(function, types.FunctionType), f"脚本必须定义普通函数 {name}")
     require(not inspect.iscoroutinefunction(function) and not inspect.isgeneratorfunction(function)
             and not inspect.isasyncgenfunction(function), f"{name} 必须是同步普通函数")
     args = list(inspect.signature(function).parameters.values())
-    require(len(args) == 3 and all(p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
-            and p.default is p.empty for p in args), f"{name} 必须接收三个位置参数，不能有默认值或可变参数")
+    count = "三" if arity == 3 else "四"
+    require(len(args) == arity and all(p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
+            and p.default is p.empty for p in args), f"{name} 必须接收{count}个位置参数，不能有默认值或可变参数")
     return function
 
 
 def load_strategy(source, filename="source.py"):
-    return load_function(source, "decide", filename)
+    return load_function(source, "decide", filename, 4 if has_monthly_hook(source) else 3)
+
+
+def has_monthly_hook(source):
+    if "prepare_month" not in source:
+        return False
+    try:
+        module = ast.parse(source)
+    except SyntaxError:
+        return False  # loading the candidate reports the original syntax error
+    return any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "prepare_month"
+               for node in module.body)
+
+
+class MonthlyPreparation:
+    """One immutable market replay and one strategy. Expose only the active month's answer."""
+    def __init__(self):
+        self.key = None
+        self.value = None
+
+    def get(self, history, params, prepare):
+        effective = history[-1]["date"][:7] + "-01"
+        key = (effective, digest(params))
+        if self.key != key:
+            past = [bar for bar in history if bar["date"] < effective]
+            self.value = prepare(past, params, effective)
+            self.key = key
+        return self.value
 
 
 def get_account_snapshot(quantity, available_cash, available_quantity):

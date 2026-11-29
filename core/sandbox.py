@@ -7,8 +7,10 @@ import signal
 import stat
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import time
+from itertools import chain
 from pathlib import Path
 from core.common import LabError, dumps, require
 
@@ -20,7 +22,14 @@ def interpreter():
     return str(app.resolve() if app.exists() else Path(sys.executable).resolve())
 
 
-def profile(work):
+def training_packages():
+    prefix = Path(sys.executable).parent.parent
+    if (prefix / "pyvenv.cfg").is_file():
+        return sysconfig.get_path("purelib", scheme="venv", vars={"base": str(prefix), "platbase": str(prefix)})
+    return sysconfig.get_path("purelib")
+
+
+def profile(work, packages=None):
     require(sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").exists(), "显式选择的 macOS 系统沙箱不可用；本次不执行，不自动降级为普通进程")
     work = Path(work).resolve()
     executable = interpreter()
@@ -34,8 +43,9 @@ def profile(work):
         '(allow file-read-metadata)',
         '(allow file-read* (literal "/") (subpath "/System/Library") (subpath "/usr/lib"))',
         f'(allow file-read* (subpath {q(runtime)}) (subpath {q(str(work))}))',
+        *([f'(allow file-read* (subpath {q(os.path.realpath(packages))}))'] if packages else []),
         '(allow file-read* (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/null"))',
-        f'(allow file-write* (subpath {q(str(work / "artifacts"))}) (literal "/dev/null"))',
+        f'(allow file-write* (subpath {q(str(work / "artifacts"))}) (subpath {q(str(work / "tmp"))}) (literal "/dev/null"))',
         '(deny network*)',
     ])
 
@@ -61,20 +71,27 @@ class Worker:
         # The same contract code is used by the platform and the script process.
         helpers = self.directory / "core"
         helpers.mkdir()
-        for name in ("__init__.py", "common.py", "strategy.py"):
+        for name in ("__init__.py", "common.py", "strategy.py", "neural_model.py", "neural_walk.py", "torch_training.py"):
             shutil.copyfile(Path(__file__).with_name(name), helpers / name)
         (self.directory / "artifacts").mkdir()
+        (self.directory / "tmp").mkdir()
+        env = {"PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8", "PYTHONHASHSEED": str(seed),
+               "TMPDIR": str(self.directory / "tmp")}
+        packages = None
+        if mode in ("analysis", "prepare_month") or "prepare_month" in source:
+            packages = training_packages()
+            env["QUANT_LAB_TORCH_PACKAGES"] = packages
         try:
             command = [interpreter(),
                 "-P", "-s", "-S", "-B", "-u", str(self.directory / "worker.py"), mode,
                 str(limits["seconds"]), str(limits["memory_mb"]), str(limits["output_bytes"]), str(seed)
             ]
             if execution_mode == "seatbelt":
-                self.policy = profile(self.directory)
+                self.policy = profile(self.directory, packages)
                 (self.directory / "policy.sb").write_text(self.policy)
                 command = ["/usr/bin/sandbox-exec", "-f", str(self.directory / "policy.sb"), *command]
             self.proc = subprocess.Popen(command,
-                cwd=self.directory, env={"PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8", "PYTHONHASHSEED": str(seed)},
+                cwd=self.directory, env=env,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
             Worker.active.add(self)
             os.set_blocking(self.proc.stdin.fileno(), False)
@@ -92,8 +109,11 @@ class Worker:
                   if len(parts := line.split()) == 2 and parts[0] == str(self.proc.pid))
         require(rss <= self.limits["memory_mb"] * 1024, "研究进程组超出内存上限")
         size, count = 0, 0
-        for path in (self.directory / "artifacts").rglob("*"):
-            s = path.lstat()
+        for path in chain((self.directory / "artifacts").rglob("*"), (self.directory / "tmp").rglob("*")):
+            try:
+                s = path.lstat()
+            except FileNotFoundError:
+                continue  # a library may already have removed its temporary file
             require(stat.S_ISREG(s.st_mode) or stat.S_ISDIR(s.st_mode), "产物只能是普通文件和目录，不能是链接或设备")
             count += 1
             size += s.st_size

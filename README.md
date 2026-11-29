@@ -155,7 +155,7 @@ python3 -B scripts/experiment_version_demo.py --goal A-0001 --output /tmp/quant-
 
 ## 运行方法
 
-研究平台使用 Python 3.11 及以上版本和标准库，回测使用 C++20 和 CMake。从 quant_lab 根目录执行以下命令构建相邻仓库里的引擎。更新 C++ 后可重新构建，新实验会绑定新版本。
+研究平台使用 Python 3.11 及以上版本，回测使用 C++20 和 CMake。神经网络训练额外使用 PyTorch，安装和验收见[训练使用说明](docs/神经网络训练使用说明.md)。从 quant_lab 根目录执行以下命令构建相邻仓库里的引擎。更新 C++ 后可重新构建，新实验会绑定新版本。
 
 ```bash
 cd /Users/rickon/src/learn/quant_lab
@@ -248,7 +248,7 @@ def decide(history, holding, params):
     return {"target": 1, "reason": "工程对照：持续持有"}
 ```
 
-`decide` 必须是接收三个位置参数的普通同步函数。`history` 按时间升序，只含前置历史及截至当前收盘的数据：后复权 `open/high/low/close`、原始 `raw_open/raw_high/raw_low/raw_close`、因子 `factor`、原始成交量 `volume` 和成交额 `amount`。价格使用十进制文本；成交量和成交额的单位看数据元信息，不做复权。
+普通策略的 `decide` 接收三个位置参数。定义了 `prepare_month` 的策略使用第四个参数接收当月模型。两种形式都使用普通同步函数。`history` 按时间升序，只含前置历史及截至当前收盘的数据：后复权 `open/high/low/close`、原始 `raw_open/raw_high/raw_low/raw_close`、因子 `factor`、原始成交量 `volume` 和成交额 `amount`。价格使用十进制文本；成交量和成交额的单位看数据元信息，不做复权。
 
 `holding` 是当时的账户快照，含持股数 `quantity`、是否持仓 `has_position`、可用现金 `available_cash` 和可卖股数 `available_quantity`。新策略可返回 `{"action":"buy","reason":"满足加仓条件"}`，也可选择 `sell` 或 `hold`。兼容写法 `target=1` 表示希望持有，已有仓位时会保持。一次返回选用一种形式，并附上理由。
 

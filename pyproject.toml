@@ -5,6 +5,9 @@ description = "A small, auditable daily research and backtest platform"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+neural = ["torch==2.13.0"]
+
 [tool.quant_lab]
 execution_platform = "macOS/Linux subprocess; optional macOS sandbox-exec"
 entrypoint = "python3 -B main.py"

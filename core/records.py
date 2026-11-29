@@ -20,7 +20,7 @@ def platform_version():
 
 
 def runtime_environment():
-    return {"python": sys.version, "os": platform.platform(), "dependencies": "Python standard library only"}
+    return {"python": sys.version, "os": platform.platform(), "dependencies": "Python standard library; optional version-pinned PyTorch for model training"}
 
 
 def platform_directory(root, sha256):

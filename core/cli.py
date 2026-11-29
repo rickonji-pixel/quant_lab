@@ -19,6 +19,16 @@ def main():
         paper.add_argument("--"+key, required=True)
     dev = sub.add_parser("developer",help="人用开发入口：导入数据、创建任务、运行工程测试")
     devsub = dev.add_subparsers(dest="action",required=True)
+    score = devsub.add_parser("neural-score", help="按训练运行编号加载冻结权重，计算指定交易日的预测")
+    score.add_argument("task")
+    score.add_argument("--run-id", required=True)
+    score.add_argument("--date", required=True)
+    score.add_argument("--model", choices=("network", "linear"), default="network")
+    score.add_argument("--market-task", help="使用另一个已授权的同标的目标提供后续行情")
+    neural = devsub.add_parser("neural-experiment", help="在已有研究目标中按月重训小型网络、运行线性对照及正式账户回测")
+    neural.add_argument("task")
+    neural.add_argument("--experiment", required=True, help="新实验编号，例如 E-001")
+    neural.add_argument("--params-file", help="可选训练和交易参数 JSON")
     devsub.add_parser("import-example")
     prepare = devsub.add_parser("prepare-data", help="按标的、日期联网取数或导入原始响应；不创建或扩展研究任务")
     prepare.add_argument("--symbol", required=True)
@@ -52,7 +62,13 @@ def main():
             from core.paper import plan
             value = plan(ROOT, args)
         elif args.command == "developer":
-            if args.action == "import-example":
+            if args.action == "neural-score":
+                from core.neural_experiment import score
+                value = score(ROOT, args.task, args.run_id, args.date, args.model, args.market_task)
+            elif args.action == "neural-experiment":
+                from core.neural_experiment import run
+                value = run(ROOT, args.task, args.experiment, read_json(args.params_file) if args.params_file else {})
+            elif args.action == "import-example":
                 from core.import_tushare import import_fixed
                 value = {"data_version":import_fixed(ROOT)}
             elif args.action == "enable-stage3":

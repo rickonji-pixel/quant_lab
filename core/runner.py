@@ -79,6 +79,8 @@ def compute(run_dir, deadline=None):
                     require(check["daily"], "手工数据接口检查失败")
             with logged_worker("strategy") as w:
                 result = cpp_backtest.run(bundle, cfg["scope"], cfg["rules"], w, cfg["params"], run_dir, int(limits["seconds"])+1)
+                if isinstance(w, DailyStrategy) and w.month is not None:
+                    result["monthly_preparations"] = w.preparations
                 result["preflight"] = "platform_fixture_completed" if bundle["metadata"]["kind"] == "real" else "synthetic_account_check"
         save_outcome(run_dir, cfg, bundle, {"status": "completed", "result": result, "logs": logs})
     except BaseException:
