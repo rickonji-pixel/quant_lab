@@ -1,5 +1,7 @@
+from contextlib import chdir
 import io
 import json
+import os
 import ssl
 import tempfile
 import unittest
@@ -12,46 +14,27 @@ from core.prepare_data import tushare_http
 
 
 class ProjectConfigTests(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.parent = Path(self.temp.name)
-        self.root = self.parent / "independent-project"
-        (self.root / "config").mkdir(parents=True)
-        self.path = self.root / "config/tushare.local.json"
+    def test_files_cannot_supply_or_override_the_token(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config/tushare.local.json").write_text('{"token":"ignored-file-value"}')
+            (root / ".env").write_text("TUSHARE_TOKEN=ignored-env-file")
+            with chdir(root), patch.dict(os.environ, {}, clear=True):
+                with self.assertRaisesRegex(LabError, "TUSHARE_TOKEN"):
+                    get_tushare_token()
+                os.environ["TUSHARE_TOKEN"] = "   "
+                with self.assertRaisesRegex(LabError, "TUSHARE_TOKEN"):
+                    get_tushare_token()
+                os.environ["TUSHARE_TOKEN"] = " example-test-value "
+                self.assertEqual(get_tushare_token(), "example-test-value")
 
-    def tearDown(self):
-        self.temp.cleanup()
-
-    def test_project_config_has_priority_over_inherited_environment(self):
-        self.path.write_text(json.dumps({"token": "project-token"}))
-        with patch.dict("os.environ", {"TUSHARE_TOKEN": "shared-token"}):
-            self.assertEqual(get_tushare_token(self.root), "project-token")
-
-    def test_parent_environment_file_is_never_read(self):
-        (self.parent / ".env").write_text("TUSHARE_TOKEN=old-project-token\n")
-        with patch.dict("os.environ", {}, clear=True):
-            with self.assertRaisesRegex(LabError, "不读取父目录"):
-                get_tushare_token(self.root)
-        with patch.dict("os.environ", {"TUSHARE_TOKEN": "explicit-env-token"}):
-            self.assertEqual(get_tushare_token(self.root), "explicit-env-token")
-
-    def test_invalid_local_config_does_not_fall_back_or_leak_values(self):
-        for content in ('{"token":"sensitive-value"', '{"token":""}', '{"token":null}', '{"token":"sensitive-value","extra":1}'):
-            self.path.write_text(content)
-            with self.subTest(content=content), patch.dict("os.environ", {"TUSHARE_TOKEN": "shared-token"}):
-                with self.assertRaises(LabError) as caught:
-                    get_tushare_token(self.root)
-                self.assertNotIn("sensitive-value", str(caught.exception))
-                self.assertNotIn("shared-token", str(caught.exception))
-
-    def test_http_request_uses_this_project_configuration(self):
-        self.path.write_text(json.dumps({"token": "project-test-token"}))
+    def test_http_request_uses_environment(self):
         reply = {"code": 0, "data": {"fields": ["ts_code"], "items": [["000001.SZ"]]}}
-        with patch("core.config.PROJECT_ROOT", self.root), patch.dict("os.environ", {"TUSHARE_TOKEN": "shared-token"}), patch("core.prepare_data.urlopen", return_value=io.BytesIO(json.dumps(reply).encode())) as http:
+        with patch.dict(os.environ, {"TUSHARE_TOKEN": "example-test-value"}), patch("core.prepare_data.urlopen", return_value=io.BytesIO(json.dumps(reply).encode())) as http:
             rows = tushare_http("daily", {"ts_code": "000001.SZ"}, ["ts_code"])
         self.assertEqual(rows, [{"ts_code": "000001.SZ"}])
-        self.assertEqual(json.loads(http.call_args.args[0].data)["token"], "project-test-token")
-
+        self.assertEqual(json.loads(http.call_args.args[0].data)["token"], "example-test-value")
 
     def test_empty_mac_python_ca_store_uses_system_roots_without_global_changes(self):
         context = Mock()
